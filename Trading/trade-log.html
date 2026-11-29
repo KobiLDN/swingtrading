@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Swing trading journal — live and closed trades, R:R, monthly summary and setup key">
+<title>Trade Log — Swing Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/site.css">
+
+<script>
+  (function(){
+    var t = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+  :root {
+    --bg:       #0d0f14;
+    --surface:  #161b22;
+    --surface2: #1e2530;
+    --border:   #2d3748;
+    --text:     #e2e8f0;
+    --muted:    #8892a4;
+    --accent:   #00d4ff;
+    --green:    #22c55e;
+    --red:      #ef4444;
+    --yellow:   #f59e0b;
+    --orange:   #fb923c;
+    --font:     'Inter', sans-serif;
+    --mono:     'JetBrains Mono', monospace;
+    --radius:   8px;
+    --max-w:    1440px;
+  }
+  html[data-theme="light"] {
+    --bg:       #f0f4f8;
+    --surface:  #ffffff;
+    --surface2: #e8edf4;
+    --border:   #cbd5e1;
+    --text:     #1a202c;
+    --muted:    #64748b;
+    --accent:   #2563eb;
+  }
+  html[data-theme="light"] .win  { color: #15803d; }
+  html[data-theme="light"] .loss { color: #dc2626; }
+  html[data-theme="light"] .be   { color: #92400e; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Page hero ── */
+  .page-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .page-hero h1 { font-size: 20px; font-weight: 700; }
+  .page-hero .sub { font-size: 13px; color: var(--muted); }
+
+  /* ── Section cards ── */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .section-title { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+  .section-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: rgba(0,212,255,.1);
+    color: var(--accent);
+  }
+  .section-badge.active-badge { background: rgba(34,197,94,.12); color: var(--green); }
+
+  /* ── Tables ── */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    background: var(--surface2);
+  }
+  td {
+    font-size: 13px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  td code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+  /* ── Empty state ── */
+  .empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .empty strong { display: block; font-size: 15px; margin-bottom: 6px; color: var(--text); }
+
+  /* ── Outcome colours ── */
+  .win  { color: var(--green); font-weight: 600; }
+  .loss { color: var(--red);   font-weight: 600; }
+  .be   { color: var(--yellow); }
+  .dir-long  { color: var(--green); font-weight: 600; }
+  .dir-short { color: var(--red);   font-weight: 600; }
+
+  /* ── Two-column reference grid ── */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── Notes box ── */
+  .notes-box {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .notes-box li {
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+  }
+  .notes-box li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .notes-box li b { color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 10px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 16px 12px 48px; }
+    .ref-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="header-label"><span class="brand-slash">/</span><span class="brand-word"><b>Swing</b> <span>Trading</span></span></span>
+    </div>
+    <nav class="site-nav">
+      <a class="site-nav-link" href="../index.html">Dashboard</a>
+      <a class="site-nav-link" href="encyclopedia.html">Encyclopedia</a>
+      <a class="site-nav-link" href="traders.html">Traders</a>
+      <a class="site-nav-link active" href="trade-log.html">Trade Log</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-btn" onclick="toggleTheme()">&#9790; / &#9728;</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="page-hero">
+    <h1>Trade Log</h1>
+    <span class="sub">Log every trade honestly. Update Result and Lessons after the trade closes.</span>
+  </div>
+
+  <!-- Active Trades -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Active Trades</span>
+      <span class="section-badge active-badge" id="active-count">0 open</span>
+    </div>
+    <div id="active-body">
+      <div class="empty">
+        <strong>No active trades</strong>
+        Add a row to <code>trade_log.md</code> under "Active Trades" and reload this page.
+      </div>
+    </div>
+  </div>
+
+  <!-- Closed Trades -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Closed Trades</span>
+      <span class="section-badge" id="closed-count">0 trades</span>
+    </div>
+    <div id="closed-body">
+      <div class="empty">
+        <strong>No closed trades yet</strong>
+        Your trading history will appear here once you log and close your first trade.
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Summary -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Monthly Summary</span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="summary-table">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Trades</th>
+            <th>Wins</th>
+            <th>Losses</th>
+            <th>BE</th>
+            <th>Win Rate</th>
+            <th>Total Pips</th>
+            <th>Best Setup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jun 2026</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td style="color:var(--muted)">—</td>
+            <td style="color:var(--muted)">—</td>
+            <td style="color:var(--muted)">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Reference tables -->
+  <div class="ref-grid">
+
+    <!-- Setup Key -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Setup Key</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>HMR</code></td><td>Hammer at support</td></tr>
+            <tr><td><code>SS</code></td><td>Shooting Star at resistance</td></tr>
+            <tr><td><code>BE</code></td><td>Bullish Engulfing</td></tr>
+            <tr><td><code>BrE</code></td><td>Bearish Engulfing</td></tr>
+            <tr><td><code>MS</code></td><td>Morning Star</td></tr>
+            <tr><td><code>ES</code></td><td>Evening Star</td></tr>
+            <tr><td><code>DT</code></td><td>Double Top</td></tr>
+            <tr><td><code>DB</code></td><td>Double Bottom</td></tr>
+            <tr><td><code>HS</code></td><td>Head &amp; Shoulders</td></tr>
+            <tr><td><code>IHS</code></td><td>Inverse Head &amp; Shoulders</td></tr>
+            <tr><td><code>BF</code></td><td>Bull Flag</td></tr>
+            <tr><td><code>BrF</code></td><td>Bear Flag</td></tr>
+            <tr><td><code>AT</code></td><td>Ascending Triangle</td></tr>
+            <tr><td><code>ST</code></td><td>Symmetrical Triangle</td></tr>
+            <tr><td><code>FW</code></td><td>Falling Wedge</td></tr>
+            <tr><td><code>RW</code></td><td>Rising Wedge</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Outcome Key -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Outcome Key</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code class="win">TP1</code></td><td>Hit Target 1 — full exit</td></tr>
+            <tr><td><code class="win">TP2</code></td><td>Hit Target 2 — scaled out</td></tr>
+            <tr><td><code class="loss">SL</code></td><td>Stopped out at stop loss</td></tr>
+            <tr><td><code class="be">BE</code></td><td>Closed at breakeven</td></tr>
+            <tr><td><code style="color:var(--muted)">MAN</code></td><td>Manually closed early</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="notes-box">
+        <li>Log <b>Score</b> using the 0–10 system from Encyclopedia Section 7 — before entry</li>
+        <li>Log <b>AI Verdict</b> (BUY/SELL) from the daily analysis output</li>
+        <li>Log <b>Lessons</b> only after the trade closes — one honest sentence</li>
+        <li>Only log trades with Score ≥ 5 — below that is gambling, not trading</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>Swing Trading · <a href="../index.html" style="color:var(--muted)">Dashboard</a></footer>
+
+</div>
+
+<script>
+function toggleTheme() {
+  var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
+}
+</script>
+
+</body>
+</html>

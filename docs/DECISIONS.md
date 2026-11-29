@@ -7,17 +7,6 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-### #7 — Trade log UI
-
-**Question:** How to surface trade_log.md on the live site?
-- Dedicated page at /Trading/trade-log.html keeps dashboard clean
-- Collapsible card on dashboard keeps everything in one place
-- Skip: stays as markdown only
-- Recommended: **A — dedicated page**
-
-Options: A: Dedicated page /Trading/trade-log.html · B: Collapsible card on dashboard · C: Skip
-
----
 
 ### #8 — Encyclopedia sections 12–15
 
@@ -65,6 +54,13 @@ Options: A: Do all of it, LICENSE as MIT · B: Everything except LICENSE · C: N
 ---
 
 ## Done
+
+### #7 — Trade log UI
+
+**Answer:** "A — dedicated page at /Trading/trade-log.html" (Decision Desk, 2026-11-29)
+**What happened:** Built `Trading/trade-log.html` — Active Trades, Closed Trades, Monthly Summary, Setup Key and Outcome Key. Trade Log link added to nav on all four pages. Dev branch first; ask before main.
+
+---
 
 ### #6 — Mobile responsive pass
 
