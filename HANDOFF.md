@@ -4,8 +4,8 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Sonnet 5.5), 2026-11-29 — after the local session merged the cloud work (hero fix, Desk cleanup, #6 processing)
-**Branches:** `main` at `92f2156`; merge commit pending push to both branches
+**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — merged cloud's mobile pass into local main; pushed merge to dev branch
+**Branches:** `origin/main` at `3eccdd0`; `origin/claude/friendly-dijkstra-lBUrd` at `15f47a7` (mobile pass + merge); local main also at `15f47a7`
 
 ## Just done
 
