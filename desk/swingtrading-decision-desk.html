@@ -91,28 +91,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-29 · #7 on dev — try it and say "all fine" to push to main · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-29 · #7 on dev — try the dev preview, say "all fine" to push to main · refreshed at the start of each session</div>
   </header>
 
   <section>
     <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
-
-      <!-- Try the latest build — trade log -->
-      <article class="card low">
-        <div class="card-top"><h3>Try the latest build — trade log page</h3><span class="tag">test</span></div>
-        <p>The trade log page is on the dev preview. Try it on desktop and phone, then let me know.</p>
-        <ul class="items">
-          <li>Dev preview: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/trade-log.html" target="_blank">trade-log.html on dev</a></li>
-          <li>Check: page loads, theme toggle works, nav links correct on all four pages, tables scroll on mobile</li>
-          <li>If all fine, say so and I'll push to main</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#trade-log-test: all fine — push to main"><span class="k">A</span><span>All fine — push to main.</span></li>
-          <li data-say="#trade-log-test: issues found"><span class="k">B</span><span>Issues found — describe below.</span></li>
-        </ul>
-        <div class="answer" data-num="trade-log-test"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #8 Encyclopedia sections 12-15 -->
       <article class="card">
@@ -256,7 +240,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <ul class="items">
           <li><b>Empty state:</b> your trade log has no trades yet, so you should see zeros, dashes and "No closed trades yet" messages. That is correct, not broken.</li>
           <li><b>Header:</b> a new "Trade Log" link on every page (shows as "Log" on small phones). Check the header still looks right on your phone.</li>
-          <li><b>Real data:</b> I tested it with a made-up sample log and the figures matched (1 win, 1 loss, 1 breakeven gave 50% and +40 pips). It reads <code>Trading/trade_log.md</code>, so editing that file changes the page.</li>
+          <li><b>Real data:</b> the page reads <code>Trading/trade_log.md</code>, so editing that file changes the page. I tested it with a sample log and the figures matched (50% win rate, +40 pips).</li>
           <li><b>Not checked by me:</b> a real phone.</li>
         </ul>
         <ul class="opts">
