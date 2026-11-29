@@ -29,7 +29,7 @@ git push origin claude/friendly-dijkstra-lBUrd:main
 - **News feed uses Yahoo Finance RSS** (`update_news.py`) — do NOT revert to Alpha Vantage (key was rate-limited/revoked).
 - Silver proxy is `SLV`, WTI proxy is `USO`, SPX proxy is `SPY` — all Twelve Data free-tier workarounds.
 - Update `Trading/CHANGELOG.md` after every meaningful change.
-- Update `Trading/KANBAN.md` when items move between columns.
+- Keep `docs/DECISIONS.md`, `docs/ISSUES.md` and the Decision Desk in step when items move (KANBAN.md was retired).
 - Never commit `.env` — it holds API keys.
 
 ## Secrets

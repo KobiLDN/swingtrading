@@ -97,7 +97,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">6</span></h2>
+    <h2>Waiting on you <span class="count">12</span></h2>
     <div class="decisions">
 
       <!-- #6 Mobile responsive pass -->
@@ -182,11 +182,115 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="10"><span class="lbl">Your answer</span></div>
       </article>
 
+      <!-- #11 Trader profiles -->
+      <article class="card">
+        <div class="card-top"><h3>More trader profiles from the Bloomberg list — which ones? (#11)</h3><span class="tag">issue</span></div>
+        <p>Six candidates from the Bloomberg Billionaires Index, in the same card layout as Liang Wenfeng on the Traders page. Logged earlier as GitHub issue #2.</p>
+        <ul class="items">
+          <li><b>Strongest fit (quant/systematic):</b> Thomas Peterffy (Interactive Brokers), Jeff Yass (Susquehanna), Ken Griffin (Citadel)</li>
+          <li><b>Extra angles:</b> Changpeng Zhao (crypto), Masayoshi Son (conviction bets), Stephen Schwarzman (macro/PE)</li>
+          <li>Each profile means researching the person, so six is a bigger batch than three</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#11: A — top three first (Peterffy, Yass, Griffin)"><span class="k">A</span><span>Top three first: Peterffy, Yass, Griffin.</span></li>
+          <li data-say="#11: B — all six profiles"><span class="k">B</span><span>All six in one go.</span></li>
+          <li data-say="#11: C — not now"><span class="k">C</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="11"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #12 Forward-test predictions -->
+      <article class="card">
+        <div class="card-top"><h3>Forward-test the AI's predictions — build it? (#12)</h3><span class="tag">issue</span></div>
+        <p>Instead of backtesting: record each day's call, then check the next day how close it was. Logged earlier as GitHub issue #3.</p>
+        <ul class="items">
+          <li>Store each day's BUY/SELL/WAIT with entry, stop and targets (already produced by the daily analysis)</li>
+          <li>Next morning, score it against the new candle and keep a running hit-rate per asset</li>
+          <li>Your "current events" idea means feeding the day's news headlines into the prompt, which also makes the analysis better</li>
+          <li>A fair test needs weeks of data before the hit-rate means anything</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#12: A — go ahead, build the forward test"><span class="k">A</span><span>Go ahead — design and build it.</span></li>
+          <li data-say="#12: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="12"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #13 Trump posts -->
+      <article class="card">
+        <div class="card-top"><h3>Track Trump posts that move markets — how? (#13)</h3><span class="tag">issue</span></div>
+        <p>You asked whether it can run every hour and whether to follow his own platform or the media. Logged earlier as GitHub issue #4.</p>
+        <ul class="items">
+          <li>Hourly is possible: a GitHub Actions schedule can run every hour</li>
+          <li>His own posts are on Truth Social, which has no official public API; unofficial scrapers break and may breach its terms</li>
+          <li>Media coverage through RSS is the dependable route and reuses the news fetch we already have</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#13: A — media headlines mentioning him, in the daily news run"><span class="k">A</span><span>Media headlines that mention him, added to the news card in the daily run.</span></li>
+          <li data-say="#13: B — separate hourly headline job"><span class="k">B</span><span>A separate hourly job for those headlines.</span></li>
+          <li data-say="#13: C — not now"><span class="k">C</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="13"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #15 Green/red calendar heatmap -->
+      <article class="card">
+        <div class="card-top"><h3>Green/red day calendar per asset — build it? (#15)</h3><span class="tag">issue</span></div>
+        <p>A grid of up and down days for each asset, shaded by how big the move was, with win rate and streaks underneath. Logged earlier as GitHub issue #6 (full spec there).</p>
+        <ul class="items">
+          <li>Uses price data we already download, so no new data source or key</li>
+          <li>Needs the price fetch lengthened from 200 to about 260 days to cover a full year</li>
+          <li>Frame it as "what happened", not a pattern to trade; "Mondays are red" over this window is noise</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#15: A — go ahead, build the heatmap"><span class="k">A</span><span>Go ahead — build it.</span></li>
+          <li data-say="#15: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="15"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #16 Unusual options activity -->
+      <article class="card">
+        <div class="card-top"><h3>Unusual options activity tracker — worth building? (#16)</h3><span class="tag">issue</span></div>
+        <p>From the NVDA call thread. A daily scan that flags option strikes trading far above their open interest with large premium.</p>
+        <ul class="items">
+          <li>Public data shows size, strike and premium, never who bought, so it can't prove insider trading</li>
+          <li>It would cover SPY, USO and SLV (our proxies), not NVDA, unless we add a stock watchlist</li>
+          <li>End-of-day snapshot from free Yahoo option chains, not live flow</li>
+          <li>The thread's own maths disputes the claimed trade, so the original story isn't a good reason to build it</li>
+        </ul>
+        <ul class="opts">
+          <li data-say="#16: A — small first version on SPY, USO, SLV"><span class="k">A</span><span>Small first version on SPY, USO and SLV.</span></li>
+          <li class="pick" data-say="#16: B — not now"><span class="k">B</span><span>Not now — low value on our six assets; revisit if we add a stock watchlist.</span></li>
+        </ul>
+        <div class="answer" data-num="16"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #17 Baseline gaps -->
+      <article class="card">
+        <div class="card-top"><h3>Leftover baseline gaps and out-of-date docs — fix them? (#17)</h3><span class="tag">decision</span></div>
+        <p>Items from the baseline check that weren't done yet, plus one more found in the docs review.</p>
+        <ul class="items">
+          <li>No version number anywhere (baseline wants MAJOR.MINOR.PATCH)</li>
+          <li>CHANGELOG is a table; baseline wants <code>## Unreleased</code> and versioned headings</li>
+          <li>No <code>LICENSE</code> on a public repo; you'd need to choose a licence (MIT is the usual default)</li>
+          <li>README has no troubleshooting table</li>
+          <li><code>Trading/AGENTS.md</code> is out of date: still describes 3 assets, the Twelve Data calendar and a GBP/USD-only scope</li>
+        </ul>
+        <ul class="opts">
+          <li data-say="#17: A — do all of it, LICENSE as MIT"><span class="k">A</span><span>Do all of it, with the licence as MIT.</span></li>
+          <li class="pick" data-say="#17: B — everything except LICENSE"><span class="k">B</span><span>Everything except the licence — pick one and tell me when ready.</span></li>
+          <li data-say="#17: C — not now"><span class="k">C</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="17"><span class="lbl">Your answer</span></div>
+      </article>
+
       <!-- Test card -->
       <article class="card low">
         <div class="card-top"><h3>Try the latest build</h3><span class="tag">test</span></div>
-        <p>Three things went live since last check:</p>
+        <p>Four things since last check:</p>
         <ul class="items">
+          <li><b>Docs refresh (dev branch only, nothing visible on the live site)</b>: <code>CLAUDE.md</code>, <code>FEATURES.md</code>, <code>CHANGELOG.md</code>, <code>docs/ISSUES.md</code> and <code>docs/DECISIONS.md</code> updated. Skim <code>docs/ISSUES.md</code> to check your GitHub issues came across right.</li>
           <li><b>CLAUDE.md at repo root</b>: open a new Claude Code session in the SwingTrading folder and confirm the push rules + Yahoo RSS note auto-load in the first message.</li>
           <li><b>Decision Desk</b>: this page — it's up and the Send to Claude button should respond.</li>
           <li><b>Trading/baseline-check.md</b>: now in the repo; confirms CLAUDE.md gap is closed.</li>
@@ -218,6 +322,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <tbody>
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
+        <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on the dev branch: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above. Not on main yet.</td><td class="state idle">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -231,6 +336,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
         <tr><td class="date">Next</td><td>Mobile pass (#6, if approved), trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
+        <tr><td class="date">Also queued</td><td>Trader profiles (#11), forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -240,6 +346,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#14</td><td>Analysis crashed on empty AI responses (GitHub issue #5)</td><td>Reasoning switched off plus one retry; on main since 2026-11-29. Cause was the model spending its whole budget thinking.</td></tr>
         <tr><td class="num">#5</td><td>Dev-first branch workflow (you: "rewrite BRANCHES.md with strict rules")</td><td>BRANCHES.md + AGENTS.md rewritten; CLAUDE.md auto-loads rules; both sessions see them from session start.</td></tr>
         <tr><td class="num">#4</td><td>Yahoo Finance RSS for news (you: "don't revert to Alpha Vantage")</td><td>update_news.py rewritten to use Yahoo RSS. No API key required, always populated. Alpha Vantage key was revoked.</td></tr>
         <tr><td class="num">#3</td><td>SLV as Silver proxy (you: "fix Silver")</td><td>Switched from XAG/USD (404 on Twelve Data free tier) to SLV ETF proxy. Same fix pattern as USO and SPY.</td></tr>
