@@ -34,6 +34,7 @@ Kobi's Desk answers so far: "all fine" on the trader profiles test; #6 "start th
 
 ## Known issues / notes
 
+- **Duplicate build on #7 (2026-11-29):** the cloud and local sessions both built the trade log page from the same Desk answer. The thread already showed a Claude "On it" reply when the cloud session started; the cloud session should have stopped and coordinated and did not. Resolution: merged on dev, keeping the cloud page (it reads `trade_log.md`; the local draft was static) and the header fix. **Next time: before building from a Desk answer, read the thread; if another session already replied "On it", leave it to them.**
 - `Trading/AGENTS.md` is out of date (3 assets, Twelve Data calendar, GBP/USD-only scope). Covered by #17; not fixed yet
 - The cloud session cannot read `C:\` or `G:\` on Kobi's PC, so anything needing the local `default-documentation` baseline goes through the local session
 - The cloud session's default environment blocks `en.wikipedia.org` (proxy 403), so research that needs Wikipedia is best done by the local session. A personal cloud environment named `swingtrading` that allows it exists; a running session can't switch to it, so it only applies to a new session started on it
