@@ -32,6 +32,13 @@ git push origin claude/friendly-dijkstra-lBUrd:main
 - Keep `docs/DECISIONS.md`, `docs/ISSUES.md` and the Decision Desk in step when items move (KANBAN.md was retired).
 - Never commit `.env` — it holds API keys.
 
+## Handoff (keeps cloud and local on the same page)
+
+- Start of every session: pull `main`, then read `HANDOFF.md`.
+- End of every session: update `HANDOFF.md` (last active, branches, just done, waiting on Kobi, next). Commit it on the dev branch, then ask Kobi before it goes to `main` — local only sees it once it is on `main`.
+- Both the cloud and local sessions do this. If both edited it, merge the two; never overwrite the other session's notes.
+- Say which session wrote it in the "Last active" line.
+
 ## Secrets
 
 - `.env` holds `TWELVE_DATA_API_KEY` and `OPENROUTER_API_KEY` — never commit.
