@@ -4,11 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — merged cloud's mobile pass into local main; pushed merge to dev branch
-**Branches:** `origin/main` at `3eccdd0`; `origin/claude/friendly-dijkstra-lBUrd` at `15f47a7` (mobile pass + merge); local main also at `15f47a7`
+**Last active:** cloud session (Claude Sonnet 5.5), 2026-11-29 — built #7 (trade log page) on dev after local pushed #6 to main
+**Branches:** `main` has #6 (mobile pass); `claude/friendly-dijkstra-lBUrd` is one change ahead with the trade log page (#7), not on main yet
 
 ## Just done
 
+- **#7 Trade log page BUILT on dev** (cloud session, after Kobi said A, dedicated page): `Trading/trade-log.html` reads `Trading/trade_log.md`; header link on all pages. Details in CHANGELOG. **Not on main; Kobi to try it first.** Test card on the Desk
 - **Issue #11 — Trader profiles** (local session): Peterffy, Yass and Griffin added to `Trading/traders.html` Quant section after Liang Wenfeng. Facts from Wikipedia. On main (`6b3646f`). **Kobi tested it: "all fine"** (Desk comment, 2026-11-29)
 - **#6 Mobile responsive pass BUILT on dev** (cloud session, after Kobi said "start the mobile responsive pass"): header fixed on all pages, asset pill strip on mobile, overview grid stacks, Encyclopedia tables scroll. Details in CHANGELOG. **Not on main; Kobi to try it on a phone first** (dev preview). Chart not testable in the sandbox
 - **Hero count fixed** (cloud session): the Traders hero said "13 profiles" but there are 14 cards; now reads 14
@@ -20,7 +21,6 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 9 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Recommended answer in brackets:
-- **#7** Trade log UI (A: dedicated page)
 - **#8** Encyclopedia sections 12–15 (A: review and publish)
 - **#9** USD/JPY as 7th asset (B: not now)
 - **#10** Retire yfinance fallback (A: retire)
@@ -44,5 +44,5 @@ Kobi's Desk answers so far: "all fine" on the trader profiles test; #6 "start th
 
 1. Pull `main`, then read `docs/DECISIONS.md`, `docs/ISSUES.md`, `git log`, and the Desk's comments for any answers sent while no chat was open
 2. Refresh the Decision Desk and summarize
-3. **#6 mobile pass:** see whether Kobi answered the "Try the latest build — mobile pass" card. If all fine, ask before merging dev to main. If problems, fix on dev
+3. **#7 trade log page:** see whether Kobi answered the "Try the latest build — trade log" card. If all fine, ask before merging dev to main. If problems, fix on dev. Note: `trade_log.md` is still an empty template, so the page shows its empty state until real trades are logged
 4. Build any other cards Kobi has approved since

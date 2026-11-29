@@ -109,6 +109,15 @@ header {
   .site-nav-link { font-size: 11px; padding: 5px 6px; }
   .theme-btn { white-space: nowrap; padding: 5px 8px; font-size: 11px; }
 }
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .brand-word span { display: none; }   /* drop the light "Trading" so "/ Swing" fits */
+  .nav-pre { display: none; }           /* "Trade Log" becomes "Log" */
+}
+@media (max-width: 440px) {
+  .header-inner { gap: 6px; }
+  .brand-word { font-size: 15px; }
+  .site-nav-link { padding: 5px 4px; }
+}
+@media (max-width: 360px) {
+  .brand-word { display: none; }        /* keep just the slash mark on the smallest phones */
 }
