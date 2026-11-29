@@ -91,12 +91,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-29 · #7 building · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-29 · #7 on dev — awaiting your review · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">8</span></h2>
+    <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
+
+      <!-- Try the latest build — trade log -->
+      <article class="card low">
+        <div class="card-top"><h3>Try the latest build — trade log page</h3><span class="tag">test</span></div>
+        <p>The trade log page is on the dev preview. Try it on desktop and phone, then let me know.</p>
+        <ul class="items">
+          <li>Dev preview: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/trade-log.html" target="_blank">trade-log.html on dev</a></li>
+          <li>Check: page loads, theme toggle works, nav links correct on all four pages, tables scroll on mobile</li>
+          <li>If all fine, say so and I'll push to main</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#trade-log-test: all fine — push to main"><span class="k">A</span><span>All fine — push to main.</span></li>
+          <li data-say="#trade-log-test: issues found"><span class="k">B</span><span>Issues found — describe below.</span></li>
+        </ul>
+        <div class="answer" data-num="trade-log-test"><span class="lbl">Your answer</span></div>
+      </article>
 
       <!-- #8 Encyclopedia sections 12-15 -->
       <article class="card">
@@ -254,7 +270,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
-        <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Building <code>Trading/trade-log.html</code> — Active Trades, Closed Trades, Monthly Summary, keys. Nav link added to all pages. Dev branch first.</td><td class="state busy">building</td></tr>
+        <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td><code>Trading/trade-log.html</code> built — Active Trades, Closed Trades, Monthly Summary, Setup Key, Outcome Key. Nav link on all four pages. On dev branch — awaiting your review before main.</td><td class="state wait">on dev</td></tr>
         <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Tested on your phone: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
@@ -279,7 +295,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
-        <tr><td class="num">#7</td><td>Trade log page (you: "A — dedicated page")</td><td>Building <code>Trading/trade-log.html</code> — Active Trades, Closed Trades, Monthly Summary, Setup Key, Outcome Key. Nav link on all pages. Dev branch.</td></tr>
+        <tr><td class="num">#7</td><td>Trade log page (you: "A — dedicated page")</td><td><code>Trading/trade-log.html</code> built — Active Trades, Closed Trades, Monthly Summary, Setup Key, Outcome Key. Nav link on all four pages. On dev branch 2026-11-29. Awaiting your sign-off before main.</td></tr>
         <tr><td class="num">#6</td><td>Mobile responsive pass (you: "A — go ahead"; "all fine" on phone test)</td><td>Built and tested 2026-11-29. Header, asset strip, overview grid, Encyclopedia tables. On main.</td></tr>
         <tr><td class="num">#11</td><td>Trader profiles — Peterffy, Yass, Griffin (you: "go on top three")</td><td>Three quant cards added to <code>Trading/traders.html</code> after Liang Wenfeng. Facts from Wikipedia. Hero: now 14 profiles. On main 2026-11-29.</td></tr>
         <tr><td class="num">#14</td><td>Analysis crashed on empty AI responses (GitHub issue #5)</td><td>Reasoning switched off plus one retry; on main since 2026-11-29. Cause was the model spending its whole budget thinking.</td></tr>
