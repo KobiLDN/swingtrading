@@ -15,14 +15,16 @@ Only the GitHub Actions bots may push to main without asking (daily data updates
 
 ## What This Project Is
 
-A **live GBP/USD swing trading dashboard** hosted on GitHub Pages, with a fully automated daily data pipeline powered by GitHub Actions, Python, and an OpenRouter AI model.
+A **live multi-asset swing trading dashboard and knowledge base** hosted on Cloudflare Pages and GitHub Pages, with a fully automated daily data pipeline powered by GitHub Actions, Python, and an OpenRouter AI model covering **6 assets: GBP/USD, EUR/USD, XAU/USD (Gold), Silver (via SLV ETF), SPX (via SPY ETF), WTI Crude (via USO ETF)**.
 
 Every weekday at 06:00 UTC:
-1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data API
-2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns
-3. A structured prompt is sent to DeepSeek via OpenRouter, which returns a BUY/SELL/WAIT decision with entry, SL, targets, R:R, score, and full analysis
-4. Results are written as JS data files and committed back to the repo
-5. GitHub Pages serves the live dashboard at **https://kobildn.github.io/swingtrading/**
+1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data for all 6 assets
+2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns per asset
+3. Structured prompts are sent to DeepSeek via OpenRouter — one per asset — returning BUY/SELL/WAIT decisions with entry, SL, targets, R:R, score, and full analysis
+4. Economic calendar events are fetched from Forex Factory (primary, no API key) and Twelve Data (supplementary), merged and deduplicated
+5. Latest news headlines are fetched from Yahoo Finance RSS feeds for each asset ticker (no API key required)
+6. Results are written as JS data files, sims debate prompts, and committed back to the repo
+7. Cloudflare Pages and GitHub Pages serve the live dashboard automatically
 
 There is also an **in-browser OHLC calculator** on the dashboard for manual analysis without any API key.
 
@@ -181,35 +183,45 @@ Score breakdown (max 10):
 
 ---
 
-## Pair & Timeframe Scope
+## Supported Assets
 
-| Item | Value |
-|------|-------|
-| Instrument | GBP/USD (Cable) |
-| Primary timeframe | Daily |
-| Secondary timeframe | 4H |
-| Data source | Twelve Data (200 daily candles) |
-| AI model | deepseek/deepseek-v4-flash via OpenRouter |
-| Typical swing duration | 3–10 days (daily) / 1–3 days (4H) |
-| Average daily range | 70–120 pips |
+| Asset | ASSET env var | Slug | Proxy / note |
+|-------|---------------|------|--------------|
+| GBP/USD (Cable) | `GBP/USD` (default) | `gbpusd` | Direct Twelve Data |
+| EUR/USD (Fiber) | `EUR/USD` | `eurusd` | Direct Twelve Data |
+| Gold | `XAU/USD` | `xauusd` | Direct Twelve Data |
+| Silver | `SLV` | `xagusd` | iShares Silver Trust ETF (XAG/USD 404s on free tier) |
+| S&P 500 | `SPY` | `spx` | SPDR S&P 500 ETF (99.9%+ correlation) |
+| WTI Crude Oil | `USO` | `oil` | United States Oil Fund ETF |
+
+**Timeframe:** Daily (200 candles). **AI model:** `deepseek/deepseek-v4-flash` via OpenRouter. **Typical swing duration:** 3–10 days.
 
 ---
 
 ## Multi-Asset Configuration
 
-The pipeline now supports three instruments. Set `ASSET` env var before running either Python script:
+The pipeline supports six instruments. Set the `ASSET` env var before running either Python script:
 
-| ASSET env var | Slug | Output files | pip_mult | pip_value |
-|---------------|------|-------------|---------|-----------|
-| `GBP/USD` (default) | `gbpusd` | `prices-data-gbpusd.js`, `prices-data.js` (compat) | 10000 | $0.0001 |
-| `XAU/USD` | `xauusd` | `prices-data-xauusd.js` | 1 | $1.00 |
-| `SPX500USD` | `spx` | `prices-data-spx.js` | 1 | $1.00 |
+| ASSET env var | Slug | Output files |
+|---------------|------|-------------|
+| `GBP/USD` (default) | `gbpusd` | `prices-data-gbpusd.js`, `prices-data.js` (compat) |
+| `EUR/USD` | `eurusd` | `prices-data-eurusd.js` |
+| `XAU/USD` | `xauusd` | `prices-data-xauusd.js` |
+| `SLV` | `xagusd` | `prices-data-xagusd.js` |
+| `SPY` | `spx` | `prices-data-spx.js` |
+| `USO` | `oil` | `prices-data-oil.js` |
 
-JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_XAUUSD`, `window.PRICES_DATA_SPX`
+JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PRICES_DATA_XAUUSD`, `window.PRICES_DATA_XAGUSD`, `window.PRICES_DATA_SPX`, `window.PRICES_DATA_OIL`
 
 ## Economic Calendar
 
-`update_calendar.py` fetches the next 7 days of high-impact USD/GBP/EUR events from Twelve Data `/economic_calendar`. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
+`update_calendar.py` fetches from two sources: **Forex Factory** JSON feeds (primary — no API key needed, always populated) and Twelve Data `/economic_calendar` (supplementary — adds events not already in FF). The two are merged and deduplicated by normalised (date, currency, title prefix). Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
+
+## News Feed
+
+`update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the six assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, XAU/USD→`GC=F`, Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.
+
+> **Do not revert to Alpha Vantage** — the free-tier key was revoked/rate-limited and is no longer functional.
 
 ## Backtesting
 

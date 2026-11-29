@@ -124,6 +124,21 @@ The `Trading/` folder contains the full reference for consistent AI analysis:
 
 ---
 
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---------|--------------|-----|
+| Dashboard shows no data / "undefined" everywhere | Actions workflows haven't run yet | Go to Actions → **Update Prices** → Run workflow; then **Generate AI Analysis** → Run workflow |
+| "Failed to fetch prices" in Action log | Twelve Data API key missing or rate-limited | Check Settings → Secrets → `TWELVE_DATA_API_KEY` is set; free tier allows 800 req/day |
+| Analysis step fails with `content: null` | OpenRouter returned empty response | Re-run the **Generate AI Analysis** workflow; it retries once automatically |
+| `analysis-data-*.js` unchanged after a run | Reasoning model spent all tokens thinking | Fixed in v0.7.0: `reasoning: {enabled: false}` forces a text response |
+| News card is empty or missing | Yahoo Finance RSS temporarily unavailable | The news pipeline runs in the same `generate-analysis.yml` workflow; re-trigger it |
+| Calendar shows no events | Forex Factory JSON fetch failed | Calendar updates daily; wait for the next scheduled run or trigger **Update Prices** manually |
+| Old data after pushing to main | Cloudflare / GitHub Pages CDN cache | Hard-refresh the page (`Ctrl+Shift+R` / `Cmd+Shift+R`) |
+| Local calculator produces no output | `ohlc_data.json` has wrong format | The file should be a Twelve Data `/time_series` JSON response or a plain `{"values": [...]}` array |
+
+---
+
 ## Disclaimer
 
 For research and educational purposes only. Not financial advice.
