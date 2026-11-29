@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-29 · #7 on main · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-29 · #7 on main · #17B on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">8</span></h2>
+    <h2>Waiting on you <span class="count">7</span></h2>
     <div class="decisions">
 
       <!-- #8 Encyclopedia sections 12-15 -->
@@ -214,25 +214,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="16"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #17 Baseline gaps -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="17">Leftover baseline gaps and out-of-date docs — fix them? (#17)</h3><span class="tag">decision</span></div>
-        <p>Items from the baseline check that weren't done yet, plus one more found in the docs review.</p>
-        <ul class="items">
-          <li>No version number anywhere (baseline wants MAJOR.MINOR.PATCH)</li>
-          <li>CHANGELOG is a table; baseline wants <code>## Unreleased</code> and versioned headings</li>
-          <li>No <code>LICENSE</code> on a public repo; you'd need to choose a licence (MIT is the usual default)</li>
-          <li>README has no troubleshooting table</li>
-          <li><code>Trading/AGENTS.md</code> is out of date: still describes 3 assets, the Twelve Data calendar and a GBP/USD-only scope</li>
-        </ul>
-        <ul class="opts">
-          <li data-say="#17: A — do all of it, LICENSE as MIT"><span class="k">A</span><span>Do all of it, with the licence as MIT.</span></li>
-          <li class="pick" data-say="#17: B — everything except LICENSE"><span class="k">B</span><span>Everything except the licence — pick one and tell me when ready.</span></li>
-          <li data-say="#17: C — not now"><span class="k">C</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="17"><span class="lbl">Your answer</span></div>
-      </article>
-
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -256,6 +237,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
         <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Tested on your phone: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
+        <tr><td>Baseline fixes #17B<br><span class="say">your "B — everything except LICENSE"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting table + AGENTS.md 6-asset refresh. On dev branch 2026-11-29. LICENSE still awaiting your choice.</td><td class="state wait">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -269,7 +251,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
         <tr><td class="date">Next</td><td>Answer the cards above — 8 decisions waiting, plus the trade log test.</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
-        <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
+        <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>
   </section>

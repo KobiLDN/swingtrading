@@ -41,15 +41,8 @@ Options: A: Retire — Yahoo RSS replaced it · B: Keep as potential fallback fo
 
 ### #17 — Remaining baseline and doc-drift fixes
 
-**Question:** Which of the leftover baseline gaps do we fix, and when?
-- Version number: none anywhere in code or docs (baseline wants MAJOR.MINOR.PATCH)
-- CHANGELOG format: table rows today; baseline wants `## Unreleased` / `## 0.1.0 (YYYY-MM-DD)` headings
-- `LICENSE`: missing on a public repo (needs you to pick a licence; MIT is the common default)
-- README: no troubleshooting table
-- `Trading/AGENTS.md` is out of date: still says 3 assets, Twelve Data calendar and GBP/USD-only scope (found in this review)
-- Recommended: **B — version number, CHANGELOG format, README troubleshooting and the AGENTS.md refresh now; LICENSE once you choose a licence**
-
-Options: A: Do all of it, LICENSE as MIT · B: Everything except LICENSE · C: Not now
+**Answer:** "B — everything except LICENSE" (Decision Desk, 2026-11-29)
+**What happened:** `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table rows to Keep a Changelog headings (8 versions `0.1.0`–`0.8.0` + `[Unreleased]`); `README.md` Troubleshooting section added (8-row table); `Trading/AGENTS.md` refreshed from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary. On dev branch 2026-11-29. LICENSE: awaiting Kobi's choice (session explained MIT vs Apache 2.0 vs GPL v3 vs AGPL v3; MIT recommended for a personal trading dashboard).
 
 ---
 
