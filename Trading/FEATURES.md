@@ -77,3 +77,5 @@
 - **Liang Wenfeng trader profile** — DeepSeek founder / High-Flyer Capital quant hedge fund; card added to Traders page under Quant Pioneer; stats, philosophy, and swing trading lesson included
 
 - **Analysis workflow null-content guard** — `generate_analysis.py` raises descriptive error on empty OpenRouter response instead of crashing with `TypeError` in `parse_response`
+
+- **Trade log page** — `Trading/trade-log.html` renders `Trading/trade_log.md` (stats, active and closed trades, monthly summary, keys, rules, empty state); header link on all pages; on the dev branch until Kobi OKs main

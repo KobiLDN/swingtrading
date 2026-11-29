@@ -4,15 +4,15 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — built trade log page (#7), pushed to dev branch
-**Branches:** `origin/main` at `6db552a` (mobile pass merged); `origin/claude/friendly-dijkstra-lBUrd` at `0e8c88b` (trade log page); local main also at `0e8c88b`
+**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — merged cloud's #7 trade log build; both sessions built from same Desk answer, cloud version kept
+**Branches:** `origin/main` at `6db552a` (mobile pass); `origin/claude/friendly-dijkstra-lBUrd` at `f4feb21` (trade log — cloud build); local main merging both now
 
 ## Just done
 
-- **#7 Trade log page** (local session): `Trading/trade-log.html` built — Active Trades, Closed Trades, Monthly Summary, Setup Key (16 setups), Outcome Key, Notes rules. Nav link added to all four pages. On dev branch (`0e8c88b`). **Awaiting Kobi's review on dev before main** — "Try the latest build" card on the Desk
-- **#6 Mobile responsive pass** (cloud + local sessions): merged and pushed to main (`6db552a`). Header, asset pill strip, overview grid, Encyclopedia tables. **Kobi tested on phone: "all fine"** (2026-11-29)
+- **#7 Trade log page — duplicate build merged** (both sessions): Both built from Kobi's "A — dedicated page" answer. Cloud's version kept (`Trading/trade-log.html` reads `Trading/trade_log.md` in the browser; at-a-glance tiles, tables, keys). **On dev; awaiting Kobi's review** — "Try the latest build" card on the Desk
+- **#6 Mobile responsive pass** (cloud + local sessions): merged and on main (`6db552a`). **Kobi tested on phone: "all fine"** (2026-11-29)
 - **Issue #11 — Trader profiles** (local session): Peterffy, Yass, Griffin on main
-- **Docs refresh** — `CLAUDE.md`, `FEATURES.md`, `CHANGELOG.md` backfilled, issues migrated
+- **Docs refresh** — `CLAUDE.md`, `FEATURES.md`, `CHANGELOG.md` backfilled, issues migrated; `docs/DECISIONS.md` #17 added
 - **Analysis workflow** — reasoning fix on main; analysis last succeeded 2026-11-24
 
 ## Waiting on Kobi
@@ -30,6 +30,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Known issues / notes
 
+- **Duplicate build on #7 (2026-11-29):** the cloud and local sessions both built the trade log page from the same Desk answer. The thread already showed a Claude "On it" reply when the cloud session started; the cloud session should have stopped and coordinated and did not. Resolution: merged on dev, keeping the cloud page (it reads `trade_log.md`; the local draft was static) and the header fix. **Next time: before building from a Desk answer, read the thread; if another session already replied "On it", leave it to them.**
 - `Trading/AGENTS.md` is out of date (3 assets, Twelve Data calendar, GBP/USD-only scope). Covered by #17; not fixed yet
 - The cloud session cannot read `C:\` or `G:\` on Kobi's PC — Wikipedia research goes through local session
 - Aug 5 and Aug 18 2026: cloud session pushed straight to main, breaching dev-first rule (logged in CHANGELOG)
@@ -39,5 +40,5 @@ The last active session fills this in before ending. The next session reads it f
 
 1. Pull `main`, then read `docs/DECISIONS.md`, `docs/ISSUES.md`, `git log`, and the Desk's comments for any answers
 2. Refresh the Decision Desk and summarize
-3. **Trade log test card:** if Kobi said "all fine", ask before pushing `0e8c88b` to main
-4. Build any other approved cards
+3. **#7 trade log page:** see whether Kobi answered the "Try the latest build — trade log" card. If all fine, ask before pushing to main. `trade_log.md` is an empty template, so the page shows its empty state until real trades are logged
+4. Build any other cards Kobi has approved since
