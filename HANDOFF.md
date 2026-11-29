@@ -9,7 +9,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
-- **#17B baseline fixes** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh. On dev branch (`a997b2e`). **Waiting to push to main** — ask Kobi.
+- **#17B baseline fixes + LICENSE** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, `LICENSE` (All Rights Reserved). All on dev branch (`6c74050`). **Waiting to push to main** — ask Kobi.
 - **#7 Trade log page** (both sessions, cloud version kept): on main as `9d086c2`. Tested.
 - **#6 Mobile responsive pass** (cloud + local sessions): on main. Tested on phone.
 - **Issue #11 — Trader profiles**: Peterffy, Yass, Griffin on main.
@@ -25,11 +25,11 @@ The last active session fills this in before ending. The next session reads it f
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#15** Green/red calendar heatmap (A: go ahead)
 - **#16** Unusual options tracker (B: not now)
-- **#17B on dev** — push to main? (ask Kobi; LICENSE still pending — Kobi to pick MIT / Apache / GPL)
+- **#17B + LICENSE on dev** — push to main? (ask Kobi)
 
 ## Known issues / notes
 
-- **#17 LICENSE**: Kobi was asked to choose. Session explained MIT (recommended for a personal trading dashboard) vs Apache 2.0, GPL v3, AGPL v3. No licence chosen yet.
+- **#17 LICENSE**: done — "All Rights Reserved (KobiLDN)" added as `LICENSE` on dev branch.
 - **Duplicate build on #7 (2026-11-29):** both sessions built the trade log from the same Desk answer. Lesson: before building from a Desk answer, read the thread; if another session already replied "On it", leave it to them.
 - `Trading/AGENTS.md` was out of date (3 assets, Twelve Data calendar, GBP/USD-only scope) — fixed by #17B on dev branch.
 - The cloud session cannot read `C:\` or `G:\` on Kobi's PC — Wikipedia research goes through local session.
