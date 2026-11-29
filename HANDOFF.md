@@ -4,15 +4,14 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Sonnet 5.5), 2026-11-29
-**Branches:** `main` and `claude/friendly-dijkstra-lBUrd` both at `8fa58c7` before this handoff commit ✓
+**Last active:** local session (Claude Sonnet 4.6), 2026-11-29
+**Branches:** `main` at `e7ff42e`; `claude/friendly-dijkstra-lBUrd` will be one commit ahead after this push ✓
 
 ## Just done
 
-- **Docs refresh (on main)** — `CLAUDE.md` stale KANBAN rule replaced; `FEATURES.md` Alpha Vantage news entry marked superseded; `CHANGELOG.md` backfilled with the OpenRouter reasoning fixes (Aug–Nov 2026) plus a new entry
-- **GitHub issues migrated into `docs/ISSUES.md`** — GH #2→#11 (trader profiles), GH #3→#12 (forward-test predictions), GH #4→#13 (Trump posts), GH #5→#14 (done: empty AI responses), GH #6→#15 (green/red calendar heatmap), new #16 (unusual options activity tracker). GitHub Issues is no longer the tracker; the old issues are still open on GitHub and can be closed
-- **`docs/DECISIONS.md` #17 added** — leftover baseline gaps plus out-of-date `Trading/AGENTS.md`
-- **Decision Desk republished (version 2)** — 12 cards; comments feature carried over
+- **Issue #11 — Trader profiles** (local session, 2026-11-29): Thomas Peterffy, Jeff Yass, Ken Griffin added to `Trading/traders.html` Quant section after Liang Wenfeng. Facts from Wikipedia. Hero "10 profiles" → "13 profiles"; sidebar + scroll-spy updated. `docs/ISSUES.md` #11 moved to Done. CHANGELOG updated. Dev branch only — not yet on main.
+- **Docs refresh (on main, cloud session)** — `CLAUDE.md` stale KANBAN rule replaced; `FEATURES.md` Alpha Vantage news entry marked superseded; `CHANGELOG.md` backfilled with the OpenRouter reasoning fixes (Aug–Nov 2026)
+- **GitHub issues migrated into `docs/ISSUES.md`** — GH #2→#11 through #16; `docs/DECISIONS.md` #17 added; Decision Desk republished with 12 cards
 - **Analysis workflow** — reasoning fix (`ffefc2b`) is on main; analysis last succeeded 2026-11-24. If a run fails again, read the job log: it now prints `finish_reason` and the provider
 
 ## Waiting on Kobi
@@ -23,7 +22,7 @@ The last active session fills this in before ending. The next session reads it f
 - **#8** Encyclopedia sections 12–15 (A: review and publish)
 - **#9** USD/JPY as 7th asset (B: not now)
 - **#10** Retire yfinance fallback (A: retire)
-- **#11** More trader profiles (A: Peterffy, Yass, Griffin first)
+- **#11** ~~More trader profiles~~ — DONE (Peterffy, Yass, Griffin added)
 - **#12** Forward-test predictions (A: go ahead)
 - **#13** Trump headlines (A: media headlines in the daily news run)
 - **#15** Green/red calendar heatmap (A: go ahead)

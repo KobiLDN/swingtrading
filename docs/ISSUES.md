@@ -9,12 +9,6 @@ Numbers are shared with `docs/DECISIONS.md` and never reused. "GH #n" is the old
 
 ## Open
 
-### #11 — Trader profiles from the Bloomberg Billionaires shortlist (GH #2)
-
-Add profiles to `Trading/traders.html` (same card layout as Liang Wenfeng): Thomas Peterffy (Interactive Brokers), Jeff Yass (Susquehanna), Ken Griffin (Citadel), Changpeng Zhao (Binance), Masayoshi Son (SoftBank), Stephen Schwarzman (Blackstone).
-Peterffy, Yass and Griffin are the strongest fit (quant/systematic). CZ adds a crypto angle; Son and Schwarzman are macro/conviction.
-**Approved 2026-11-29: top three first** (Peterffy, Yass, Griffin). Status: **blocked on research access.** The cloud session cannot reach en.wikipedia.org (proxy 403; the Default environment allows no extra hosts). A `swingtrading` environment allowing it now exists, but a running session can't be moved onto it, so a new session started on that environment has to build this. No facts are written from memory.
-
 ### #12 — Forward-test predictions instead of backtests (GH #3)
 
 Your words: make a prediction, then see tomorrow how close the AI was, based on current events impacting price.
@@ -40,6 +34,12 @@ Waiting on: Desk card #16.
 ---
 
 ## Done
+
+### #11 — Trader profiles from the Bloomberg Billionaires shortlist (GH #2)
+
+Peterffy, Yass and Griffin added to `Trading/traders.html` Quant section 2026-11-29 (local session, Claude Sonnet 4.6). CZ, Son and Schwarzman remain candidates for a future pass.
+
+---
 
 ### #14 — Analysis workflow crashed on empty OpenRouter response (GH #5)
 
