@@ -58,7 +58,7 @@ Options: A: Do all of it, LICENSE as MIT · B: Everything except LICENSE · C: N
 ### #7 — Trade log UI
 
 **Answer:** "A — dedicated trade log page at /Trading/trade-log.html" (Decision Desk, 2026-11-29)
-**What happened:** built on the dev branch. The cloud and local sessions both built the page from the same Desk answer; the cloud version was kept because it actually reads `Trading/trade_log.md` in the browser (the local draft was static HTML and its "add a row to trade_log.md" instruction would not have worked). `Trading/trade-log.html` shows at-a-glance stats, active and closed trades, monthly summary, setup and outcome keys and the logging rules, with an empty state while nothing is logged. "Trade Log" link added to the header on all four pages ("Log" below 520px so the header still fits). Waiting for Kobi to try it, then OK for main.
+**What happened:** built on the dev branch. The cloud and local sessions both built the page from the same Desk answer; the cloud version was kept because it reads `Trading/trade_log.md` in the browser (the local draft was static HTML). `Trading/trade-log.html` shows at-a-glance stats, active and closed trades, monthly summary, setup and outcome keys and the logging rules, with an empty state while nothing is logged. "Trade Log" link added to the header on all four pages. Tested: "all fine" (Decision Desk, 2026-11-29). On main.
 
 ---
 
