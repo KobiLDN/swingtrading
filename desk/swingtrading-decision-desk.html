@@ -268,17 +268,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- Test card -->
       <article class="card low">
-        <div class="card-top"><h3>Try the latest build</h3><span class="tag">test</span></div>
-        <p>Four things since last check:</p>
+        <div class="card-top"><h3>Try the latest build — trader profiles</h3><span class="tag">test</span></div>
+        <p>Three new quant cards were added to the Traders page and pushed to main (2026-11-29).</p>
         <ul class="items">
-          <li><b>Docs refresh (dev branch only, nothing visible on the live site)</b>: <code>CLAUDE.md</code>, <code>FEATURES.md</code>, <code>CHANGELOG.md</code>, <code>docs/ISSUES.md</code> and <code>docs/DECISIONS.md</code> updated. Skim <code>docs/ISSUES.md</code> to check your GitHub issues came across right.</li>
-          <li><b>CLAUDE.md at repo root</b>: open a new Claude Code session in the SwingTrading folder and confirm the push rules + Yahoo RSS note auto-load in the first message.</li>
-          <li><b>Decision Desk</b>: this page — it's up and the Send to Claude button should respond.</li>
-          <li><b>Trading/baseline-check.md</b>: now in the repo; confirms CLAUDE.md gap is closed.</li>
+          <li>Open <a href="../Trading/traders.html" target="_blank">Trading/traders.html</a> and scroll to the Quant section — Peterffy, Yass and Griffin should appear after Liang Wenfeng.</li>
+          <li>Sidebar: "T. Peterffy", "Jeff Yass" and "Ken Griffin" pills should appear under Quant and highlight as you scroll past each card.</li>
+          <li>Hero text should read "13 profiles".</li>
         </ul>
         <ul class="opts">
-          <li class="pick" data-say="Tested the latest build (CLAUDE.md, Decision Desk, baseline-check): all fine"><span class="k">A</span><span>Tested: all fine.</span></li>
-          <li data-say="Tested the latest build (CLAUDE.md, Decision Desk, baseline-check): found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+          <li class="pick" data-say="Tested trader profiles build: all fine"><span class="k">A</span><span>Tested: all fine.</span></li>
+          <li data-say="Tested trader profiles build: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
         </ul>
         <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
       </article>
@@ -303,8 +302,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <tbody>
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
-        <tr><td>Trader profiles (#11)<br><span class="say">your "go on top three"</span></td><td>Peterffy, Yass and Griffin approved. <b>Blocked:</b> this cloud session cannot reach Wikipedia, so the facts can't be fetched yet. A new session on the <code>swingtrading</code> environment (allows en.wikipedia.org) can do it.</td><td class="state wait">blocked</td></tr>
-        <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on the dev branch: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above. Not on main yet.</td><td class="state idle">on dev</td></tr>
+        <tr><td>Trader profiles (#11)<br><span class="say">your "go on top three"</span></td><td>Peterffy, Yass and Griffin added to <code>Trading/traders.html</code> Quant section. Facts from Wikipedia. Hero: 10 → 13 profiles. Sidebar + scroll-spy updated. On main since 2026-11-29.</td><td class="state done">done</td></tr>
+        <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -328,6 +327,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#11</td><td>Trader profiles — Peterffy, Yass, Griffin (you: "go on top three")</td><td>Three quant cards added to <code>Trading/traders.html</code> after Liang Wenfeng. Facts from Wikipedia. Hero: 10 → 13 profiles. On main 2026-11-29.</td></tr>
         <tr><td class="num">#14</td><td>Analysis crashed on empty AI responses (GitHub issue #5)</td><td>Reasoning switched off plus one retry; on main since 2026-11-29. Cause was the model spending its whole budget thinking.</td></tr>
         <tr><td class="num">#5</td><td>Dev-first branch workflow (you: "rewrite BRANCHES.md with strict rules")</td><td>BRANCHES.md + AGENTS.md rewritten; CLAUDE.md auto-loads rules; both sessions see them from session start.</td></tr>
         <tr><td class="num">#4</td><td>Yahoo Finance RSS for news (you: "don't revert to Alpha Vantage")</td><td>update_news.py rewritten to use Yahoo RSS. No API key required, always populated. Alpha Vantage key was revoked.</td></tr>
