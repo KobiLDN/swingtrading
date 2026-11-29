@@ -1,0 +1,442 @@
+<title>SwingTrading Decision Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f5; --surface: #ffffff; --ink: #18201c; --muted: #5d6a63; --rule: #dde3df;
+  --accent: #1f6f5c; --accent-soft: #e3f0ec; --warn: #a35a00; --warn-soft: #fbefdd; --ok: #2f7d32;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --surface: #1a201d; --ink: #e6ece8; --muted: #9aa8a0; --rule: #2b3430;
+  --accent: #6cc4ab; --accent-soft: #1d332c; --warn: #e3a45a; --warn-soft: #33281a; --ok: #7cc47f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201d; --ink: #e6ece8; --muted: #9aa8a0; --rule: #2b3430;
+  --accent: #6cc4ab; --accent-soft: #1d332c; --warn: #e3a45a; --warn-soft: #33281a; --ok: #7cc47f; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 56px; display: grid; gap: 34px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+.stamp { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+h2 { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; }
+h2 .count { background: var(--warn-soft); color: var(--warn); padding: 1px 8px; border-radius: 999px; font-weight: 600; }
+.decisions { display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--warn); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.card.low { border-left-color: var(--rule); }
+.card-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
+.card h3 { font-size: 16.5px; font-weight: 600; margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.tag { font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.card p { margin: 0; max-width: 68ch; }
+.decisions { counter-reset: wait; }
+.decisions .card { counter-increment: wait; }
+.decisions .card h3::before { content: counter(wait); display: inline-block; min-width: 1.6em; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: var(--accent); color: var(--surface); font-family: var(--mono); font-size: 14px; text-align: center; }
+.items { margin: 0; padding: 0; list-style: none; max-width: 70ch; border-top: 1px solid var(--rule); }
+.items li { padding: 6px 0 6px 14px; border-bottom: 1px solid var(--rule); position: relative; }
+.items li::before { content: ""; position: absolute; left: 2px; top: 0.95em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.opts li { display: grid; grid-template-columns: 1.6em 1fr; max-width: 70ch; }
+.opts .k { font-family: var(--mono); font-weight: 600; color: var(--muted); }
+.opts li.pick .k { color: var(--accent); }
+.rec { background: var(--accent-soft); border-radius: 4px; padding: 8px 12px; }
+.rec b { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.say { font-family: var(--mono); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.say code { color: var(--ink); background: var(--bg); padding: 1px 5px; border-radius: 3px; }
+.copy { font: inherit; font-size: 11.5px; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 8px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+.tbl { overflow-x: auto; }
+.state { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.state.busy { color: var(--accent); } .state.idle { color: var(--muted); } .state.wait { color: var(--warn); } .state.done { color: var(--ok); }
+.date, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rules { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.rules li { padding-left: 18px; position: relative; max-width: 72ch; }
+.rules li::before { content: "§"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+.answer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.answer .lbl { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.chip { font: inherit; font-size: 13.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink); }
+.chip:hover { border-color: var(--accent); }
+.chip .rec-mark { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-left: 6px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip[aria-pressed="true"] .rec-mark { color: var(--surface); }
+.other-input { font: inherit; font-size: 14px; width: 100%; box-sizing: border-box; border: 1px solid var(--accent); border-radius: 6px; padding: 6px 8px; background: var(--bg); color: var(--ink); }
+.other-input[hidden] { display: none !important; }
+.sendbar { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 8px;
+  padding: 12px 14px; display: grid; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+.sendbar[hidden] { display: none !important; }
+.sendbar .msg { font-family: var(--mono); font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.sendbar textarea { font: inherit; font-size: 14px; width: 100%; box-sizing: border-box; min-height: 2.4em;
+  resize: vertical; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px;
+  background: var(--bg); color: var(--ink); }
+.sendbar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--surface); }
+.btn.ghost { background: none; color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.sendbar .note { font-size: 13px; color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 520px) { th, td { padding: 9px 10px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
+    <h1>SwingTrading Decision Desk</h1>
+    <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
+    <div class="stamp">Updated 2026-11-29 · refreshed at the start of each session</div>
+  </header>
+
+  <section>
+    <h2>Waiting on you <span class="count">6</span></h2>
+    <div class="decisions">
+
+      <!-- #6 Mobile responsive pass -->
+      <article class="card">
+        <div class="card-top"><h3>Mobile responsive pass — do it now or later? (#6)</h3><span class="tag">issue</span></div>
+        <p>The dashboard is at 1440px max-width with no mobile breakpoints. Below ~768px the grid panels stack in an unreviewed order.</p>
+        <ul class="items">
+          <li>No breakpoints currently defined in <code>index.html</code> or <code>styles/site.css</code></li>
+          <li>Most trading is done at a desktop — mobile is a "glance" use case (check signal, copy AI prompt)</li>
+          <li>Would take roughly one session: define breakpoints, stack panels, test on 375px and 768px</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#6: A — go ahead with mobile pass next session"><span class="k">A</span><span>Go ahead next session — do the mobile pass.</span></li>
+          <li data-say="#6: B — not now, desktop-first is fine"><span class="k">B</span><span>Not now — desktop-first is fine for this site.</span></li>
+        </ul>
+        <div class="answer" data-num="6"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #7 Trade log UI -->
+      <article class="card">
+        <div class="card-top"><h3>Trade log — dedicated page or dashboard card? (#7)</h3><span class="tag">decision</span></div>
+        <p><code>trade_log.md</code> exists as a manual trade journal but isn't surfaced anywhere on the live site.</p>
+        <ul class="items">
+          <li>A dedicated page keeps the dashboard clean and allows a fuller table (entry, exit, R:R, notes)</li>
+          <li>A collapsible card on the dashboard keeps everything in one place but adds weight to an already long page</li>
+          <li>Skipping means it stays a local markdown file — useful but invisible to mobile glances</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#7: A — dedicated trade log page at /Trading/trade-log.html"><span class="k">A</span><span>Dedicated page at <code>/Trading/trade-log.html</code> — clean separation, full table.</span></li>
+          <li data-say="#7: B — collapsible card on dashboard"><span class="k">B</span><span>Collapsible card on the dashboard — everything in one place.</span></li>
+          <li data-say="#7: C — skip, keep as markdown only"><span class="k">C</span><span>Skip for now — keep it as a markdown file.</span></li>
+        </ul>
+        <div class="answer" data-num="7"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #8 Encyclopedia sections 12-15 -->
+      <article class="card">
+        <div class="card-top"><h3>Encyclopedia sections 12–15 — ready to publish? (#8)</h3><span class="tag">issue</span></div>
+        <p>Sections 12–15 were written locally but have not been reviewed and merged into <code>encyclopedia.html</code> yet.</p>
+        <ul class="items">
+          <li>Current encyclopedia has 11 sections through Risk Management (live)</li>
+          <li>Sections 12–15 exist in <code>encyclopedia.md</code> but not in the HTML version</li>
+          <li>Review first to make sure they're ready, then add to the HTML with the same styled grid</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#8: A — go ahead, review and publish sections 12-15"><span class="k">A</span><span>Go ahead — review and publish to <code>encyclopedia.html</code>.</span></li>
+          <li data-say="#8: B — not now"><span class="k">B</span><span>Not now — come back to this later.</span></li>
+        </ul>
+        <div class="answer" data-num="8"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #9 USD/JPY expansion -->
+      <article class="card">
+        <div class="card-top"><h3>Add USD/JPY as a 7th asset? (#9)</h3><span class="tag">decision</span></div>
+        <p>USD/JPY would extend the multi-asset pipeline to a 7th instrument. Twelve Data free tier supports it.</p>
+        <ul class="items">
+          <li>JPY is a safe-haven currency — behaviour differs significantly from EUR/GBP pairs</li>
+          <li>BOJ intervention risk makes it higher-maintenance than the other assets</li>
+          <li>Pipeline is proven at 6 assets — adding a 7th is straightforward technically</li>
+          <li>Asset context card, calendar explainer, and analysis prompt would all need JPY-specific text</li>
+        </ul>
+        <ul class="opts">
+          <li data-say="#9: A — add USD/JPY as asset 7"><span class="k">A</span><span>Add it — worth having the JPY pair on the dashboard.</span></li>
+          <li class="pick" data-say="#9: B — not now, 6 assets is enough"><span class="k">B</span><span>Not now — 6 assets is enough; revisit when needed.</span></li>
+        </ul>
+        <div class="answer" data-num="9"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #10 yfinance fallback -->
+      <article class="card">
+        <div class="card-top"><h3>Retire yfinance fallback from the backlog? (#10)</h3><span class="tag">decision</span></div>
+        <p>This was planned to supplement Alpha Vantage news. Alpha Vantage is gone — news now runs on Yahoo Finance RSS.</p>
+        <ul class="items">
+          <li>Yahoo Finance RSS works without any API key and is always populated</li>
+          <li>yfinance + VADER was designed as a fallback for when Alpha Vantage rate-limited — that problem no longer exists</li>
+          <li>Yahoo RSS could still have gaps; yfinance could act as a secondary source if that ever happens</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#10: A — retire it, Yahoo RSS replaced it"><span class="k">A</span><span>Retire it from the backlog — Yahoo RSS already replaced what it was for.</span></li>
+          <li data-say="#10: B — keep it as a potential fallback layer for Yahoo RSS gaps"><span class="k">B</span><span>Keep it — add yfinance as a secondary fallback for when Yahoo RSS returns empty.</span></li>
+        </ul>
+        <div class="answer" data-num="10"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- Test card -->
+      <article class="card low">
+        <div class="card-top"><h3>Try the latest build</h3><span class="tag">test</span></div>
+        <p>Three things went live since last check:</p>
+        <ul class="items">
+          <li><b>CLAUDE.md at repo root</b>: open a new Claude Code session in the SwingTrading folder and confirm the push rules + Yahoo RSS note auto-load in the first message.</li>
+          <li><b>Decision Desk</b>: this page — it's up and the Send to Claude button should respond.</li>
+          <li><b>Trading/baseline-check.md</b>: now in the repo; confirms CLAUDE.md gap is closed.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="Tested the latest build (CLAUDE.md, Decision Desk, baseline-check): all fine"><span class="k">A</span><span>Tested: all fine.</span></li>
+          <li data-say="Tested the latest build (CLAUDE.md, Decision Desk, baseline-check): found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+        </ul>
+        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
+      </article>
+
+    </div>
+
+    <div class="sendbar" id="sendbar" hidden>
+      <div class="msg" id="sendmsg"></div>
+      <textarea id="sendnote" placeholder="Anything to add? (optional)"></textarea>
+      <div class="row">
+        <button class="btn" id="sendbtn" type="button">Send to Claude</button>
+        <button class="btn ghost" id="copybtn" type="button">Copy instead</button>
+        <span class="note" id="sendnote2"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>In progress</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Work</th><th>Where it stands</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
+        <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
+        <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Coming up</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
+      <tbody>
+        <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
+        <tr><td class="date">Next</td><td>Mobile pass (#6, if approved), trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
+        <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Done recently</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
+      <tbody>
+        <tr><td class="num">#5</td><td>Dev-first branch workflow (you: "rewrite BRANCHES.md with strict rules")</td><td>BRANCHES.md + AGENTS.md rewritten; CLAUDE.md auto-loads rules; both sessions see them from session start.</td></tr>
+        <tr><td class="num">#4</td><td>Yahoo Finance RSS for news (you: "don't revert to Alpha Vantage")</td><td>update_news.py rewritten to use Yahoo RSS. No API key required, always populated. Alpha Vantage key was revoked.</td></tr>
+        <tr><td class="num">#3</td><td>SLV as Silver proxy (you: "fix Silver")</td><td>Switched from XAG/USD (404 on Twelve Data free tier) to SLV ETF proxy. Same fix pattern as USO and SPY.</td></tr>
+        <tr><td class="num">#2</td><td>USO as WTI proxy (you: "add Oil")</td><td>Switched from USOIL/WTI/USD (all 404 on Twelve Data free tier) to USO ETF proxy.</td></tr>
+        <tr><td class="num">#1</td><td>SPY as SPX proxy (you: "add SPX")</td><td>Switched from SPX500USD (not on Twelve Data free tier) to SPY ETF. 99.9%+ correlation, free tier supported.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Rules the SwingTrading session follows</h2>
+    <ul class="rules">
+      <li>Choices that are yours (features, design, trade-offs, anything hard to undo) go on this page with a recommendation. Work carries on with everything else meanwhile.</li>
+      <li>When you say "add issue", it's logged in <code>docs/ISSUES.md</code> and put here as a card; nothing is built until you OK it.</li>
+      <li><b>All work goes to <code>claude/friendly-dijkstra-lBUrd</code> (dev branch) first.</b> Never push to <code>main</code> without asking — main deploys instantly to the live site.</li>
+      <li>News feed uses Yahoo Finance RSS — do not revert to Alpha Vantage (key was revoked).</li>
+      <li>Every decision is recorded in <code>docs/DECISIONS.md</code> and committed, so it survives between sessions. This page is only a view of that file.</li>
+      <li>Nothing private on this page: no API keys, passwords or personal details.</li>
+      <li>After every change: tests, project notes (CHANGELOG.md), then this page.</li>
+      <li>Nothing is committed or pushed without you saying so.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var picks = {};
+  var note = document.getElementById("sendnote");
+  var cards = document.querySelectorAll(".answer");
+  cards.forEach(function (row) {
+    var num = row.getAttribute("data-num");
+    var card = row.closest(".card");
+    var opts = card.querySelectorAll(".opts li");
+    opts.forEach(function (li) {
+      var key = li.querySelector(".k").textContent.trim();
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.key = key;
+      var labels = (row.getAttribute("data-labels") || "").split("|");
+      var idx = Array.prototype.indexOf.call(opts, li);
+      b.textContent = labels[idx] || ("Option " + key);
+      if (li.classList.contains("pick")) {
+        var mark = document.createElement("span");
+        mark.className = "rec-mark";
+        mark.textContent = "recommended";
+        b.appendChild(mark);
+      }
+      b.addEventListener("click", function () {
+        picks[num] = picks[num] === key ? undefined : key;
+        row.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", String(c.dataset.key === picks[num]));
+        });
+        update();
+        if (picks[num] && li.dataset.needsNote) {
+          note.placeholder = "What's wrong? Steps, what you expected, what happened…";
+          note.focus();
+        }
+      });
+      row.appendChild(b);
+    });
+    var other = document.createElement("button");
+    other.type = "button";
+    other.className = "chip";
+    other.setAttribute("aria-pressed", "false");
+    other.dataset.key = "__other";
+    other.textContent = "Other...";
+    var box = document.createElement("input");
+    box.type = "text";
+    box.className = "other-input";
+    box.placeholder = "Type your answer for this card";
+    box.hidden = true;
+    box.dataset.num = num;
+    box.addEventListener("input", update);
+    other.addEventListener("click", function () {
+      picks[num] = picks[num] === "__other" ? undefined : "__other";
+      row.querySelectorAll(".chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c.dataset.key === picks[num]));
+      });
+      box.hidden = picks[num] !== "__other";
+      update();
+      if (!box.hidden) box.focus();
+    });
+    row.appendChild(other);
+    row.parentNode.insertBefore(box, row.nextSibling);
+  });
+
+  function otherBox(num) {
+    return document.querySelector('.other-input[data-num="' + num + '"]');
+  }
+  function cardTitle(num) {
+    var h = document.querySelector('.answer[data-num="' + num + '"]').closest(".card").querySelector("h3");
+    return h ? h.textContent.trim() : "#" + num;
+  }
+
+  var bar = document.getElementById("sendbar");
+  var msg = document.getElementById("sendmsg");
+  var sendBtn = document.getElementById("sendbtn");
+  var copyBtn = document.getElementById("copybtn");
+  var status = document.getElementById("sendnote2");
+  var comments = null;
+  var canSend = false;
+
+  function recFor(num) {
+    var li = document.querySelector('.answer[data-num="' + num + '"]').closest(".card").querySelector(".opts li.pick .k");
+    return li ? li.textContent.trim() : null;
+  }
+  function text() {
+    var parts = Object.keys(picks).filter(function (n) { return picks[n]; })
+      .sort(function (a, b) { return (isNaN(a) ? 1e9 : a) - (isNaN(b) ? 1e9 : b); })
+      .map(function (n) {
+        if (picks[n] === "__other") {
+          var typed = otherBox(n).value.trim();
+          return (isNaN(n) ? cardTitle(n) : "#" + n) + ": " + (typed || "(nothing typed yet)");
+        }
+        var li = Array.prototype.filter.call(
+          document.querySelector('.answer[data-num="' + n + '"]').closest(".card").querySelectorAll(".opts li"),
+          function (x) { return x.querySelector(".k").textContent.trim() === picks[n]; })[0];
+        if (li && li.dataset.say) return li.dataset.say;
+        return picks[n] === recFor(n) ? "agree #" + n : "#" + n + ": " + picks[n];
+      });
+    if (!parts.length) return "";
+    parts = parts.map(function (x) { return x.replace(/(\s*Go ahead\.?)+\s*$/i, "").replace(/\.+$/, ""); });
+    var t = "Decision Desk answers: " + parts.join("; ") + ". Go ahead.";
+    if (note.value.trim()) t += "\nNote: " + note.value.trim();
+    return t;
+  }
+  function otherMissing() {
+    return Object.keys(picks).some(function (n) {
+      return picks[n] === "__other" && !otherBox(n).value.trim();
+    });
+  }
+  function noteMissing() {
+    if (otherMissing()) return true;
+    return !note.value.trim() && Object.keys(picks).some(function (n) {
+      if (!picks[n]) return false;
+      var li = Array.prototype.filter.call(
+        document.querySelector('.answer[data-num="' + n + '"]').closest(".card").querySelectorAll(".opts li"),
+        function (x) { return x.querySelector(".k").textContent.trim() === picks[n]; })[0];
+      return li && li.dataset.needsNote;
+    });
+  }
+  function update() {
+    var t = text();
+    bar.hidden = !t;
+    msg.textContent = t;
+    var missing = noteMissing();
+    sendBtn.disabled = !canSend || missing;
+    copyBtn.disabled = missing;
+    status.textContent = missing ? (otherMissing() ? "Type your answer in the Other box first."
+                                                : "Describe the problems in the box first.") : "";
+  }
+  note.addEventListener("input", update);
+
+  copyBtn.addEventListener("click", function () {
+    var t = text();
+    var done = function () { status.textContent = "Copied. Paste it into the project chat."; };
+    try { navigator.clipboard.writeText(t).then(done, function () { status.textContent = t; }); }
+    catch (e) { status.textContent = t; }
+  });
+
+  sendBtn.disabled = true;
+  sendBtn.title = "Connecting…";
+  if (window.claude && window.claude.use) {
+    window.claude.use("comments").then(function (c) {
+      comments = c;
+      return c ? c.canSendToClaude() : "off";
+    }).then(function (state) {
+      if (state === "available") {
+        canSend = true;
+        sendBtn.disabled = noteMissing();
+        sendBtn.title = "";
+      } else {
+        sendBtn.title = state === "no_session" ? "No Claude session is open right now: use Copy"
+                                              : "Sending isn't available here: use Copy";
+        status.textContent = sendBtn.title;
+      }
+    }, function () { status.textContent = "Sending isn't available here: use Copy"; });
+  }
+
+  sendBtn.addEventListener("click", function () {
+    var t = text();
+    if (!t || !comments) return;
+    sendBtn.disabled = true;
+    status.textContent = "Sending…";
+    comments.anchorFor(bar).then(function (anchor) {
+      return comments.sendToClaude({ anchor: anchor, text: t });
+    }).then(function () {
+      status.textContent = "Sent. Claude will pick it up in the project chat and reply in the comment.";
+    }, function (e) {
+      sendBtn.disabled = false;
+      var code = e && e.code;
+      status.textContent = code === "consent_required" ? "Allow the page to comment for you, then press Send again." :
+        code === "claude_unavailable" ? "Claude isn't reachable right now: nothing was sent. Use Copy." :
+        "Couldn't send (" + (code || "error") + "). Use Copy.";
+    });
+  });
+})();
+</script>

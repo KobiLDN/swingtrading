@@ -36,6 +36,17 @@ git push origin claude/friendly-dijkstra-lBUrd:main
 - `.env` holds `TWELVE_DATA_API_KEY` and `OPENROUTER_API_KEY` — never commit.
 - GitHub Actions secrets: `TWELVE_DATA_API_KEY`, `OPENROUTER_API_KEY`, `ALPHA_VANTAGE_API_KEY` (kept but unused by news).
 
+## Decision Desk
+
+- Page: `desk/swingtrading-decision-desk.html`, private artifact https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq
+- Republish after every change (omit `capabilities` so `comments` carries forward). The record behind it is `docs/DECISIONS.md`; the page is only a view of it.
+- Choices that are mine go on the Desk as a card with options and a recommended one; keep working on other things.
+- "Add issue" = log it in `docs/ISSUES.md` as open + a waiting card on the Desk. Build it only when I say so.
+- Answers arrive as artifact comments sent to Claude ("Decision Desk answers: ..."). Reply "On it", do the work, reply with result, resolve.
+- After each batch of work: a "Try the latest build" card. When I answer "all fine": mark tested and remove the card.
+- At the start of a session: read `docs/DECISIONS.md`, `git log` and the Desk's comments; refresh the Desk; summarize.
+- Nothing private on the page: no keys, passwords or personal details.
+
 ## Commands
 
 - Run prices locally: `python update_prices.py` (requires `.env`)
