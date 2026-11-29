@@ -32,9 +32,7 @@ h2 .count { background: var(--warn-soft); color: var(--warn); padding: 1px 8px; 
 .card h3 { font-size: 16.5px; font-weight: 600; margin: 0; flex: 1 1 260px; text-wrap: balance; }
 .tag { font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .card p { margin: 0; max-width: 68ch; }
-.decisions { counter-reset: wait; }
-.decisions .card { counter-increment: wait; }
-.decisions .card h3::before { content: counter(wait); display: inline-block; min-width: 1.6em; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: var(--accent); color: var(--surface); font-family: var(--mono); font-size: 14px; text-align: center; }
+.decisions .card h3[data-n]::before { content: "#" attr(data-n); display: inline-block; min-width: 2.4em; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: var(--accent); color: var(--surface); font-family: var(--mono); font-size: 14px; text-align: center; }
 .items { margin: 0; padding: 0; list-style: none; max-width: 70ch; border-top: 1px solid var(--rule); }
 .items li { padding: 6px 0 6px 14px; border-bottom: 1px solid var(--rule); position: relative; }
 .items li::before { content: ""; position: absolute; left: 2px; top: 0.95em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
@@ -97,12 +95,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">12</span></h2>
+    <h2>Waiting on you <span class="count">11</span></h2>
     <div class="decisions">
 
       <!-- #6 Mobile responsive pass -->
       <article class="card">
-        <div class="card-top"><h3>Mobile responsive pass — do it now or later? (#6)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="6">Mobile responsive pass — do it now or later? (#6)</h3><span class="tag">issue</span></div>
         <p>The dashboard is at 1440px max-width with no mobile breakpoints. Below ~768px the grid panels stack in an unreviewed order.</p>
         <ul class="items">
           <li>No breakpoints currently defined in <code>index.html</code> or <code>styles/site.css</code></li>
@@ -118,7 +116,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #7 Trade log UI -->
       <article class="card">
-        <div class="card-top"><h3>Trade log — dedicated page or dashboard card? (#7)</h3><span class="tag">decision</span></div>
+        <div class="card-top"><h3 data-n="7">Trade log — dedicated page or dashboard card? (#7)</h3><span class="tag">decision</span></div>
         <p><code>trade_log.md</code> exists as a manual trade journal but isn't surfaced anywhere on the live site.</p>
         <ul class="items">
           <li>A dedicated page keeps the dashboard clean and allows a fuller table (entry, exit, R:R, notes)</li>
@@ -135,7 +133,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #8 Encyclopedia sections 12-15 -->
       <article class="card">
-        <div class="card-top"><h3>Encyclopedia sections 12–15 — ready to publish? (#8)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="8">Encyclopedia sections 12–15 — ready to publish? (#8)</h3><span class="tag">issue</span></div>
         <p>Sections 12–15 were written locally but have not been reviewed and merged into <code>encyclopedia.html</code> yet.</p>
         <ul class="items">
           <li>Current encyclopedia has 11 sections through Risk Management (live)</li>
@@ -151,7 +149,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #9 USD/JPY expansion -->
       <article class="card">
-        <div class="card-top"><h3>Add USD/JPY as a 7th asset? (#9)</h3><span class="tag">decision</span></div>
+        <div class="card-top"><h3 data-n="9">Add USD/JPY as a 7th asset? (#9)</h3><span class="tag">decision</span></div>
         <p>USD/JPY would extend the multi-asset pipeline to a 7th instrument. Twelve Data free tier supports it.</p>
         <ul class="items">
           <li>JPY is a safe-haven currency — behaviour differs significantly from EUR/GBP pairs</li>
@@ -168,7 +166,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #10 yfinance fallback -->
       <article class="card">
-        <div class="card-top"><h3>Retire yfinance fallback from the backlog? (#10)</h3><span class="tag">decision</span></div>
+        <div class="card-top"><h3 data-n="10">Retire yfinance fallback from the backlog? (#10)</h3><span class="tag">decision</span></div>
         <p>This was planned to supplement Alpha Vantage news. Alpha Vantage is gone — news now runs on Yahoo Finance RSS.</p>
         <ul class="items">
           <li>Yahoo Finance RSS works without any API key and is always populated</li>
@@ -182,26 +180,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="10"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #11 Trader profiles -->
-      <article class="card">
-        <div class="card-top"><h3>More trader profiles from the Bloomberg list — which ones? (#11)</h3><span class="tag">issue</span></div>
-        <p>Six candidates from the Bloomberg Billionaires Index, in the same card layout as Liang Wenfeng on the Traders page. Logged earlier as GitHub issue #2.</p>
-        <ul class="items">
-          <li><b>Strongest fit (quant/systematic):</b> Thomas Peterffy (Interactive Brokers), Jeff Yass (Susquehanna), Ken Griffin (Citadel)</li>
-          <li><b>Extra angles:</b> Changpeng Zhao (crypto), Masayoshi Son (conviction bets), Stephen Schwarzman (macro/PE)</li>
-          <li>Each profile means researching the person, so six is a bigger batch than three</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#11: A — top three first (Peterffy, Yass, Griffin)"><span class="k">A</span><span>Top three first: Peterffy, Yass, Griffin.</span></li>
-          <li data-say="#11: B — all six profiles"><span class="k">B</span><span>All six in one go.</span></li>
-          <li data-say="#11: C — not now"><span class="k">C</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="11"><span class="lbl">Your answer</span></div>
-      </article>
-
       <!-- #12 Forward-test predictions -->
       <article class="card">
-        <div class="card-top"><h3>Forward-test the AI's predictions — build it? (#12)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="12">Forward-test the AI's predictions — build it? (#12)</h3><span class="tag">issue</span></div>
         <p>Instead of backtesting: record each day's call, then check the next day how close it was. Logged earlier as GitHub issue #3.</p>
         <ul class="items">
           <li>Store each day's BUY/SELL/WAIT with entry, stop and targets (already produced by the daily analysis)</li>
@@ -218,7 +199,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #13 Trump posts -->
       <article class="card">
-        <div class="card-top"><h3>Track Trump posts that move markets — how? (#13)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="13">Track Trump posts that move markets — how? (#13)</h3><span class="tag">issue</span></div>
         <p>You asked whether it can run every hour and whether to follow his own platform or the media. Logged earlier as GitHub issue #4.</p>
         <ul class="items">
           <li>Hourly is possible: a GitHub Actions schedule can run every hour</li>
@@ -235,7 +216,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #15 Green/red calendar heatmap -->
       <article class="card">
-        <div class="card-top"><h3>Green/red day calendar per asset — build it? (#15)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="15">Green/red day calendar per asset — build it? (#15)</h3><span class="tag">issue</span></div>
         <p>A grid of up and down days for each asset, shaded by how big the move was, with win rate and streaks underneath. Logged earlier as GitHub issue #6 (full spec there).</p>
         <ul class="items">
           <li>Uses price data we already download, so no new data source or key</li>
@@ -251,7 +232,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #16 Unusual options activity -->
       <article class="card">
-        <div class="card-top"><h3>Unusual options activity tracker — worth building? (#16)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="16">Unusual options activity tracker — worth building? (#16)</h3><span class="tag">issue</span></div>
         <p>From the NVDA call thread. A daily scan that flags option strikes trading far above their open interest with large premium.</p>
         <ul class="items">
           <li>Public data shows size, strike and premium, never who bought, so it can't prove insider trading</li>
@@ -268,7 +249,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #17 Baseline gaps -->
       <article class="card">
-        <div class="card-top"><h3>Leftover baseline gaps and out-of-date docs — fix them? (#17)</h3><span class="tag">decision</span></div>
+        <div class="card-top"><h3 data-n="17">Leftover baseline gaps and out-of-date docs — fix them? (#17)</h3><span class="tag">decision</span></div>
         <p>Items from the baseline check that weren't done yet, plus one more found in the docs review.</p>
         <ul class="items">
           <li>No version number anywhere (baseline wants MAJOR.MINOR.PATCH)</li>
@@ -322,6 +303,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <tbody>
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
+        <tr><td>Trader profiles (#11)<br><span class="say">your "go on top three"</span></td><td>Peterffy, Yass and Griffin approved. <b>Blocked:</b> this cloud session cannot reach Wikipedia, so the facts can't be fetched yet. A new session on the <code>swingtrading</code> environment (allows en.wikipedia.org) can do it.</td><td class="state wait">blocked</td></tr>
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on the dev branch: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above. Not on main yet.</td><td class="state idle">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
@@ -336,7 +318,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
         <tr><td class="date">Next</td><td>Mobile pass (#6, if approved), trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
-        <tr><td class="date">Also queued</td><td>Trader profiles (#11), forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
+        <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>
   </section>
