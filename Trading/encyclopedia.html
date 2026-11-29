@@ -458,6 +458,8 @@
 
   /* ── Responsive ── */
   @media (max-width: 640px) {
+    /* wide tables scroll sideways inside their card instead of being clipped */
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .score-grid { grid-template-columns: 1fr; }
     .section-body { padding: 14px; }
     h1 { font-size: 16px; }

@@ -638,8 +638,28 @@
 
   /* ── Responsive ── */
   @media (max-width: 768px) {
-    .asset-sidebar { display: none; }
+    /* Asset sidebar becomes a scrollable pill strip under the header (was hidden, leaving no way to switch assets) */
+    .asset-sidebar {
+      position: sticky;
+      top: 58px;
+      width: 100%;
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .asset-sidebar-label { display: none; }
+    .asset-pill { display: inline-block; width: auto; flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; }
+    /* "last updated" stamp: compact item at the end of the strip (inline styles need !important) */
+    #last-updated { flex: 0 0 auto; margin: 0 !important; padding: 0 0 0 8px !important; white-space: nowrap; }
     .page-wrap { margin-left: 0; }
+    .overview-grid { grid-template-columns: 1fr; }
     .grid-3, .grid-2 { grid-template-columns: 1fr; }
     .price-val { font-size: 32px; }
     .decision-row { grid-template-columns: repeat(2, 1fr); }

@@ -95,7 +95,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">9</span></h2>
+    <h2>Waiting on you <span class="count">10</span></h2>
     <div class="decisions">
 
       <!-- #7 Trade log UI -->
@@ -250,6 +250,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="17"><span class="lbl">Your answer</span></div>
       </article>
 
+      <!-- Test card -->
+      <article class="card low">
+        <div class="card-top"><h3>Try the latest build — mobile pass</h3><span class="tag">test</span></div>
+        <p>The mobile pass (#6) is on the dev preview only, not on the live site. Open it on your phone: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">claude-friendly-dijkstra-lbu.swingtrading.pages.dev</a></p>
+        <ul class="items">
+          <li><b>Header:</b> "/ Swing", the three links and the theme button should sit on one row with no overlap, on all three pages.</li>
+          <li><b>Dashboard:</b> a row of asset pills under the header that you can swipe; tap one and the whole page should switch asset. No sideways scrolling of the page.</li>
+          <li><b>Encyclopedia:</b> wide tables should swipe sideways inside their box.</li>
+          <li><b>Not checked by me:</b> the price chart (it couldn't load in my test browser) and a real phone. Please look at the chart in particular.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="Tested the mobile pass on my phone: all fine, OK for main"><span class="k">A</span><span>Tested: all fine, OK to go to main.</span></li>
+          <li data-say="Tested the mobile pass on my phone: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+        </ul>
+        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
+      </article>
+
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -271,7 +288,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
-        <tr><td>Mobile responsive pass (#6)<br><span class="say">your "A — next session"</span></td><td>Approved. Breakpoints, panel order, test at 375px and 768px. Dev branch first; I ask before main.</td><td class="state wait">next session</td></tr>
+        <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Built on the dev branch. Header, asset strip, overview grid and Encyclopedia tables fixed at 375px and 768px. Waiting for you to try it on your phone. Not on main.</td><td class="state wait">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -283,7 +300,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td><b>Mobile responsive pass (#6) — approved.</b> Define breakpoints in <code>styles/site.css</code>, stack panels for 375px and 768px, test. Also: trade log page (#7, if approved), encyclopedia 12–15 (#8, if approved).</td><td>queued / your answers above</td></tr>
+        <tr><td class="date">Next</td><td><b>Mobile pass (#6):</b> your phone test, then OK to merge to main.</td><td>queued / your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
       </tbody>
@@ -295,7 +312,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
-        <tr><td class="num">#6</td><td>Mobile responsive pass (you: "A — go ahead next session")</td><td>Approved 2026-11-29. Queued: breakpoints in <code>styles/site.css</code>, stack panels at 375px and 768px.</td></tr>
+        <tr><td class="num">#6</td><td>Mobile responsive pass (you: "A — go ahead next session")</td><td>Approved 2026-11-29, then started the same day. Built on the dev branch; waiting for your phone test.</td></tr>
         <tr><td class="num">#11</td><td>Trader profiles — Peterffy, Yass, Griffin (you: "go on top three")</td><td>Three quant cards added to <code>Trading/traders.html</code> after Liang Wenfeng. Facts from Wikipedia. Hero: now 14 profiles. On main 2026-11-29.</td></tr>
         <tr><td class="num">#14</td><td>Analysis crashed on empty AI responses (GitHub issue #5)</td><td>Reasoning switched off plus one retry; on main since 2026-11-29. Cause was the model spending its whole budget thinking.</td></tr>
         <tr><td class="num">#5</td><td>Dev-first branch workflow (you: "rewrite BRANCHES.md with strict rules")</td><td>BRANCHES.md + AGENTS.md rewritten; CLAUDE.md auto-loads rules; both sessions see them from session start.</td></tr>
