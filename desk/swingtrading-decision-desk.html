@@ -91,28 +91,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-29 · #7 and #17B on main · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-29 · #8 encyclopedia confirmed complete · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">7</span></h2>
+    <h2>Waiting on you <span class="count">6</span></h2>
     <div class="decisions">
-
-      <!-- #8 Encyclopedia sections 12-15 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="8">Encyclopedia sections 12–15 — ready to publish? (#8)</h3><span class="tag">issue</span></div>
-        <p>Sections 12–15 were written locally but have not been reviewed and merged into <code>encyclopedia.html</code> yet.</p>
-        <ul class="items">
-          <li>Current encyclopedia has 11 sections through Risk Management (live)</li>
-          <li>Sections 12–15 exist in <code>encyclopedia.md</code> but not in the HTML version</li>
-          <li>Review first to make sure they're ready, then add to the HTML with the same styled grid</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#8: A — go ahead, review and publish sections 12-15"><span class="k">A</span><span>Go ahead — review and publish to <code>encyclopedia.html</code>.</span></li>
-          <li data-say="#8: B — not now"><span class="k">B</span><span>Not now — come back to this later.</span></li>
-        </ul>
-        <div class="answer" data-num="8"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #9 USD/JPY expansion -->
       <article class="card">
@@ -261,6 +245,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#8</td><td>Encyclopedia sections 12–15 (you: "A — go ahead, review and publish")</td><td>Sections 12–15 already committed to <code>Trading/encyclopedia.html</code>: Loss Recovery Protocol, Position Sizing Methods, Trading Efficiency, Trader Quotes &amp; Principles. All four have sidebar nav links and scroll-spy IDs. Already live on main.</td></tr>
         <tr><td class="num">#17</td><td>Baseline fixes (you: "B — everything except LICENSE" then "yes go ahead" on LICENSE)</td><td><code>VERSION</code> (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td></tr>
         <tr><td class="num">#7</td><td>Trade log page (you: "A — dedicated page"; "all fine" on test)</td><td><code>Trading/trade-log.html</code> — reads <code>trade_log.md</code> in browser; tiles, tables, keys, empty-state fallback. Nav link on all four pages. On main 2026-11-29.</td></tr>
         <tr><td class="num">#6</td><td>Mobile responsive pass (you: "A — go ahead"; "all fine" on phone test)</td><td>Built and tested 2026-11-29. Header, asset strip, overview grid, Encyclopedia tables. On main.</td></tr>

@@ -12,6 +12,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
 ### Documentation
 - **#17B — Baseline and doc fixes** — `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table format to Keep a Changelog headings; `README.md` gains a Troubleshooting section; `Trading/AGENTS.md` updated from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary scope. *(Local, Claude Sonnet 4.6)*
   `VERSION`, `Trading/CHANGELOG.md`, `README.md`, `Trading/AGENTS.md`
+- **#8 — Encyclopedia sections 12–15 reviewed** — Sections 12 (Loss Recovery Protocol), 13 (Position Sizing Methods), 14 (Trading Efficiency), 15 (Trader Quotes & Principles) confirmed present in `Trading/encyclopedia.html` with sidebar nav links and scroll-spy IDs. Already live. `docs/DECISIONS.md` updated. *(Local, Claude Sonnet 4.6)*
+  `Trading/encyclopedia.html` (no change — confirmed complete), `docs/DECISIONS.md`
 
 ---
 

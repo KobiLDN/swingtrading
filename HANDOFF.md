@@ -4,12 +4,13 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — #17B + LICENSE on main
-**Branches:** `origin/main` at `d20e62a`; `origin/claude/friendly-dijkstra-lBUrd` at `d20e62a` (same)
+**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — #8 encyclopedia confirmed + DD v20
+**Branches:** `origin/main` at `7b57979`; `origin/claude/friendly-dijkstra-lBUrd` at `7b57979` (same, pre-commit)
 
 ## Just done
 
-- **#17B baseline fixes + LICENSE** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, `LICENSE` (All Rights Reserved). **On main (`d20e62a`) 2026-11-29.**
+- **#8 Encyclopedia sections 12–15 confirmed** (local session): Sections 12–15 were already committed to `Trading/encyclopedia.html` — Loss Recovery Protocol, Position Sizing Methods, Trading Efficiency, Trader Quotes & Principles. Sidebar nav links and scroll-spy IDs all present. `docs/DECISIONS.md` updated (#8 moved to Done). Decision Desk updated to v20 (count 7→6, #8 card removed, #8 added to Done table). CHANGELOG updated. **On dev branch, ask Kobi before pushing to main.**
+- **#17B baseline fixes + LICENSE** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, `LICENSE` (All Rights Reserved). **On main (`7b57979`) 2026-11-29.**
 - **#7 Trade log page** (both sessions, cloud version kept): on main as `9d086c2`. Tested.
 - **#6 Mobile responsive pass** (cloud + local sessions): on main. Tested on phone.
 - **Issue #11 — Trader profiles**: Peterffy, Yass, Griffin on main.
@@ -17,8 +18,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-7 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#8** Encyclopedia sections 12–15 (A: review and publish)
+6 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#9** USD/JPY as 7th asset (B: not now)
 - **#10** Retire yfinance fallback (A: retire)
 - **#12** Forward-test predictions (A: go ahead)

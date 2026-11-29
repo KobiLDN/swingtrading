@@ -7,16 +7,6 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-
-### #8 — Encyclopedia sections 12–15
-
-**Question:** Sections 12–15 written locally — ready to review and publish to encyclopedia.html?
-- Recommended: **A — go ahead**
-
-Options: A: Review + publish · B: Not now
-
----
-
 ### #9 — USD/JPY expansion
 
 **Question:** Add USD/JPY as a 7th asset?
@@ -47,6 +37,13 @@ Options: A: Retire — Yahoo RSS replaced it · B: Keep as potential fallback fo
 ---
 
 ## Done
+
+### #8 — Encyclopedia sections 12–15
+
+**Answer:** "A — go ahead, review and publish sections 12–15" (Decision Desk, 2026-11-29)
+**What happened:** Sections 12–15 were already committed to `encyclopedia.html` from a prior local session — Loss Recovery Protocol, Position Sizing Methods, Trading Efficiency, and Trader Quotes & Principles. All four sections have sidebar nav links and are included in the scroll-spy `ids` array. Reviewed and confirmed complete. Already live on main.
+
+---
 
 ### #7 — Trade log UI
 
