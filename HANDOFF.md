@@ -18,8 +18,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-10 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Recommended answer in brackets:
-- **#6** Mobile responsive pass (A: go ahead next session)
+9 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Recommended answer in brackets:
 - **#7** Trade log UI (A: dedicated page)
 - **#8** Encyclopedia sections 12–15 (A: review and publish)
 - **#9** USD/JPY as 7th asset (B: not now)
@@ -30,7 +29,7 @@ The last active session fills this in before ending. The next session reads it f
 - **#16** Unusual options tracker (B: not now; only covers SPY/USO/SLV)
 - **#17** Baseline gaps and out-of-date docs (B: all except LICENSE; needs a licence choice)
 
-Kobi's only Desk comment so far was the "all fine" on the trader profiles test.
+Kobi's Desk answers so far: "all fine" on the trader profiles test, and **#6 approved: do the mobile pass next session** (see below).
 
 ## Known issues / notes
 
@@ -44,4 +43,5 @@ Kobi's only Desk comment so far was the "all fine" on the trader profiles test.
 
 1. Pull `main`, then read `docs/DECISIONS.md`, `docs/ISSUES.md`, `git log`, and the Desk's comments for any answers sent while no chat was open
 2. Refresh the Decision Desk and summarize
-3. Build the approved cards (dev branch first — never push main without asking)
+3. **Build #6, the mobile responsive pass (approved):** breakpoints in `index.html` and `styles/site.css`, stack panels sensibly, test at 375px and 768px (the cloud sandbox has Chromium/Playwright for screenshots). Dev branch first; ask Kobi before main
+4. Build any other cards Kobi has approved since

@@ -95,24 +95,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">10</span></h2>
+    <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
-
-      <!-- #6 Mobile responsive pass -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="6">Mobile responsive pass — do it now or later? (#6)</h3><span class="tag">issue</span></div>
-        <p>The dashboard is at 1440px max-width with no mobile breakpoints. Below ~768px the grid panels stack in an unreviewed order.</p>
-        <ul class="items">
-          <li>No breakpoints currently defined in <code>index.html</code> or <code>styles/site.css</code></li>
-          <li>Most trading is done at a desktop — mobile is a "glance" use case (check signal, copy AI prompt)</li>
-          <li>Would take roughly one session: define breakpoints, stack panels, test on 375px and 768px</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#6: A — go ahead with mobile pass next session"><span class="k">A</span><span>Go ahead next session — do the mobile pass.</span></li>
-          <li data-say="#6: B — not now, desktop-first is fine"><span class="k">B</span><span>Not now — desktop-first is fine for this site.</span></li>
-        </ul>
-        <div class="answer" data-num="6"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #7 Trade log UI -->
       <article class="card">
@@ -287,6 +271,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
+        <tr><td>Mobile responsive pass (#6)<br><span class="say">your "A — next session"</span></td><td>Approved. Breakpoints, panel order, test at 375px and 768px. Dev branch first; I ask before main.</td><td class="state wait">next session</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -298,7 +283,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Mobile pass (#6, if approved), trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
       </tbody>
