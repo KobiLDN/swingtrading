@@ -4,12 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — #17B baseline fixes on dev branch
-**Branches:** `origin/main` at `9d086c2`; `origin/claude/friendly-dijkstra-lBUrd` at `a997b2e` (#17B docs commit)
+**Last active:** local session (Claude Sonnet 4.6), 2026-11-29 — #17B + LICENSE on main
+**Branches:** `origin/main` at `d20e62a`; `origin/claude/friendly-dijkstra-lBUrd` at `d20e62a` (same)
 
 ## Just done
 
-- **#17B baseline fixes + LICENSE** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, `LICENSE` (All Rights Reserved). All on dev branch (`6c74050`). **Waiting to push to main** — ask Kobi.
+- **#17B baseline fixes + LICENSE** (local session): `VERSION` (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, `LICENSE` (All Rights Reserved). **On main (`d20e62a`) 2026-11-29.**
 - **#7 Trade log page** (both sessions, cloud version kept): on main as `9d086c2`. Tested.
 - **#6 Mobile responsive pass** (cloud + local sessions): on main. Tested on phone.
 - **Issue #11 — Trader profiles**: Peterffy, Yass, Griffin on main.
@@ -25,7 +25,6 @@ The last active session fills this in before ending. The next session reads it f
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#15** Green/red calendar heatmap (A: go ahead)
 - **#16** Unusual options tracker (B: not now)
-- **#17B + LICENSE on dev** — push to main? (ask Kobi)
 
 ## Known issues / notes
 
