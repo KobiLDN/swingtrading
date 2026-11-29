@@ -69,7 +69,7 @@ Options: A: Do all of it, LICENSE as MIT · B: Everything except LICENSE · C: N
 ### #6 — Mobile responsive pass
 
 **Answer:** "A — go ahead with mobile pass next session" (Decision Desk, 2026-11-29)
-**What happened:** Approved. Queued for the next working session. Not built yet. Plan: define breakpoints in `styles/site.css` (and `index.html` where needed), stack panels for 375px and 768px viewports, test on mobile. Dev branch first; ask Kobi before main.
+**What happened:** approved for next session, then Kobi sent a second Desk answer, "start the mobile responsive pass", so it was built on the dev branch the same day (see CHANGELOG 2026-11-29). Waiting for Kobi to try it on a phone, then OK for main.
 
 ---
 
