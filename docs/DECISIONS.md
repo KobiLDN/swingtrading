@@ -7,17 +7,6 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-### #6 — Mobile responsive pass
-
-**Question:** Do the mobile responsive pass now, or defer?
-- Site is at 1440px max-width, no mobile breakpoints defined
-- Below ~768px panels stack unreviewed
-- Recommended: **A — go ahead next session**
-
-Options: A: Go ahead next session · B: Not now, desktop-first is fine
-
----
-
 ### #7 — Trade log UI
 
 **Question:** How to surface trade_log.md on the live site?
@@ -76,6 +65,13 @@ Options: A: Do all of it, LICENSE as MIT · B: Everything except LICENSE · C: N
 ---
 
 ## Done
+
+### #6 — Mobile responsive pass
+
+**Answer:** "A — go ahead with mobile pass next session" (2026-11-29)
+**What happened:** Approved. Queued for the next session: define breakpoints in `styles/site.css`, stack panels for 375px and 768px viewports, test on mobile.
+
+---
 
 ### #5 — Dev-first branch workflow
 

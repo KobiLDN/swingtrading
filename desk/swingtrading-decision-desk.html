@@ -95,24 +95,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">11</span></h2>
+    <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
-
-      <!-- #6 Mobile responsive pass -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="6">Mobile responsive pass — do it now or later? (#6)</h3><span class="tag">issue</span></div>
-        <p>The dashboard is at 1440px max-width with no mobile breakpoints. Below ~768px the grid panels stack in an unreviewed order.</p>
-        <ul class="items">
-          <li>No breakpoints currently defined in <code>index.html</code> or <code>styles/site.css</code></li>
-          <li>Most trading is done at a desktop — mobile is a "glance" use case (check signal, copy AI prompt)</li>
-          <li>Would take roughly one session: define breakpoints, stack panels, test on 375px and 768px</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#6: A — go ahead with mobile pass next session"><span class="k">A</span><span>Go ahead next session — do the mobile pass.</span></li>
-          <li data-say="#6: B — not now, desktop-first is fine"><span class="k">B</span><span>Not now — desktop-first is fine for this site.</span></li>
-        </ul>
-        <div class="answer" data-num="6"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #7 Trade log UI -->
       <article class="card">
@@ -266,22 +250,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="17"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- Test card -->
-      <article class="card low">
-        <div class="card-top"><h3>Try the latest build — trader profiles</h3><span class="tag">test</span></div>
-        <p>Three new quant cards were added to the Traders page and pushed to main (2026-11-29).</p>
-        <ul class="items">
-          <li>Open <a href="../Trading/traders.html" target="_blank">Trading/traders.html</a> and scroll to the Quant section — Peterffy, Yass and Griffin should appear after Liang Wenfeng.</li>
-          <li>Sidebar: "T. Peterffy", "Jeff Yass" and "Ken Griffin" pills should appear under Quant and highlight as you scroll past each card.</li>
-          <li>Hero text should read "13 profiles".</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="Tested trader profiles build: all fine"><span class="k">A</span><span>Tested: all fine.</span></li>
-          <li data-say="Tested trader profiles build: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
-        </ul>
-        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
-      </article>
-
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -302,7 +270,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <tbody>
         <tr><td>Decision Desk setup<br><span class="say">this session</span></td><td>Page published, docs/DECISIONS.md + docs/ISSUES.md created, CLAUDE.md updated with link.</td><td class="state done">done</td></tr>
         <tr><td>CLAUDE.md at repo root<br><span class="say">baseline fix</span></td><td>Created, committed, pushed to main and dev branch. Auto-loads push rules + Yahoo RSS note in every session.</td><td class="state done">done</td></tr>
-        <tr><td>Trader profiles (#11)<br><span class="say">your "go on top three"</span></td><td>Peterffy, Yass and Griffin added to <code>Trading/traders.html</code> Quant section. Facts from Wikipedia. Hero: 10 → 13 profiles. Sidebar + scroll-spy updated. On main since 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Docs refresh + issue migration<br><span class="say">your "go"</span></td><td>Done on main: stale rules fixed, CHANGELOG backfilled, GitHub issues moved into <code>docs/ISSUES.md</code>, cards above.</td><td class="state done">done</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
@@ -315,7 +282,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Mobile pass (#6, if approved), trade log page (#7), encyclopedia 12–15 (#8).</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td><b>Mobile responsive pass (#6) — approved.</b> Define breakpoints in <code>styles/site.css</code>, stack panels for 375px and 768px, test. Also: trade log page (#7, if approved), encyclopedia 12–15 (#8, if approved).</td><td>queued / your answers above</td></tr>
         <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16), baseline and doc fixes (#17).</td><td>your answers above</td></tr>
       </tbody>
@@ -327,7 +294,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
-        <tr><td class="num">#11</td><td>Trader profiles — Peterffy, Yass, Griffin (you: "go on top three")</td><td>Three quant cards added to <code>Trading/traders.html</code> after Liang Wenfeng. Facts from Wikipedia. Hero: 10 → 13 profiles. On main 2026-11-29.</td></tr>
+        <tr><td class="num">#6</td><td>Mobile responsive pass (you: "A — go ahead next session")</td><td>Approved 2026-11-29. Queued: breakpoints in <code>styles/site.css</code>, stack panels at 375px and 768px.</td></tr>
+        <tr><td class="num">#11</td><td>Trader profiles — Peterffy, Yass, Griffin (you: "go on top three")</td><td>Three quant cards added to <code>Trading/traders.html</code> after Liang Wenfeng. Facts from Wikipedia. Hero: now 13 profiles. On main 2026-11-29.</td></tr>
         <tr><td class="num">#14</td><td>Analysis crashed on empty AI responses (GitHub issue #5)</td><td>Reasoning switched off plus one retry; on main since 2026-11-29. Cause was the model spending its whole budget thinking.</td></tr>
         <tr><td class="num">#5</td><td>Dev-first branch workflow (you: "rewrite BRANCHES.md with strict rules")</td><td>BRANCHES.md + AGENTS.md rewritten; CLAUDE.md auto-loads rules; both sessions see them from session start.</td></tr>
         <tr><td class="num">#4</td><td>Yahoo Finance RSS for news (you: "don't revert to Alpha Vantage")</td><td>update_news.py rewritten to use Yahoo RSS. No API key required, always populated. Alpha Vantage key was revoked.</td></tr>
