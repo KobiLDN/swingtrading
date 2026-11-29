@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-Read `Trading/AGENTS.md` first — full project guide, file map, API keys, style rules.
+Read `HANDOFF.md` first — last session's state of play, what's waiting, what's next.
+Then read `Trading/AGENTS.md` — full project guide, file map, API keys, style rules.
 
 ## ⛔ Push rules (read before every push)
 
