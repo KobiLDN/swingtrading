@@ -98,3 +98,27 @@ header {
 .theme-btn:hover {
   border-color: var(--accent);
 }
+
+/* ── Mobile header ── */
+@media (max-width: 600px) {
+  header { padding: 0 16px; }
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 48px;
+    padding: 8px 0;
+    gap: 8px 0;
+  }
+  .header-brand { order: 1; flex: 1; }
+  .header-controls { order: 2; }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    gap: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+}

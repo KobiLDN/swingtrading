@@ -511,6 +511,8 @@
   .asset-pill:hover { background: var(--surface2); color: var(--text); }
   .asset-pill.active { background: var(--accent); color: #000; }
 
+  .asset-bar-mobile { display: none; }
+
   /* ── Calendar warning banner ── */
   .calendar-warning {
     background: rgba(245,158,11,.10);
@@ -646,6 +648,24 @@
     h1 { font-size: 18px; }
     .card-row { flex-direction: column; }
     .explainer { width: 100%; }
+    .asset-bar-mobile {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .asset-bar-mobile::-webkit-scrollbar { display: none; }
+    .asset-bar-mobile .asset-pill {
+      flex-shrink: 0;
+      width: auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+    }
   }
   @media (max-width: 480px) {
     .container { padding: 12px; }
@@ -685,6 +705,17 @@
 </nav>
 
 <div class="page-wrap">
+
+<!-- Mobile asset bar — replaces fixed sidebar on small screens -->
+<div class="asset-bar-mobile">
+  <button class="asset-pill active" data-asset="gbpusd" onclick="switchAsset('gbpusd')">GBP/USD</button>
+  <button class="asset-pill" data-asset="eurusd" onclick="switchAsset('eurusd')">EUR/USD</button>
+  <button class="asset-pill" data-asset="xauusd" onclick="switchAsset('xauusd')">XAU/USD</button>
+  <button class="asset-pill" data-asset="xagusd" onclick="switchAsset('xagusd')">XAG/USD</button>
+  <button class="asset-pill" data-asset="spx" onclick="switchAsset('spx')">SPX</button>
+  <button class="asset-pill" data-asset="oil" onclick="switchAsset('oil')">WTI Oil</button>
+</div>
+
 <main class="container">
 
   <!-- Calendar warning (today's high-impact events) — hidden until JS populates it -->
