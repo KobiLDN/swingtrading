@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_OIL = {
-  "generated": "2026-11-30T08:21:18Z",
+  "generated": "2026-11-30T18:59:12Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "USO",
   "slug": "oil",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -11,17 +11,17 @@ window.ANALYSIS_DATA_OIL = {
   "target_1": "N/A",
   "target_2": "N/A",
   "risk_reward": "N/A",
-  "score": "4/10",
-  "analysis": "Price at 137.77 is trading below the EMA 50 (145.96) but above the EMA 200 (129.33), creating a neutral trend condition. The EMA 50 is declining while the EMA 200 is still rising, indicating a potential bearish cross in the making. The recent candlestick patterns show conflicting signals \u2014 two Morning Stars and a Bullish Engulfing suggest buying pressure, but a Bearish Engulfing in the last candle warns of rejection. This mixed pattern action, combined with a neutral RSI (41.21) and a bearish MACD (line below signal, negative histogram), points to indecision rather than a clear directional edge.\n\nNo clear chart patterns like triangles, flags, or double tops/bottoms are evident on the daily timeframe. The price is hovering in a no-man\u2019s land between the EMA 200 support (129.33) and the EMA 50 resistance (145.96). The nearest support below is the psychological 133.00 area, followed by the EMA 200. Resistance sits at 140.00 (round number) and then the EMA 50 at 145.96. The RSI is neutral and shows no divergence, while the MACD remains bearish but without strong momentum \u2014 they agree on a lack of trend conviction.\n\nThe single best trade setup right now is no trade. The signal score of 5/10 reflects the mixed signals: bearish MACD and neutral RSI conflict with bullish candlestick patterns and price above the long-term EMA. The ATR of 4.95 indicates wide daily swings, increasing risk of whipsaw. A buy would lack trend confirmation above the EMA 50, and a sell would risk a bounce off the EMA 200. Waiting for a clearer catalyst \u2014 either a break below 129.33 or a reclaim of 145.96 \u2014 is prudent.",
-  "invalidation": "This setup is invalidated if price closes decisively above 145.96 (triggering a bullish trend shift) or below 129.33 (confirming a bearish breakdown), as either would provide a clear directional bias.",
+  "score": "5/10",
+  "analysis": "The EMA structure shows price (138.86) trading below the 50-period EMA (145.68) but above the 200-period EMA (129.40), creating a neutral trend classification. The price action does not confirm a clear directional bias \u2014 it is caught in the \u201cno-man\u2019s land\u201d between the two key moving averages. The recent candlestick patterns are contradictory: a Morning Star (bullish reversal) followed by a Bearish Engulfing (bearish reversal), indicating indecision and whipsaw risk. This mixed signal supports the neutral trend assessment and argues against entering a directional trade.\n\nRSI at 42.74 is neutral and below 50, suggesting mild bearish momentum but not oversold. MACD remains bearish with the line below the signal line and a negative histogram, which aligns with the short-term bearish bias. However, there is no RSI divergence to confirm exhaustion or reversal. The lack of confluence between the neutral EMA trend and the mildly bearish momentum indicators means the risk/reward is unclear at current price.\n\nKey support is the 200 EMA at 129.40, with a nearer level around 134.03 (a prior swing low). Resistance is the 50 EMA at 145.68, followed by the 150.00 round number. Price is roughly equidistant from both, offering no favorable entry with a defined edge. The signal score of 5/10 reflects this ambiguity \u2014 the setup is not actionable without a clearer catalyst or breakout.",
+  "invalidation": "A decisive close above 145.68 (50 EMA) would turn the trend bullish and invalidate the neutral/wait stance, while a break below 129.40 (200 EMA) would confirm a bearish trend and create a potential sell setup.",
   "support_levels": [
-    133.0,
-    129.33,
-    125.5
+    134.03,
+    129.4,
+    125.0
   ],
   "resistance_levels": [
-    140.0,
-    145.96,
-    150.0
+    145.68,
+    150.0,
+    155.0
   ]
 };

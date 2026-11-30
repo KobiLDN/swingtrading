@@ -1,7 +1,7 @@
 # Last AI Analysis — XAU/USD
 
 **Date:** 2026-11-30
-**Generated:** 2026-11-30T08:21:02Z
+**Generated:** 2026-11-30T18:58:50Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,34 +10,32 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | WAIT |
-| **Confidence** | LOW |
-| **Entry** | N/A |
-| **Stop Loss** | N/A |
-| **Target 1** | N/A |
-| **Target 2** | N/A |
-| **Risk/Reward** | N/A |
+| **Decision** | SELL |
+| **Confidence** | MEDIUM |
+| **Entry** | 3635.64 |
+| **Stop Loss** | 3713.21 |
+| **Target 1** | 3558.07 |
+| **Target 2** | 3480.50 |
+| **Risk/Reward** | 1:1 |
 | **Score** | 4/10 |
-| **Support** | 3620.0, 3575.0, 3500.0 |
-| **Resistance** | 3700.0, 3750.0, 3876.57 |
+| **Support** | 3558.07, 3480.5, 3402.93 |
+| **Resistance** | 3713.21, 3875.84, 4252.11 |
 
 ---
 
 ## Analysis
 
-The daily chart shows a strong downtrend confirmed by price trading well below both the EMA 50 (3876.57) and EMA 200 (4252.3). However, the recent price action does not fully confirm the EMA trend in a clean, impulsive manner. The last five candles include a Bullish Engulfing and Morning Star (bullish reversal signals), followed by a Shooting Star and two Dojis — indicating indecision and a potential loss of downside momentum near the 3650 area. This suggests the downtrend may be pausing or consolidating rather than accelerating.
+The dominant trend structure is a strong downtrend, confirmed by price trading well below both the EMA 50 (3875.84) and EMA 200 (4252.11). The EMA 50 is also below the EMA 200, forming a bearish death cross alignment. However, the recent price action shows a cluster of conflicting candlestick patterns (Bullish Engulfing, Morning Star, Shooting Star, Doji, Bearish Engulfing, Evening Star) over the last five sessions, indicating a volatile, indecisive market attempting to form a base or reversal. The current price at 3635.64 is far from the EMAs, suggesting the downtrend is mature and may be due for a mean-reversion bounce, but the overall path of least resistance remains lower.
 
-No clear additional chart patterns (triangles, flags, double tops/bottoms) are evident on the daily timeframe near current price. The cluster of Dojis and the Shooting Star after a bullish reversal attempt points to a potential range-bound or sideways phase. Key support is the recent swing low near 3620, with further support at 3575 and the psychological 3500 level. Resistance lies at 3700 (recent high), then 3750, and the EMA 50 at 3876.57.
+The RSI at 39.06 is in neutral territory but leaning bearish, not yet oversold, which leaves room for further downside. The MACD shows a bullish crossover (line above signal) with a positive histogram, which is a short-term counter-trend signal. This creates a divergence between the daily trend (bearish) and the momentum oscillator (bullish). Typically, in a strong downtrend, a bullish MACD crossover can be a trap that fades quickly, especially if price fails to break above the nearest resistance. The lack of RSI divergence further weakens the case for a sustained reversal.
 
-RSI at 40.34 is neutral but still below 50, aligning with the bearish bias. However, MACD shows a bullish crossover (line above signal) with a positive histogram, indicating short-term upward momentum divergence from the downtrend. This creates a mixed signal: the trend is bearish, but momentum is trying to turn up. Without a clear RSI divergence or a stronger MACD confirmation (e.g., histogram accelerating), there is no strong confluence for a high-confidence trade.
-
-Given the conflicting signals — strong downtrend vs. recent bullish candlestick patterns and MACD bullish crossover — the best action is to wait. A short entry near current price risks being caught in a consolidation or a short-term bounce. A long entry is premature while price remains below both EMAs and the trend is still down. The 4/10 signal score reflects this low-confidence, mixed environment.
+From a chart pattern perspective, the recent high-low range (approximately 3558 to 3713) could be forming a short-term consolidation rectangle or a bear flag. A break below the recent swing low near 3558 would confirm continuation of the downtrend. Conversely, a break above 3713 (the recent swing high and near the ATR-based resistance) would invalidate the bearish setup. Given the signal score of 4/10, the confluence is weak, but the prevailing trend and the cluster of bearish candlestick patterns (Shooting Star, Bearish Engulfing, Evening Star) in the last three candles tilt the bias toward selling on a retracement or breakdown.
 
 ---
 
 ## Invalidation
 
-A decisive close above 3700 resistance would invalidate the bearish bias and suggest a potential trend reversal, while a break below 3620 support would confirm continued downtrend and open a short setup.
+A daily close above 3713.21 (the recent swing high and ATR-based resistance) would invalidate the bearish setup and suggest a potential trend reversal or at least a stronger bounce toward the EMA 50.
 
 ---
 

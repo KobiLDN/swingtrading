@@ -1,7 +1,14 @@
 window.NEWS_DATA = {
-  "generated": "2026-11-30T08:21:18Z",
+  "generated": "2026-11-30T18:59:13Z",
   "assets": {
     "gbpusd": [
+      {
+        "title": "US Dollar Price Forecast: DXY Eyes 104.40 Near 20-Month High as EUR/USD, GBP/USD Slip",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065831433.html?.tsrc=rss",
+        "time_published": "2026-11-30 06:58",
+        "source": "Finance",
+        "summary": "US dollar price forecast: DXY holds the 104.10 pivot near a 20-month high while EUR/USD slips below 1.0943 and GBP/USD eyes the 1.3055 support."
+      },
       {
         "title": "US Dollar Price Forecast: DXY Slips Below 103.86 as EUR/USD, GBP/USD Weigh ECB, BoE",
         "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064317496.html?.tsrc=rss",
@@ -50,16 +57,23 @@ window.NEWS_DATA = {
         "time_published": "2026-11-19 07:45",
         "source": "Finance",
         "summary": "US dollar price forecast: Fed minutes back more hikes as DXY holds 103.76, EUR/USD stays below 1.0982 and GBP/USD sits under its 1.3154 pivot."
-      },
-      {
-        "title": "US Dollar Price Forecast: DXY Tests 103.74 Near 19-Month High as EUR/USD, GBP/USD Slip",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-073235414.html?.tsrc=rss",
-        "time_published": "2026-11-18 07:32",
-        "source": "Finance",
-        "summary": "US dollar price forecast: DXY tests 103.74 near a 19-month high as Fed officials back more hikes, EUR/USD slips below 1.1000 and GBP/USD holds 1.3174."
       }
     ],
     "eurusd": [
+      {
+        "title": "EUR/USD Weekly Forecast: Euro Stays Cooked as Hot PCE, Fed Hike Bets Keep 1.0886 in Sight",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/eur-usd-weekly-forecast-euro-070000087.html?.tsrc=rss",
+        "time_published": "2026-11-30 07:00",
+        "source": "Finance",
+        "summary": "EUR/USD weekly forecast: the euro trades near 1.0918 below the 1.0955 pivot, with the bias bearish below 1.1025 as hot PCE and Fed hike bets back the dollar."
+      },
+      {
+        "title": "US Dollar Price Forecast: DXY Eyes 104.40 Near 20-Month High as EUR/USD, GBP/USD Slip",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065831433.html?.tsrc=rss",
+        "time_published": "2026-11-30 06:58",
+        "source": "Finance",
+        "summary": "US dollar price forecast: DXY holds the 104.10 pivot near a 20-month high while EUR/USD slips below 1.0943 and GBP/USD eyes the 1.3055 support."
+      },
       {
         "title": "US Dollar Price Forecast: DXY Slips Below 103.86 as EUR/USD, GBP/USD Weigh ECB, BoE",
         "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064317496.html?.tsrc=rss",
@@ -101,23 +115,16 @@ window.NEWS_DATA = {
         "time_published": "2026-11-23 07:00",
         "source": "Finance",
         "summary": "US dollar price forecast: DXY eases below its 103.98 pivot as a half-point Fed hike is priced out, while EUR/USD holds 1.0953 and GBP/USD tests 1.3126."
-      },
-      {
-        "title": "US Dollar Price Forecast: DXY Heads for Fourth Weekly Gain as EUR/USD, GBP/USD Slide, Can 103.70 Hold?",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-070000608.html?.tsrc=rss",
-        "time_published": "2026-11-20 07:00",
-        "source": "Finance",
-        "summary": "US dollar price forecast: AI jitters and Fed hike bets put DXY on track for a fourth weekly gain as EUR/USD holds 1.0960 and GBP/USD tests 1.3080."
-      },
-      {
-        "title": "Debt, and 4.9% Yields: The Gutsy Bet on French Bonds",
-        "url": "https://finance.yahoo.com/m/eb82097f-cf02-3ab0-9a59-dafa29f909e2/debt%2C-and-4.9%25-yields%3A-the.html?.tsrc=rss",
-        "time_published": "2026-11-19 16:55",
-        "source": "Finance",
-        "summary": "Bond investors with a hefty risk tolerance might want to invest in 10-year French bonds."
       }
     ],
     "usdjpy": [
+      {
+        "title": "3 Japanese Exporter Stocks Facing A Stronger Yen Including Fanuc Stock",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-exporter-stocks-facing-121052823.html?.tsrc=rss",
+        "time_published": "2026-11-30 12:10",
+        "source": "Finance",
+        "summary": "Japanese exporters suddenly sit in a very different world. A likely Bank of Japan rate hike, a firmer yen and moderating but persistent inflation could all reshape how foreign revenue translates back into yen, affecting both costs and competitiveness. That shift creates potential openings as well as"
+      },
       {
         "title": "BC-Nikkei 225 Futures",
         "url": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-210014486.html?.tsrc=rss",
@@ -166,13 +173,6 @@ window.NEWS_DATA = {
         "time_published": "2026-11-26 12:45",
         "source": "Trefis",
         "summary": "For questions about this article or underlying research, email help@trefis.com."
-      },
-      {
-        "title": "3 Japanese Exporter Stocks To Watch As A Weaker Yen Lifts Overseas Earnings",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-exporter-stocks-watch-100948109.html?.tsrc=rss",
-        "time_published": "2026-11-26 10:09",
-        "source": "Finance",
-        "summary": "Japan\u2019s rates story is finally moving, and the weaker yen is again reshaping the playing field for exporters just as the Bank of Japan talks tougher on inflation. That mix of currency pressure, rising funding costs, and global demand for AI related goods is creating winners and potential traps. This"
       }
     ],
     "xauusd": [],
@@ -227,11 +227,11 @@ window.NEWS_DATA = {
         "summary": "Spot gold was down 3% while spot silver dropped below $50 an ounce for the first time since November 2025."
       },
       {
-        "title": "She Bought Silver at 66 to Protect Her Social Security From Inflation. Her 2027 Raise Is 3.6%, and the Silver Fund Is Down 44.71% This Year",
-        "url": "https://247wallst.com/personal-finance/social-security/2026/11/28/she-bought-silver-at-66-to-protect-her-social-security-from-inflation-her-2027-raise-is-3-6-and-the-silver-fund-is-down-44-71-this-year/?.tsrc=rss",
-        "time_published": "2026-11-28 21:04",
-        "source": "247wallst",
-        "summary": "A retiree bought silver to shield her Social Security from rising prices, and the plan split in two directions by November. Even a profit would carry a hidden tax twist that reaches into the very check she hoped to protect."
+        "title": "Silver and Gold May Have Bottomed. Wheaton Precious Metals Poised to Shine.",
+        "url": "https://finance.yahoo.com/m/98fa16f0-dc1c-344c-b8e0-7ea45a88c86b/silver-and-gold-may-have.html?.tsrc=rss",
+        "time_published": "2026-11-30 17:20",
+        "source": "Finance",
+        "summary": "Wheaton\u2019s streaming business gives it exposure to rising gold and silver prices. The stock\u2019s chart points to a potential breakout above $145.38."
       }
     ],
     "spx": [
@@ -250,46 +250,46 @@ window.NEWS_DATA = {
         "summary": "Two funds each hold 500 of the largest US companies, yet one quietly bets on growth and charges less to own it. After a rough stretch for tech, the gap between them is getting hard to ignore."
       },
       {
-        "title": "Should State Street SPDR S&P 500 ETF Trust (SPY) Be on Your Investing Radar?",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/state-street-spdr-p-500-102002352.html?.tsrc=rss",
-        "time_published": "2026-11-27 10:20",
+        "title": "Can Qualcomm Keep Paying More Than It Brings In?",
+        "url": "https://www.trefis.com/stock/qcom/articles/629728/can-qualcomm-keep-paying-more-than-it-brings-in/2026-11-30?.tsrc=rss",
+        "time_published": "2026-11-30 15:11",
+        "source": "Trefis",
+        "summary": "Today's big story: Will The Nasdaq Jump Before Dec 31."
+      },
+      {
+        "title": "4 Utility Dividend Stocks That Lagged in 2026 Still Pay Dependable Passive Income",
+        "url": "https://247wallst.com/investing/2026/11/30/4-utility-dividend-stocks-that-lagged-in-2026-still-pay-dependable-passive-income/?.tsrc=rss",
+        "time_published": "2026-11-30 14:56",
+        "source": "247wallst",
+        "summary": "Four utilities trailed the market this year, and three of them spend more on construction than their operations earn. So how does the dividend get paid, and which of these payers actually stands on solid ground?"
+      },
+      {
+        "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Monday as Tech Stocks Extend Recovery",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140850790.html?.tsrc=rss",
+        "time_published": "2026-11-30 14:08",
         "source": "Finance",
-        "summary": "Style Box ETF report for SPY"
+        "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was up 0.3% and the actively trad"
       },
       {
-        "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Friday Amid Technology Stock Rebound",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140653942.html?.tsrc=rss",
-        "time_published": "2026-11-27 14:06",
-        "source": "Finance",
-        "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was up 1.7%, and the actively tra"
-      },
-      {
-        "title": "JEPI Gets the Attention. JPMorgan\u2019s 0.12% Quality ETF Has Quietly Grown Past $9 Billion",
-        "url": "https://247wallst.com/investing/etf/2026/11/27/jepi-gets-the-attention-jpmorgans-0-12-quality-etf-has-quietly-grown-past-9-billion/?.tsrc=rss",
-        "time_published": "2026-11-27 13:03",
+        "title": "This Covered Call ETF Has Been Paying Income Since 2014, Six Years Before JEPI Existed",
+        "url": "https://247wallst.com/investing/etf/2026/11/30/this-covered-call-etf-has-been-paying-income-since-2014-six-years-before-jepi-existed/?.tsrc=rss",
+        "time_published": "2026-11-30 13:43",
         "source": "247wallst",
-        "summary": "JEPI hogs the spotlight with retirees, but its overlooked JPMorgan sibling holds Apple, Microsoft, and NVIDIA in a very different way than the S&P 500 does. Here is what it owns, where it stumbles, and who should skip it."
+        "summary": "Most retirees credit JEPI with pioneering covered call income, but an older rival has quietly paid monthly since 2014. How does it compare on fees, yield, and returns, and why does almost nobody know its name?"
       },
       {
-        "title": "Palantir Went From Defense Contractor to AI Powerhouse. Here\u2019s What Early Investors Made",
-        "url": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/?.tsrc=rss",
-        "time_published": "2026-11-29 18:32",
+        "title": "Costco Just Paid Another Special Dividend. Here\u2019s What a $1,000 Investment 20 Years Ago Would Be Worth",
+        "url": "https://247wallst.com/investing/2026/11/30/costco-just-paid-another-special-dividend-heres-what-a-1000-investment-20-years-ago-would-be-worth/?.tsrc=rss",
+        "time_published": "2026-11-30 18:47",
         "source": "247wallst",
-        "summary": "Palantir's revenue nearly doubled and its AI platform won over corporate America, yet some buyers from a year ago are trailing the market. Find out what five years of patience paid, and why the next five may look nothing like them."
+        "summary": "Costco's thin markups and membership fees have fueled two decades of outperformance, yet the stock now carries a valuation that leaves little room for error. Can the next 20 years deliver anything close to the last?"
       },
       {
-        "title": "Jordi Visser Expects a \u201cV Bottom\u201d for Stocks, Not a Long Slump",
-        "url": "https://247wallst.com/investing/2026/11/29/jordi-visser-expects-a-v-bottom-for-stocks-not-a-long-slump/?.tsrc=rss",
-        "time_published": "2026-11-29 17:17",
+        "title": "Bill Ackman Sees \u201cBull Run\u201d To End 2026, As Stocks Look \u201cPretty Cheap.\u201d His Fund Had Over $6 Billion In These 3 Tech Stocks",
+        "url": "https://247wallst.com/investing/2026/11/30/bill-ackman-sees-bull-run-to-end-2026-as-stocks-look-pretty-cheap-his-fund-had-over-6-billion-in-these-3-tech-stocks/?.tsrc=rss",
+        "time_published": "2026-11-30 16:03",
         "source": "247wallst",
-        "summary": "Stocks bounced hard after a brutal month, but one analyst says the real question is whether the rebound is a clean snapback or a trap. Inflation and a hawkish Fed could decide which shape the recovery takes."
-      },
-      {
-        "title": "IonQ Revenue Surges 336%. Has The Quantum Computing Revolution Arrived?",
-        "url": "https://247wallst.com/investing/2026/11/29/ionq-revenue-surges-336-has-the-quantum-computing-revolution-arrived/?.tsrc=rss",
-        "time_published": "2026-11-29 17:05",
-        "source": "247wallst",
-        "summary": "IonQ posted a blockbuster quarter and a billion-dollar backlog, yet its stock keeps sliding while the cash burn accelerates. Behind the headline numbers, one figure may decide whether demand can ever turn into real profit."
+        "summary": "Bill Ackman bets a Fed rate hike will clear the way for hedge funds to buy the dip, even as he warned a week earlier of a coming mistake. Pershing Square's biggest tech positions show where his money sat."
       }
     ],
     "oil": [
@@ -329,25 +329,25 @@ window.NEWS_DATA = {
         "summary": "Energy stocks were edging higher pre-bell Wednesday, with the State Street Energy Select Sector SPDR"
       },
       {
+        "title": "Exchange-Traded Funds, US Equities Rise After Midday",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-us-equities-182717670.html?.tsrc=rss",
+        "time_published": "2026-11-30 18:27",
+        "source": "Finance",
+        "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV rose. Actively traded I"
+      },
+      {
+        "title": "Sector Update: Energy Stocks Edge Higher Pre-Bell Monday",
+        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-edge-higher-142506442.html?.tsrc=rss",
+        "time_published": "2026-11-30 14:25",
+        "source": "Finance",
+        "summary": "Energy stocks were edging higher pre-bell Monday, with the State Street Energy Select Sector SPDR ET"
+      },
+      {
         "title": "Sector Update: Energy Stocks Lean Lower Pre-Bell Wednesday",
         "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-lean-lower-142158117.html?.tsrc=rss",
         "time_published": "2026-11-25 14:21",
         "source": "Finance",
         "summary": "Energy stocks were leaning lower pre-bell Wednesday, with the State Street Energy Select Sector SPDR"
-      },
-      {
-        "title": "Sector Update: Energy Stocks Edge Higher Pre-Bell Tuesday",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-edge-higher-142401057.html?.tsrc=rss",
-        "time_published": "2026-11-24 14:24",
-        "source": "Finance",
-        "summary": "Energy stocks were edging higher pre-bell Tuesday, with the State Street Energy Select Sector SPDR E"
-      },
-      {
-        "title": "Sector Update: Energy Stocks Mixed in Early Thursday Trading",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-mixed-early-143651830.html?.tsrc=rss",
-        "time_published": "2026-11-19 14:36",
-        "source": "Finance",
-        "summary": "Energy stocks were mixed in early trading on Thursday, with the State Street Energy Select Sector SP"
       }
     ]
   }

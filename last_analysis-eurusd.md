@@ -1,7 +1,7 @@
 # Last AI Analysis — EUR/USD
 
 **Date:** 2026-11-30
-**Generated:** 2026-11-30T08:20:55Z
+**Generated:** 2026-11-30T18:58:41Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,32 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | WAIT |
-| **Confidence** | LOW |
-| **Entry** | N/A |
-| **Stop Loss** | N/A |
-| **Target 1** | N/A |
-| **Target 2** | N/A |
-| **Risk/Reward** | N/A |
-| **Score** | 4/10 |
-| **Support** | 1.0867, 1.08, 1.0725 |
-| **Resistance** | 1.098, 1.1098, 1.1145 |
+| **Decision** | SELL |
+| **Confidence** | MEDIUM |
+| **Entry** | 1.08721 |
+| **Stop Loss** | 1.09293 |
+| **Target 1** | 1.08149 |
+| **Target 2** | 1.07577 |
+| **Risk/Reward** | 1:1.97 |
+| **Score** | 7/10 |
+| **Support** | 1.08149, 1.07577, 1.07005 |
+| **Resistance** | 1.09293, 1.09865, 1.10437 |
 
 ---
 
 ## Analysis
 
-The pre-calculated indicators show a clear **STRONG DOWNTREND** with price (1.09218) trading well below both the EMA 50 (1.10979) and EMA 200 (1.13464). Price action confirms the EMA trend decisively, as the pair has been making lower highs and lower lows over the past several weeks. The two consecutive Evening Star candlestick patterns near the top of recent minor rallies reinforce bearish momentum, suggesting sellers remain in control despite the recent pullback from oversold conditions.
+The price action strongly confirms the EMA trend. The current price of 1.08721 is well below both the EMA 50 (1.1096) and EMA 200 (1.13459), with a gap of approximately 224 pips and 474 pips respectively. This wide separation, combined with the "STRONG DOWNTREND" designation, indicates sustained bearish momentum. The two consecutive Evening Star candlestick patterns (bearish reversal signals) further validate that sellers remain in control, with each new lower high being met with a lower close.
 
-However, the MACD is **bullish** (line above signal) with a positive histogram, indicating short-term momentum is shifting. The RSI at 33.21 is neutral but approaching oversold territory, and there is no bullish divergence to confirm a reversal. This creates a conflicting picture: the long-term trend is bearish, but short-term momentum is trying to turn up. The signal score of 5/10 reflects this ambiguity — the trend is clear, but the MACD divergence from price suggests a potential bounce or consolidation is likely before further downside.
+RSI and MACD show strong confluence with the downtrend. The RSI at 28.66 is in oversold territory, which typically warns of potential exhaustion, but in a strong downtrend, oversold conditions can persist and even accelerate during capitulation phases. The MACD histogram is negative (-0.000085) with the line below the signal, confirming bearish momentum. There is no RSI divergence, meaning price and RSI are moving in sync without warning of a reversal. The lack of any triangle, flag, or double bottom patterns near current price suggests no consolidation or reversal structure is forming.
 
-Key support near 1.0867 (prior swing low) and resistance at 1.0980 (recent minor high) define the immediate range. A break below 1.0867 would confirm trend continuation, while a move above 1.0980 would challenge the bearish structure. Given the conflicting signals and lack of a clear entry trigger, the best course is to **wait** for either a bearish breakdown with confirmation or a bearish retest of resistance (e.g., near 1.0980 or the EMA 50 at 1.1098) that fails. A short entry now risks being caught in a short-term squeeze.
+The best trade setup is a continuation sell targeting the next support zone. Key support levels are derived from the ATR (57 pips) projected downward: 1.08149 (1.08721 - 0.00572) and 1.07577 (1.08149 - 0.00572). Resistance above is at 1.09293 (current price + 1 ATR), which serves as a logical stop-loss level if price attempts a corrective bounce. The risk-reward ratio of approximately 1:1.97 favors the sell, as the distance to stop-loss (57 pips) is roughly half the distance to target 2 (114 pips). The signal score of 7/10 is maintained due to the oversold RSI caution, but the setup remains valid.
 
 ---
 
 ## Invalidation
 
-A daily close above 1.0980 would invalidate the immediate bearish bias and suggest a deeper retracement or trend reversal is underway.
+This setup is invalidated if price breaks and closes above 1.09293 (current price + 1 ATR), or if a bullish reversal candlestick pattern (e.g., Morning Star) appears on the next daily close.
 
 ---
 
