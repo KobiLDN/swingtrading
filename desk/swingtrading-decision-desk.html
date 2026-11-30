@@ -91,29 +91,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · issues #19–#23 logged · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · forward test built on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">10</span></h2>
+    <h2>Waiting on you <span class="count">12</span></h2>
     <div class="decisions">
-
-      <!-- #12 Forward-test predictions -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="12">Forward-test the AI's predictions — build it? (#12)</h3><span class="tag">issue</span></div>
-        <p>Instead of backtesting: record each day's call, then check the next day how close it was. Logged earlier as GitHub issue #3.</p>
-        <ul class="items">
-          <li>Store each day's BUY/SELL/WAIT with entry, stop and targets (already produced by the daily analysis)</li>
-          <li>Next morning, score it against the new candle and keep a running hit-rate per asset</li>
-          <li>Your "current events" idea means feeding the day's news headlines into the prompt, which also makes the analysis better</li>
-          <li>A fair test needs weeks of data before the hit-rate means anything</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#12: A — go ahead, build the forward test"><span class="k">A</span><span>Go ahead — design and build it.</span></li>
-          <li data-say="#12: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="12"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #13 Trump posts -->
       <article class="card">
@@ -256,6 +239,56 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="23"><span class="lbl">Your answer</span></div>
       </article>
 
+      <!-- #24 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="24">The calendar stretches the page sideways on phones (#24)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Live on the site now: on a 375–414px phone the calendar table is wider than the screen, so the whole page scrolls sideways</li>
+          <li>It shows whenever the calendar has events (3 this week); hide the calendar and the page fits</li>
+          <li>I missed it in the mobile pass: my test browser blocked the chart library, so the page never drew the calendar</li>
+          <li>Fix: let the calendar table scroll inside its card</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#24: A — fix it"><span class="k">A</span><span>Fix it (small CSS change).</span></li>
+          <li data-say="#24: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="24"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #25 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="25">Forex and gold data includes weekend candles (#25)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>29 of 100 stored candles for GBP/USD, EUR/USD and USD/JPY are Saturday or Sunday, 14 for gold, none for silver, SPX or oil</li>
+          <li>They are quieter than weekdays, so ATR, RSI and the EMAs run over fewer real trading days and ATR is pulled down</li>
+          <li>Real forex markets are closed at weekends, so the data source may not be meant to return them</li>
+          <li>Fix: confirm, then drop weekend candles before computing indicators. That changes every forex and gold signal, hence your OK first</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#25: A — investigate, then drop weekend candles if confirmed"><span class="k">A</span><span>Investigate, and drop them if confirmed.</span></li>
+          <li data-say="#25: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="25"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- Test card -->
+      <article class="card low">
+        <div class="card-top"><h3>Try the latest build — forward test</h3><span class="tag">test</span></div>
+        <p>The forward test (#12) is on the dev preview only: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a> and scroll to the new "Forward test" card under the AI Analysis card. Tap through the asset pills; it follows the asset.</p>
+        <ul class="items">
+          <li><b>What it shows:</b> every daily AI call since June (577 real calls, rebuilt from the saved history, not hindsight) scored against what the market did next, with the latest 10 BUY/SELL calls in a table. So far: right on direction 57% next day and 63% after 5 days (164 calls), and WAIT on 71% of days.</li>
+          <li><b>How to read it:</b> a coin flip is 50%. Windows overlap, the assets move together, it is only a few months and the model changed in that time, so treat it as a rough guide, not proof. The card says this too.</li>
+          <li><b>Tested by me:</b> every asset's figures match an independent recalculation; 17 hand-worked tests of the scoring rules; one past call re-derived from raw data; tomorrow's run simulated (new call added, yesterday scored, a repeat run changes nothing).</li>
+          <li><b>Known, separate:</b> on a phone the page may scroll sideways because of the calendar (#24 below). That is not caused by this card.</li>
+          <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="Tested the forward test on dev: all fine, OK for main and run the workflow"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily job once.</span></li>
+          <li data-say="Tested the forward test on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+        </ul>
+        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
+      </article>
+
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -280,6 +313,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Tested on your phone: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
+        <tr><td>Forward test (#12)<br><span class="say">your "A — go ahead"</span></td><td>Built on the dev branch: daily step, dashboard card, 577 real past calls backfilled. Tested. Waiting for your look. Not on main.</td><td class="state wait">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -291,8 +325,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Answer the cards above — 10 decisions waiting.</td><td>your answers above</td></tr>
-        <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Answer the cards above — 11 decisions waiting, plus the forward-test check.</td><td>your answers above</td></tr>
+        <tr><td class="date">Also queued</td><td>Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>
   </section>

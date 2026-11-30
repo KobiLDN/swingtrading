@@ -637,6 +637,23 @@
     margin-top: 8px;
   }
 
+  /* ── Forward test card ── */
+  #forecast-card { min-width: 0; }   /* lets the wide table scroll inside the card instead of widening the page */
+  .fc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .fc-tile { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .fc-tile-num { font-family: var(--mono); font-size: 18px; font-weight: 700; line-height: 1.15; }
+  .fc-tile-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .fc-tile-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+  .fc-all  { font-size: 12px; color: var(--text); margin-bottom: 8px; }
+  .fc-note { font-size: 12px; color: var(--muted); background: var(--surface2); border-left: 3px solid var(--yellow); border-radius: 0 6px 6px 0; padding: 8px 12px; margin-bottom: 12px; line-height: 1.55; }
+  .fc-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .fc-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .fc-tbl th { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .fc-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; font-family: var(--mono); }
+  .fc-tbl tr:last-child td { border-bottom: none; }
+  .fc-buy { color: var(--green); font-weight: 600; } .fc-sell { color: var(--red); font-weight: 600; }
+  .fc-ok { color: var(--green); } .fc-bad { color: var(--red); } .fc-pend { color: var(--muted); }
+
   /* ── Responsive ── */
   @media (max-width: 768px) {
     /* Asset sidebar becomes a scrollable pill strip under the header (was hidden, leaving no way to switch assets) */
@@ -968,6 +985,20 @@
     <div style="font-size:10px;color:var(--muted);margin-top:10px" id="analysis-meta"></div>
   </div>
 
+  <!-- Forward test: how past AI calls turned out -->
+  <div class="card" id="forecast-card" style="display:none">
+    <div class="card-title">Forward test — how the AI's past calls turned out · <span id="fc-asset"></span></div>
+    <div class="fc-tiles" id="fc-tiles"></div>
+    <div class="fc-all" id="fc-all"></div>
+    <div class="fc-note" id="fc-note"></div>
+    <div class="fc-tbl-wrap" id="fc-table"></div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">
+      Every daily call is saved and scored against what the market did next. These are the real calls made at the time (rebuilt from the saved history since June 2026), not hindsight.
+      Scored against the price the AI was shown. "Direction" = the close 1 or 5 daily candles later is on the called side. "Plan" = within 5 candles, whether target 1 or the stop was touched first (a day touching both counts as the stop).
+      WAIT is not right or wrong; we only count how often price still moved more than 1 ATR. A "day" is one daily candle as stored: forex and gold data here include weekend candles, so their 5 days are 5 calendar days, while stocks and ETFs skip weekends. The model and prompt changed over this period.
+    </div>
+  </div>
+
   <!-- Position Size Calculator -->
   <div class="card">
     <div class="card-title">Position Size Calculator</div>
@@ -1069,6 +1100,8 @@
 <script src="calendar-data.js"></script>
 <!-- News sentiment -->
 <script src="news-data.js"></script>
+<!-- Forward test -->
+<script src="forecast-data.js"></script>
 <script>
 // ── Theme ────────────────────────────────────────────────────────────────────
 function toggleTheme() {
@@ -1309,6 +1342,7 @@ function switchAsset(slug) {
   calcPosition();
   var labels = { gbpusd: 'GBP/USD', eurusd: 'EUR/USD', usdjpy: 'USD/JPY', xauusd: 'XAU/USD', xagusd: 'XAG/USD', spx: 'SPX', oil: 'WTI Crude Oil' };
   renderNews(slug, labels[slug] || slug.toUpperCase());
+  renderForecast(slug, labels[slug] || slug.toUpperCase());
 }
 
 // ── Chart ────────────────────────────────────────────────────────────────────
@@ -1919,6 +1953,85 @@ function verdictClass(v) {
   if (v.includes('SELL'))  return 'sell';
   if (v.includes('WATCH')) return 'watch';
   return '';
+}
+
+// ── Forward test ────────────────────────────────────────────────────────────
+function fcStats(recs) {
+  var s = { calls: recs.length, buy: 0, sell: 0, wait: 0, n1: 0, ok1: 0, n5: 0, ok5: 0, lv: 0, t1: 0, stop: 0, open: 0, wn: 0, wbig: 0 };
+  recs.forEach(function(r) {
+    if (r.decision === 'BUY') s.buy++; else if (r.decision === 'SELL') s.sell++; else s.wait++;
+    if (r.decision === 'WAIT') {
+      if (r.h1 && r.h1.big_move !== null && r.h1.big_move !== undefined) { s.wn++; if (r.h1.big_move) s.wbig++; }
+      return;
+    }
+    if (r.h1) { s.n1++; if (r.h1.dir_ok) s.ok1++; }
+    if (r.h5) {
+      s.n5++; if (r.h5.dir_ok) s.ok5++;
+      if (r.stop !== null && r.stop !== undefined) {
+        s.lv++;
+        if (r.h5.first === 't1') s.t1++; else if (r.h5.first === 'stop') s.stop++; else s.open++;
+      }
+    }
+  });
+  return s;
+}
+function fcPct(a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; }
+
+function renderForecast(slug, label) {
+  var card = el('forecast-card');
+  var fd = window.FORECAST_DATA;
+  if (!card) return;
+  var recs = (fd && fd.assets && fd.assets[slug]) || [];
+  if (!recs.length) { card.style.display = 'none'; return; }
+
+  el('fc-asset').textContent = label;
+  var s = fcStats(recs);
+  var tiles = [
+    [s.calls + ' calls', s.buy + ' BUY · ' + s.sell + ' SELL · ' + s.wait + ' WAIT', 'saved and scored'],
+    [fcPct(s.ok1, s.n1), s.ok1 + ' of ' + s.n1, 'BUY/SELL right on direction, next day'],
+    [fcPct(s.ok5, s.n5), s.ok5 + ' of ' + s.n5, 'BUY/SELL right on direction, after 5 days'],
+    [s.lv ? s.t1 + ' / ' + s.stop + ' / ' + s.open : '—', 'target / stop / neither', 'which came first within 5 days (' + s.lv + ' calls)'],
+    [fcPct(s.wbig, s.wn), s.wbig + ' of ' + s.wn, 'WAIT days where price still moved over 1 ATR next day']
+  ];
+  el('fc-tiles').innerHTML = tiles.map(function(t) {
+    return '<div class="fc-tile"><div class="fc-tile-num">' + t[0] + '</div><div class="fc-tile-sub">' + t[1] + '</div><div class="fc-tile-lbl">' + t[2] + '</div></div>';
+  }).join('');
+
+  // All assets together
+  var all = [];
+  Object.keys(fd.assets).forEach(function(k) { all = all.concat(fd.assets[k]); });
+  var a = fcStats(all);
+  el('fc-all').innerHTML = '<b>All assets together:</b> ' + fcPct(a.ok1, a.n1) + ' right next day (' + a.ok1 + ' of ' + a.n1 + '), ' + fcPct(a.ok5, a.n5) + ' right after 5 days (' + a.ok5 + ' of ' + a.n5 + '). It said WAIT on ' + fcPct(a.wait, a.calls) + ' of days.';
+
+  var note = 'A coin flip is right 50% of the time.';
+  if (s.n1 < 30) note = 'Too early to read much into this: only ' + s.n1 + ' scored BUY/SELL calls for this asset, and numbers this small are mostly noise. ' + note;
+  else note += ' Even with ' + s.n1 + ' calls, 5-day windows overlap and the assets tend to move together, so treat the percentages as a rough guide, not proof.';
+  el('fc-note').textContent = note;
+
+  // Recent BUY/SELL calls
+  var rows = recs.filter(function(r) { return r.decision !== 'WAIT'; }).slice(-10).reverse();
+  function cell(h) {
+    if (!h) return '<td class="fc-pend">…</td>';
+    var mv = (h.move_pct > 0 ? '+' : '') + h.move_pct.toFixed(2) + '%';
+    return '<td class="' + (h.dir_ok ? 'fc-ok' : 'fc-bad') + '">' + (h.dir_ok ? '✓ ' : '✗ ') + mv + '</td>';
+  }
+  function plan(r) {
+    if (!r.h5) return '<td class="fc-pend">…</td>';
+    if (r.stop === null || r.stop === undefined) return '<td class="fc-pend">—</td>';
+    var f = r.h5.first;
+    if (f === 't1') return '<td class="fc-ok">target first</td>';
+    if (f === 'stop') return '<td class="fc-bad">stop first' + (r.h5.ambiguous ? '*' : '') + '</td>';
+    return '<td class="fc-pend">neither</td>';
+  }
+  var dp = (window.PRICES_DATA && window.PRICES_DATA.decimals) || 5;
+  el('fc-table').innerHTML = rows.length
+    ? '<table class="fc-tbl"><thead><tr><th>Date</th><th>Call</th><th>Conf.</th><th>Score</th><th>Price</th><th>Next day</th><th>5 days</th><th>Plan (5d)</th></tr></thead><tbody>' +
+      rows.map(function(r) {
+        return '<tr><td>' + r.date + '</td><td class="' + (r.decision === 'BUY' ? 'fc-buy' : 'fc-sell') + '">' + r.decision + '</td><td>' + (r.confidence || '—') +
+          '</td><td>' + (r.score === null || r.score === undefined ? '—' : r.score) + '</td><td>' + Number(r.price).toFixed(dp) + '</td>' + cell(r.h1) + cell(r.h5) + plan(r) + '</tr>';
+      }).join('') + '</tbody></table>'
+    : '<div style="font-size:12px;color:var(--muted)">No BUY or SELL calls yet for this asset.</div>';
+  card.style.display = 'block';
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────

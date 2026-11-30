@@ -218,6 +218,15 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 
 `update_calendar.py` fetches from two sources: **Forex Factory** JSON feeds (primary — no API key needed, always populated) and Twelve Data `/economic_calendar` (supplementary — adds events not already in FF). The two are merged and deduplicated by normalised (date, currency, title prefix). Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
 
+## Forward Test
+
+`update_forecasts.py` runs in `generate-analysis.yml` after the analysis and news steps. It saves each day's AI call and scores older calls against what the market did next, writing `forecast-data.js` (`window.FORECAST_DATA`, one record per asset per day). The dashboard shows it as the "Forward test" card under the AI Analysis card.
+
+- **Reference price** is the price the AI was shown (`price` in `prices-{slug}.json`), not the candle's final close, because forex and gold candles are still forming at 06:10 UTC. The AI's own "entry" is ignored (it matches the shown price in 96% of calls).
+- **Horizons:** 1 and 5 daily candles later. Forex and gold data here include weekend candles, so their 5 days are 5 calendar days.
+- **Direction right:** the close at the horizon is on the called side. **Plan:** within 5 candles, did target 1 or the stop get touched first (both in one candle counts as the stop)? **WAIT** is not scored; we count how often price still moved over 1 ATR.
+- `Trading/backfill_forecasts.py` is a one-off that rebuilt the history from git (the clone must be unshallowed first: `git fetch --unshallow`). `Trading/test_forecasts.py` holds the hand-checked scoring tests: `python -m unittest Trading/test_forecasts.py`.
+
 ## News Feed
 
 `update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the seven assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, USD/JPY→`JPY=X`, XAU/USD→`GC=F`, Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.

@@ -13,7 +13,7 @@ Numbers are shared with `docs/DECISIONS.md` and never reused. "GH #n" is the old
 
 Your words: make a prediction, then see tomorrow how close the AI was, based on current events impacting price.
 Sketch: store each day's BUY/SELL/WAIT call with its levels, score it against the next day's candle, show a running hit-rate. The "current events" part would feed the news headlines into the prompt.
-Waiting on: Desk card #12.
+**Built on dev 2026-11-30** (Kobi: "A — go ahead"). Daily job step + dashboard card + a backfill of 577 real past calls from git history. Waiting for Kobi's test and OK for main (Desk test card).
 
 ### #13 — Track Trump posts that move markets (GH #4)
 
@@ -75,6 +75,20 @@ Waiting on: Desk card #22.
 They were migrated to this file (#11–#15) and GitHub Issues is no longer the tracker, but the originals are still open on GitHub (#5, the fixed AI-response bug, is open too). This is housekeeping outside the repo files.
 Fix sketch: close them with a one-line comment pointing here.
 Waiting on: Desk card #23.
+
+### #24 — The economic calendar stretches the page sideways on phones (live on main)
+
+Found 2026-11-30 while testing #12. At 375px and 414px wide the calendar card is 413px with a 383px table that cannot wrap, so the whole page becomes 425px wide and scrolls sideways. Hide the calendar and the page fits exactly. It appears whenever the calendar has events (3 this week), so it is live on main now.
+My #6 phone audits missed it: with the chart library blocked in my test browser, the page code stopped before it drew the calendar. I only caught it once I stubbed the chart library out.
+Fix sketch: let the calendar table scroll inside its card, and make every card in the page column allowed to shrink (`.container > *`).
+Waiting on: Desk card #24.
+
+### #25 — Forex and gold price data includes Saturday and Sunday candles
+
+Found 2026-11-30. Of the 100 stored candles, GBP/USD, EUR/USD and USD/JPY have 29 weekend candles each, gold has 14, silver, SPX and oil have none. They are real-looking candles, not flat copies, but quieter (Saturday 28 Nov range 0.0017 vs Friday 0.0046). Real forex markets are closed at weekends, so check whether the data source is meant to return them.
+Effect: ATR, RSI, the EMAs and the pattern detectors all run over these candles, so their periods cover fewer real trading days and ATR is pulled down. The forward test (#12) just counts candles as the dashboard does, so its "5 days" for forex are 5 calendar days.
+Fix sketch: confirm against the source, then drop Saturday and Sunday candles in `update_prices.py` before computing indicators. That changes every forex and gold indicator and signal score, so it needs your OK first.
+Waiting on: Desk card #25.
 
 ---
 
