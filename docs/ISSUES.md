@@ -46,12 +46,6 @@ Points to settle before building:
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
 Waiting on: Desk card #18.
 
-### #19 — Gold news card is empty (Yahoo returns no headlines for XAUUSD=X)
-
-Found 2026-11-30 in the first USD/JPY run: `update_news.py` fetched 8 headlines for six assets and **0 for gold** (`XAUUSD=X`). `news-data.js` shows `xauusd: 0`. `Trading/AGENTS.md` lists gold's ticker as `GC=F` (gold futures), which may work; not tested.
-Fix sketch: try `GC=F` and check it returns headlines; keep `XAUUSD=X` only if it ever does.
-Waiting on: Desk card #19.
-
 ### #21 — Calendar: a log message is stale, and next week's feed was missing
 
 ~~Every run logs `Twelve Data fetch failed: 404` for `/economic_calendar`~~ — **the dead Twelve Data source was removed with #20 (2026-11-30, on dev).**
@@ -75,6 +69,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #19 — Gold news card was empty (fixed on dev, not yet seen live)
+
+`news-data.js` had 0 gold headlines on every saved run (10 Nov to 30 Nov 2026) with ticker `XAUUSD=X`, although `Trading/AGENTS.md` already said `GC=F`.
+**What happened (2026-11-30, Kobi: "A — try GC=F for gold news"):** `update_news.py` now asks for `GC=F`, and falls back to `GLD` (gold ETF) if that returns nothing. Tested with the fetch mocked (all three paths). Not tested against Yahoo, which the cloud sandbox can't reach: check the gold news card after the first live run. On dev; needs Kobi's OK for main.
 
 ### #20 — Twelve Data per-minute limit had no headroom after adding USD/JPY (fixed on dev)
 

@@ -237,7 +237,7 @@ Dashboard card below News Sentiment, follows the asset pill. Built in the page (
 
 ## News Feed
 
-`update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the seven assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, USD/JPY→`JPY=X`, XAU/USD→`GC=F`, Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.
+`update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the seven assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, USD/JPY→`JPY=X`, XAU/USD→`GC=F` (falls back to `GLD` if that returns nothing; the code had `XAUUSD=X` until 2026-11-30, which returned 0 headlines on every run, #19), Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.
 
 > **Do not revert to Alpha Vantage** — the free-tier key was revoked/rate-limited and is no longer functional.
 

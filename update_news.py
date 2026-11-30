@@ -27,7 +27,9 @@ ASSETS = [
     {'slug': 'gbpusd', 'ticker': 'GBPUSD=X', 'label': 'GBP/USD'},
     {'slug': 'eurusd', 'ticker': 'EURUSD=X', 'label': 'EUR/USD'},
     {'slug': 'usdjpy', 'ticker': 'JPY=X',    'label': 'USD/JPY'},
-    {'slug': 'xauusd', 'ticker': 'XAUUSD=X', 'label': 'XAU/USD'},
+    # Gold: XAUUSD=X returned 0 headlines on every run since the switch to Yahoo
+    # RSS (#19). Try gold futures first, then the GLD gold ETF if that is empty too.
+    {'slug': 'xauusd', 'ticker': 'GC=F',     'label': 'XAU/USD', 'fallback': ['GLD']},
     {'slug': 'xagusd', 'ticker': 'SLV',       'label': 'Silver'},
     {'slug': 'spx',    'ticker': 'SPY',        'label': 'SPX'},
     {'slug': 'oil',    'ticker': 'USO',        'label': 'WTI Crude Oil'},
@@ -99,7 +101,13 @@ def fetch_news(ticker, label):
 def main():
     assets = {}
     for asset in ASSETS:
-        assets[asset['slug']] = fetch_news(asset['ticker'], asset['label'])
+        articles = fetch_news(asset['ticker'], asset['label'])
+        for alt in asset.get('fallback', []):
+            if articles:
+                break
+            print(f"    0 headlines for {asset['ticker']}, trying {alt}")
+            articles = fetch_news(alt, asset['label'])
+        assets[asset['slug']] = articles
 
     payload = {
         'generated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

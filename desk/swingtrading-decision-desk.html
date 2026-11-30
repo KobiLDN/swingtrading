@@ -95,7 +95,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">8</span></h2>
+    <h2>Waiting on you <span class="count">7</span></h2>
     <div class="decisions">
 
       <!-- #13 Trump posts -->
@@ -149,20 +149,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
           <li data-say="#18: C — not now"><span class="k">C</span><span>Not now.</span></li>
         </ul>
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
-      </article>
-
-      <!-- #19 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="19">Gold news card is empty (#19)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>Yahoo returned 0 headlines for <code>XAUUSD=X</code> today; the other six assets returned 8 each</li>
-          <li><code>GC=F</code> (gold futures) is listed in the project guide and may work; not tested</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#19: A — try GC=F for gold news"><span class="k">A</span><span>Try <code>GC=F</code> and check it returns headlines.</span></li>
-          <li data-say="#19: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="19"><span class="lbl">Your answer</span></div>
       </article>
 
       <!-- #21 -->
@@ -220,7 +206,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
           <li><b>How to read it:</b> a coin flip is 50%. Windows overlap, the assets move together, it is only a few months and the model changed in that time, so treat it as a rough guide, not proof. The card says this too.</li>
           <li><b>Tested by me:</b> every asset's figures match an independent recalculation; 17 hand-worked tests of the scoring rules; one past call re-derived from raw data; tomorrow's run simulated (new call added, yesterday scored, a repeat run changes nothing).</li>
           <li><b>Heatmap (#15):</b> one square per weekday, green up / red down vs the day before, darker for bigger moves (sized by ATR). Tap a square for the detail; win rate, runs, best/worst day underneath. Until it reaches main and the morning price job runs, it only covers the last ~70–100 days. Once live, the price job fetches 400 days instead of 200, which also gives the 200-day average a proper warm-up, so a trend label may shift slightly. Figures checked against a separate recount.</li>
-          <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24), and #20 (Twelve Data pause, dead calendar call removed).</li>
+          <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24), #20 (Twelve Data pause, dead calendar call removed) and #19 (gold news now asks Yahoo for <code>GC=F</code>, then <code>GLD</code>; only a live run can show whether headlines come back).</li>
           <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
         </ul>
         <ul class="opts">
@@ -277,6 +263,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#19</td><td>Gold news empty (you: "A — try GC=F for gold news")</td><td>Changed on the dev branch: gold news now uses <code>GC=F</code>, with the gold ETF <code>GLD</code> as a backup. It was empty on every run since November with the old ticker. I can't reach Yahoo from here, so the first live run is the real test.</td></tr>
         <tr><td class="num">#15</td><td>Green/red day heatmap (you: "A — go ahead, build the heatmap")</td><td>Built on the dev branch: a card under News Sentiment with a square per weekday and win rate, runs and best/worst day. Try it with the test card above.</td></tr>
         <tr><td class="num">#20</td><td>Twelve Data limit headroom (you: "A — add a short pause and drop the dead calendar call")</td><td>Fixed on the dev branch: a 65-second pause after the fourth price fetch (calls go 4, then 3), and the calendar no longer calls Twelve Data. Tested with the feed mocked; not yet seen in a live run. Needs your OK for main.</td></tr>
         <tr><td class="num">#24</td><td>Calendar stretched the page on phones (you: "A — fix it")</td><td>Fixed on the dev branch (CSS only); tested with the chart loaded. Live bug, so it needs your OK to reach main.</td></tr>
