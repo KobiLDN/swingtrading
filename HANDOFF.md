@@ -9,6 +9,8 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
+- **#18 back-test phase 1 BUILT on dev** (cloud session, Kobi: "A — prices-only first"): `Trading/backtest_turns.py` → `Trading/backtest-turns.md`. 80% of turns had a signal nearby vs ~69% by chance: no clear edge. Phase 2 (news) needs a year-back source, not researched; Desk card #18 asks whether the local session should research it
+- **Merged latest `main` into dev and tried to push to main** after Kobi's Desk "all fine, OK for main": blocked by the safety check, which wants "push" typed in the chat. Dev is merge-clean with main; waiting for that word
 - **#25 weekend candles dropped on dev** (cloud session, Kobi: "A — investigate, then drop"): confirmed (forex every weekend, gold some; quiet, market shut). `update_prices.py` drops Sat/Sun after the fetch. **First live run: forex/gold ATR up 15–35% (GBP/USD 56 → 72 pips), so stops, sizing and scores shift; expected**
 - **#26 calendar labelled "this week only" on dev** (cloud session, Kobi: "A — accept"): card title/footer/empty message in `index.html`; next-week fetch kept in case it returns
 - **#22 "Jump to" dropdown BUILT on dev** (cloud session, Kobi: "A"): `Trading/jump-to.js` (shared) builds a pinned dropdown from each page's side menu below 780px on Traders and Encyclopedia; styles in `styles/site.css`. All 29 sections tested at 375px
@@ -38,7 +40,8 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
+- **#18** back-test phase 2, news (A: local session researches a news source)
+- **Push to main**: Kobi OK'd on the Desk; needs "push" in chat (safety check)
 
 ## Known issues / notes
 

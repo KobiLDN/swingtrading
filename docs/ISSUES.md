@@ -44,7 +44,9 @@ Points to settle before building:
 - **Data length.** The price fetch holds 200 days (about 9.5 months). A year needs 260 or more (same change as #15).
 - The cloud session's network blocks most sites, so news research may need the local session or an allowed host.
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
-Waiting on: Desk card #18.
+**Phase 1 built on dev 2026-11-30** (Kobi: "A — prices-only phase first, news later"): `Trading/backtest_turns.py` → `Trading/backtest-turns.md`. 35 of 44 turning points had a matching signal within 10 days before / 5 after, but random signal dates catch ~69%, so the score doesn't clearly time turns on this data (Feb–Nov 2026; oil is the best case). Data is under a year because only 100 candles are stored per file; the 400-candle fetch keeps close/ATR only.
+Phase 2 (news around each turn) needs a year-back news source, not yet researched.
+Waiting on: Desk card #18 (phase 2).
 
 ### #26 — Next week's economic calendar never loads (accepted; card says so, on dev)
 
