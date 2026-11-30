@@ -1,36 +1,24 @@
 window.PRICES_DATA_OIL = {
   "symbol": "USO",
   "slug": "oil",
-  "generated": "2026-11-30T08:20:04Z",
-  "date": "2026-11-27",
-  "price": 137.77,
-  "atr": 4.95,
+  "generated": "2026-11-30T17:46:19Z",
+  "date": "2026-11-30",
+  "price": 138.86,
+  "atr": 4.83,
   "atr_pips": 5,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 145.96,
-  "ema200": 129.33,
-  "rsi": 41.21,
-  "macd_line": -4.551258,
-  "macd_signal": -3.94991,
-  "macd_hist": -0.601348,
+  "ema50": 145.68,
+  "ema200": 129.4,
+  "rsi": 42.74,
+  "macd_line": -4.320265,
+  "macd_signal": -4.023981,
+  "macd_hist": -0.296284,
   "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-20",
-      "name": "Bullish Engulfing",
-      "signal": "STRONG BULLISH",
-      "strength": 4
-    },
-    {
-      "date": "2026-11-20",
-      "name": "Morning Star",
-      "signal": "STRONG BULLISH REVERSAL",
-      "strength": 5
-    },
     {
       "date": "2026-11-25",
       "name": "Morning Star",
@@ -47,13 +35,6 @@ window.PRICES_DATA_OIL = {
   "score": 5,
   "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-07-09",
-      "open": 110.84,
-      "high": 110.9,
-      "low": 108.38,
-      "close": 109.01
-    },
     {
       "date": "2026-07-10",
       "open": 109.31,
@@ -746,6 +727,13 @@ window.PRICES_DATA_OIL = {
       "high": 140.06,
       "low": 137.33,
       "close": 137.77
+    },
+    {
+      "date": "2026-11-30",
+      "open": 140.99,
+      "high": 141.03,
+      "low": 138.86,
+      "close": 138.86
     }
   ]
 };

@@ -1,7 +1,7 @@
 # Last AI Analysis — USD/JPY
 
 **Date:** 2026-11-30
-**Generated:** 2026-11-30T08:20:58Z
+**Generated:** 2026-11-30T18:58:47Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -12,32 +12,32 @@
 |-------|-------|
 | **Decision** | BUY |
 | **Confidence** | MEDIUM |
-| **Entry** | 159.649 |
-| **Stop Loss** | 158.704 |
-| **Target 1** | 160.278 |
-| **Target 2** | 160.900 |
-| **Risk/Reward** | 1.85 |
+| **Entry** | 159.712 |
+| **Stop Loss** | 158.707 |
+| **Target 1** | 160.350 |
+| **Target 2** | 161.000 |
+| **Risk/Reward** | 1:1.5 |
 | **Score** | 6/10 |
-| **Support** | 158.746, 158.704, 158.0 |
-| **Resistance** | 160.0, 160.278, 160.9 |
+| **Support** | 158.747, 158.707, 158.0 |
+| **Resistance** | 160.0, 160.35, 161.0 |
 
 ---
 
 ## Analysis
 
-The trend is confirmed bullish. Price at 159.649 is trading above both the EMA 50 (158.704) and EMA 200 (158.746), with the EMA 50 now above the EMA 200, forming a golden cross alignment. This structure indicates a clear bullish bias. The recent candlestick patterns are overwhelmingly bullish — two Morning Stars and two Bullish Engulfing patterns within the last five candles suggest strong buying momentum and a reversal of any prior weakness. The Hanging Man is the only bearish signal, but it has been invalidated by subsequent bullish candles.
+Trend confirmation is strong. Price at 159.712 is well above both the EMA 50 (158.707) and EMA 200 (158.747), with the EMA 50 having crossed above the EMA 200 (implied by the bullish bias). This classic golden cross alignment supports a sustained uptrend. The recent candlestick patterns — multiple Morning Stars and Bullish Engulfing patterns — confirm that buyers are aggressively stepping in on dips, reinforcing the bullish EMA structure.
 
-RSI at 59.96 is neutral, leaving room for further upside without being overbought. MACD is bullish with the line above the signal line and a positive histogram, confirming upward momentum. There is no RSI divergence, so the move is supported by price action. The confluence between trend, MACD, and candlestick patterns is strong, though RSI neutrality slightly tempers conviction. The signal score of 4/10 appears too conservative given the bullish alignment; I revise it to 6/10.
+No clear triangle, flag, or double top/bottom patterns are immediately evident from the given data. However, the sequence of bullish reversal candlesticks after what appears to be a brief pullback suggests a potential continuation pattern (a bull flag or ascending triangle in formation). The nearest resistance is the psychological 160.000 level, followed by 160.350 (likely a prior swing high), and then 161.000. Support sits at the EMA cluster around 158.747–158.707, with stronger support near 158.000.
 
-No clear triangle, flag, or double top/bottom patterns are evident on the daily chart. However, the repeated bullish engulfing and morning star patterns near the EMA cluster (158.70–158.75) suggest that zone acted as a strong support floor. The nearest resistance is the psychological 160.000 level, followed by the recent swing high near 160.278 and then 160.900. Support levels are the EMA cluster at 158.746/158.704 and then 158.000.
+RSI at 60.71 is neutral and not overbought, leaving room for further upside. MACD is bullish with the line above the signal and a positive histogram, confirming momentum aligns with the trend. There is no RSI divergence to warn of exhaustion. The confluence of EMA trend, MACD, and candlestick patterns supports a long bias, though the signal score of 4/10 suggests some caution — likely due to the Hanging Man pattern (a bearish warning) and the proximity to resistance.
 
-The best trade setup is a long entry at current price 159.649, with a stop loss just below the EMA 50 at 158.704 to protect against a trend failure. Target 1 is 160.278 (prior resistance), and Target 2 is 160.900 (next major resistance). The risk-reward ratio is approximately 1.85, which is acceptable for a swing trade. Risk is moderate: a break below the EMA 50 would invalidate the bullish structure and could trigger a deeper pullback toward 158.000.
+The single best trade setup is a buy on a confirmed break above 160.000, or a dip-buy near the EMA 50/200 zone (158.707–158.747) if price retests. Given current price at 159.712, a direct entry with a tight stop below the EMA cluster offers a favorable risk/reward if price pushes through 160.000. Risk is moderate: a close below 158.707 would invalidate the bullish EMA structure and suggest a deeper correction.
 
 ---
 
 ## Invalidation
 
-A daily close below 158.704 (EMA 50) would invalidate this bullish setup, signaling a potential trend reversal or extended consolidation.
+A daily close below 158.707 (EMA 50) would break the bullish EMA alignment and cancel this long setup.
 
 ---
 

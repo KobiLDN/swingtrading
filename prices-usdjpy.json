@@ -1,21 +1,21 @@
 {
   "symbol": "USD/JPY",
   "slug": "usdjpy",
-  "generated": "2026-11-30T08:20:02Z",
+  "generated": "2026-11-30T17:46:17Z",
   "date": "2026-11-30",
-  "price": 159.649,
-  "atr": 0.629,
+  "price": 159.712,
+  "atr": 0.632,
   "atr_pips": 63,
   "pip_label": "pips",
   "pip_mult": 100,
-  "pip_value": 6.26375e-05,
+  "pip_value": 6.26125e-05,
   "decimals": 3,
-  "ema50": 158.704,
-  "ema200": 158.746,
-  "rsi": 59.96,
-  "macd_line": 0.274304,
-  "macd_signal": 0.265523,
-  "macd_hist": 0.008781,
+  "ema50": 158.707,
+  "ema200": 158.747,
+  "rsi": 60.71,
+  "macd_line": 0.279371,
+  "macd_signal": 0.266536,
+  "macd_hist": 0.012834,
   "trend": "BULLISH BIAS",
   "divergence": "None",
   "patterns": [
@@ -749,9 +749,9 @@
     {
       "date": "2026-11-30",
       "open": 159.573,
-      "high": 159.745,
+      "high": 159.787,
       "low": 159.387,
-      "close": 159.649
+      "close": 159.712
     }
   ]
 }

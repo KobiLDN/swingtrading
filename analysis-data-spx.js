@@ -1,27 +1,27 @@
 window.ANALYSIS_DATA_SPX = {
-  "generated": "2026-11-30T08:21:05Z",
+  "generated": "2026-11-30T18:58:56Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "SPY",
   "slug": "spx",
-  "date": "2026-11-27",
-  "decision": "WAIT",
-  "confidence": "LOW",
-  "entry": "N/A",
-  "stop_loss": "N/A",
-  "target_1": "N/A",
-  "target_2": "N/A",
-  "risk_reward": "N/A",
+  "date": "2026-11-30",
+  "decision": "SELL",
+  "confidence": "MEDIUM",
+  "entry": "732.90",
+  "stop_loss": "742.00",
+  "target_1": "725.00",
+  "target_2": "715.00",
+  "risk_reward": "1:1.5",
   "score": "5/10",
-  "analysis": "The trend bias is bearish, confirmed by price (728.32) trading below both the EMA 50 (749.11) and EMA 200 (737.37). The EMA 200 at 737.37 now acts as a key resistance level. However, price action shows a potential short-term reversal with a Morning Star and Hammer candlestick pattern forming over the last five candles. This suggests buying pressure is emerging near the lows, conflicting with the bearish EMA structure. The price is currently below the EMA 200, so the dominant trend remains bearish, but the candlestick patterns warn of a possible bounce.\n\nThe RSI at 45.04 is neutral and not oversold, indicating there is still room for further downside before a meaningful reversal. The MACD is bearish with the line below the signal line and a negative histogram, aligning with the bearish trend. There is no RSI divergence to suggest trend exhaustion. The confluence of indicators is mixed: the EMA trend and MACD are bearish, while the candlestick patterns hint at a bullish reversal. This lack of clear alignment reduces confidence.\n\nKey support is at the 720.00 round number, followed by 710.00 and 700.00. Resistance is at the EMA 200 (737.37), then the EMA 50 (749.11), and the 760.00 round number. The current price is in no-man's land between support and resistance. The Morning Star and Hammer patterns are not yet confirmed by a follow-through bullish candle above the Hammer\u2019s high. Until price breaks above the EMA 200 or shows a clear rejection of lower levels, the risk of a false reversal is high.\n\nGiven the bearish trend, neutral RSI, and bearish MACD, the best trade setup is to wait for confirmation. A short entry would be premature with bullish candlestick patterns forming. A long entry is risky while price is below both EMAs. The prudent action is to wait for price to either break and hold above the EMA 200 (737.37) for a potential long, or to break below the 720.00 support for a short. The current signal score of 5/10 reflects this indecision.",
-  "invalidation": "A daily close above the EMA 200 at 737.37 would invalidate the bearish bias and suggest a trend shift to neutral/bullish.",
+  "analysis": "Price action confirms the bearish EMA trend, as the current price of 732.90 is below both the EMA 50 (748.48) and the EMA 200 (737.39). The EMA 200 at 737.39 now acts as dynamic resistance, reinforcing the bearish bias. Despite the presence of a Morning Star and Hammer candlestick patterns\u2014which typically signal potential reversals\u2014the broader trend remains bearish, and the Hanging Man pattern suggests exhaustion of any short-term bounce. No clear triangle, flag, or double top/bottom patterns are evident, but the price is consolidating near the lower end of its recent range, hinting at a potential breakdown below support.\n\nRSI at 46.99 is neutral and lacks divergence, offering no strong momentum signal. MACD remains bearish with the line below the signal line and a negative histogram, aligning with the bearish trend. The confluence of MACD bearishness and price below key EMAs outweighs the neutral RSI and mixed candlestick signals, supporting a sell bias. The signal score of 5/10 reflects this mixed but leaning-bearish picture.\n\nThe best trade setup is a short entry at current price, targeting a retest of the 725.00 support level (a prior swing low) and then 715.00. The stop-loss is placed above the EMA 200 at 742.00 to allow for a false breakout above resistance. The risk-reward ratio is approximately 1:1.5, which is acceptable for a swing trade. However, the moderate confidence level accounts for the conflicting candlestick signals and neutral RSI.",
+  "invalidation": "A daily close above 742.00 (above EMA 200 and recent resistance) would invalidate this bearish setup and shift the bias to neutral or bullish.",
   "support_levels": [
-    720.0,
-    710.0,
+    725.0,
+    715.0,
     700.0
   ],
   "resistance_levels": [
-    737.37,
-    749.11,
-    760.0
+    737.39,
+    748.48,
+    755.0
   ]
 };

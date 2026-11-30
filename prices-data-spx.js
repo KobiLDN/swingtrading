@@ -1,21 +1,21 @@
 window.PRICES_DATA_SPX = {
   "symbol": "SPY",
   "slug": "spx",
-  "generated": "2026-11-30T08:20:03Z",
-  "date": "2026-11-27",
-  "price": 728.32,
-  "atr": 15.35,
+  "generated": "2026-11-30T17:46:18Z",
+  "date": "2026-11-30",
+  "price": 732.9,
+  "atr": 14.63,
   "atr_pips": 15,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 749.11,
-  "ema200": 737.37,
-  "rsi": 45.04,
-  "macd_line": -11.990989,
-  "macd_signal": -10.446756,
-  "macd_hist": -1.544234,
+  "ema50": 748.48,
+  "ema200": 737.39,
+  "rsi": 46.99,
+  "macd_line": -10.717296,
+  "macd_signal": -10.500864,
+  "macd_hist": -0.216432,
   "trend": "BEARISH BIAS",
   "divergence": "None",
   "patterns": [
@@ -30,18 +30,17 @@ window.PRICES_DATA_SPX = {
       "name": "Hammer",
       "signal": "BULLISH REVERSAL",
       "strength": 3
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Hanging Man",
+      "signal": "BEARISH REVERSAL",
+      "strength": 3
     }
   ],
   "score": 5,
   "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-07-09",
-      "open": 747.35,
-      "high": 751.97,
-      "low": 745.59,
-      "close": 751.71
-    },
     {
       "date": "2026-07-10",
       "open": 752.05,
@@ -734,6 +733,13 @@ window.PRICES_DATA_SPX = {
       "high": 729.15,
       "low": 719.61,
       "close": 728.32
+    },
+    {
+      "date": "2026-11-30",
+      "open": 731.85,
+      "high": 733.52,
+      "low": 728.95,
+      "close": 732.9
     }
   ]
 };
