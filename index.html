@@ -564,6 +564,8 @@
   .cal-event-row .cal-ccy  { font-weight: 700; margin: 0 4px; }
 
   /* ── Calendar events card ── */
+  .container > * { min-width: 0; }   /* grid items may shrink below their content, so wide tables scroll inside their card instead of widening the page */
+  #calendar-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .cal-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .cal-table th {
     font-family: var(--mono);
