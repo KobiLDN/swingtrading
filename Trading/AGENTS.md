@@ -21,7 +21,7 @@ Every weekday at 06:00 UTC:
 1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data for all 7 assets
 2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns per asset
 3. Structured prompts are sent to DeepSeek via OpenRouter — one per asset — returning BUY/SELL/WAIT decisions with entry, SL, targets, R:R, score, and full analysis
-4. Economic calendar events are fetched from Forex Factory (primary, no API key) and Twelve Data (supplementary), merged and deduplicated
+4. Economic calendar events are fetched from Forex Factory (no API key) and deduplicated
 5. Latest news headlines are fetched from Yahoo Finance RSS feeds for each asset ticker (no API key required)
 6. Results are written as JS data files, sims debate prompts, and committed back to the repo
 7. Cloudflare Pages and GitHub Pages serve the live dashboard automatically
@@ -216,7 +216,7 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 
 ## Economic Calendar
 
-`update_calendar.py` fetches from two sources: **Forex Factory** JSON feeds (primary — no API key needed, always populated) and Twelve Data `/economic_calendar` (supplementary — adds events not already in FF). The two are merged and deduplicated by normalised (date, currency, title prefix). Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
+`update_calendar.py` fetches the **Forex Factory** JSON feeds (no API key needed) and deduplicates by normalised (date, currency, title prefix). The Twelve Data `/economic_calendar` source was removed on 2026-11-30 (#20): it returned 404 on every run and used one of the free plan's 8 calls a minute. Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
 
 ## Forward Test
 

@@ -52,16 +52,11 @@ Found 2026-11-30 in the first USD/JPY run: `update_news.py` fetched 8 headlines 
 Fix sketch: try `GC=F` and check it returns headlines; keep `XAUUSD=X` only if it ever does.
 Waiting on: Desk card #19.
 
-### #20 — Twelve Data per-minute limit has no headroom after adding USD/JPY
+### #21 — Calendar: a log message is stale, and next week's feed was missing
 
-`update-prices.yml` makes 7 price fetches plus one calendar call a minute apart or less, which is 8 calls. I believe the free plan allows 8 per minute (not checked against Twelve Data's current terms), so a re-run or one extra call would be refused and that asset skipped by the workflow's "|| echo skipping" fallback.
-Fix sketch: add a short pause part-way through the fetch steps, and drop the dead calendar call (#21), which frees one call.
-Waiting on: Desk card #20.
-
-### #21 — Calendar: the Twelve Data source always fails, and a log message is stale
-
-Every run logs `Twelve Data fetch failed: 404` for `/economic_calendar` (seen in July and again 2026-11-30), so the second source never adds anything; Forex Factory supplies every event. Also the same run prints "Forex Factory: 4 high-impact USD/GBP/EUR events" although JPY is now kept. Separately the Forex Factory `ff_calendar_nextweek.json` was a 404 on Monday, so only the current week shows.
-Fix sketch: remove the dead Twelve Data call (saves a call, see #20), update the message, and confirm when next week's file appears.
+~~Every run logs `Twelve Data fetch failed: 404` for `/economic_calendar`~~ — **the dead Twelve Data source was removed with #20 (2026-11-30, on dev).**
+Still open: the run prints "Forex Factory: 4 high-impact USD/GBP/EUR events" although JPY is now kept (and "events in next 7 days" although the window is two weeks). Separately the Forex Factory `ff_calendar_nextweek.json` was a 404 on Monday, so only the current week shows.
+Fix sketch: update the two messages, and confirm when next week's file appears.
 Waiting on: Desk card #21.
 
 ### #22 — Traders and Encyclopedia have no section menu on a phone
@@ -80,6 +75,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #20 — Twelve Data per-minute limit had no headroom after adding USD/JPY (fixed on dev)
+
+`update-prices.yml` made 7 price fetches plus one calendar call within about a minute: 8 calls against what I believe is the free plan's 8 a minute (not checked against Twelve Data's current terms).
+**What happened (2026-11-30, Kobi: "A — add a short pause and drop the dead calendar call"):** a 65-second pause step after the fourth price fetch (calls now go 4, then 3), and `update_calendar.py` no longer calls Twelve Data (its `/economic_calendar` returned 404 on every run), so the calendar step no longer gets the API key. Tested: workflow parses; the calendar script with Forex Factory mocked made only the Forex Factory requests and wrote a valid file. Not yet seen in a live run. On dev; needs Kobi's OK for main.
 
 ### #24 — Economic calendar stretched the page sideways on phones (fixed on dev)
 

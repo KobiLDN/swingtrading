@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · forward test built on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · #20 fixed on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">10</span></h2>
+    <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
 
       <!-- #13 Trump posts -->
@@ -181,30 +181,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="19"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #20 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="20">Twelve Data limit has no headroom with 7 assets (#20)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>7 price fetches plus the calendar call is 8 calls; I believe the free plan allows 8 a minute (not checked)</li>
-          <li>One extra call and an asset gets skipped</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#20: A — add a short pause and drop the dead calendar call"><span class="k">A</span><span>Add a pause between fetches (and see #21).</span></li>
-          <li data-say="#20: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="20"><span class="lbl">Your answer</span></div>
-      </article>
-
       <!-- #21 -->
       <article class="card">
-        <div class="card-top"><h3 data-n="21">Dead Twelve Data calendar source and a stale log message (#21)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="21">Calendar: stale log message and missing next-week feed (#21)</h3><span class="tag">issue</span></div>
         <ul class="items">
-          <li>Its <code>/economic_calendar</code> call returns 404 on every run, so Forex Factory supplies every event</li>
-          <li>Removing it frees one call (helps #20); the log line also still says USD/GBP/EUR</li>
+          <li>The dead Twelve Data call is already gone (done with #20)</li>
+          <li>The log line still says USD/GBP/EUR (JPY is kept too) and "next 7 days" (the window is two weeks)</li>
           <li>Forex Factory's next-week file was a 404 on Monday, so only this week shows</li>
         </ul>
         <ul class="opts">
-          <li class="pick" data-say="#21: A — remove the dead call and fix the message"><span class="k">A</span><span>Remove the dead call and fix the message.</span></li>
+          <li class="pick" data-say="#21: A — fix the messages and watch for next week's file"><span class="k">A</span><span>Fix the two messages and check when next week's file appears.</span></li>
           <li data-say="#21: B — not now"><span class="k">B</span><span>Not now.</span></li>
         </ul>
         <div class="answer" data-num="21"><span class="lbl">Your answer</span></div>
@@ -306,6 +292,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#20</td><td>Twelve Data limit headroom (you: "A — add a short pause and drop the dead calendar call")</td><td>Fixed on the dev branch: a 65-second pause after the fourth price fetch (calls go 4, then 3), and the calendar no longer calls Twelve Data. Tested with the feed mocked; not yet seen in a live run. Needs your OK for main.</td></tr>
         <tr><td class="num">#24</td><td>Calendar stretched the page on phones (you: "A — fix it")</td><td>Fixed on the dev branch (CSS only); tested with the chart loaded. Live bug, so it needs your OK to reach main.</td></tr>
         <tr><td class="num">#23</td><td>Close the old GitHub issues #2–#6 (you: "A — close them with a pointer comment")</td><td>Done. Each has a pointer comment to its new number (#11–#15) and is closed; the repository now has 0 open GitHub issues.</td></tr>
         <tr><td class="num">#10</td><td>Retire the yfinance fallback (you: "A — retire it")</td><td>Retired. It was only a backlog idea, so no code changed. If Yahoo RSS has gaps the fix is a different ticker.</td></tr>

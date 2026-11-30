@@ -47,6 +47,11 @@ jobs:
           ASSET: "XAU/USD"
         run: python update_prices.py || echo "XAU/USD fetch failed — skipping"
 
+      # Twelve Data free plan: 8 calls a minute. Pausing here splits the
+      # 7 price calls 4 + 3 across two minutes, so a re-run has headroom (#20).
+      - name: Pause for the Twelve Data per-minute limit
+        run: sleep 65
+
       - name: Fetch SPX prices
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
@@ -66,8 +71,6 @@ jobs:
         run: python update_prices.py || echo "USO fetch failed — skipping"
 
       - name: Fetch economic calendar
-        env:
-          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: python update_calendar.py || echo "Calendar fetch failed — skipping"
 
       - name: Commit updated data
