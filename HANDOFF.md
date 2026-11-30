@@ -9,6 +9,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
+- **#24 calendar overflow FIXED on dev** (cloud session, Kobi: "A — fix it"): CSS only in `index.html`; tested with the chart library stubbed (the reason it was missed). **It is a live bug, so it should reach main soon.** Dev also carries the untested forward test (#12), so if Kobi OKs #24 before #12, cherry-pick just the #24 commit onto main. (The #23 docs commit had deleted the #24/#25 entries from `docs/ISSUES.md`; restored)
 - **#23 GitHub issues #2–#6 closed** (cloud session, Kobi: "A — close them with a pointer comment"): pointer comment on each, then closed; 0 open on GitHub. Not a file change beyond the docs
 - **#12 Forward test BUILT on dev** (cloud session, Kobi: "A — go ahead"): `update_forecasts.py` + `forecast-data.js` + a "Forward test" card under the AI Analysis card + a new step in `generate-analysis.yml`; 577 real past calls backfilled from git history (`Trading/backfill_forecasts.py`; needs `git fetch --unshallow`); 17 scoring tests (`python -m unittest Trading/test_forecasts.py`). Early read: 57% right next day, 63% after 5 days across 164 BUY/SELL calls, WAIT on 71% of days (coin flip = 50%; windows overlap, assets correlate, model changed). **Not on main; Kobi to try it first.** After OK: merge, then run **Generate AI Analysis** once by hand (`gh api -X POST repos/KobiLDN/swingtrading/actions/workflows/generate-analysis.yml/dispatches -f ref=main`) to confirm the new step works live
 - **Two findings logged, not fixed:** **#24 the economic calendar makes the page scroll sideways on phones, live on main now** (my #6 audits missed it because the chart library was blocked in my test browser; test with `LightweightCharts` stubbed) and **#25 forex/gold data includes weekend candles** (29 of 100 for FX, 14 for gold)
@@ -25,12 +26,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-11 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
+10 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#15** Green/red calendar heatmap (A: go ahead)
 - **#16** Unusual options tracker (B: not now)
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
-- **#24** calendar widens the page on phones (A: fix, live bug) · **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
+- **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
 - **#19** Gold news empty (A: try `GC=F`) · **#20** Twelve Data limit headroom (A: add a pause) · **#21** dead Twelve Data calendar call + stale log text (A: remove) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
 
 ## Known issues / notes

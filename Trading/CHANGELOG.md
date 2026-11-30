@@ -16,6 +16,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
   `update_prices.py`, `generate_analysis.py`, `update_news.py`, `update_calendar.py`, `.github/workflows/*.yml`, `index.html`, `prices-data-usdjpy.js`, `analysis-data-usdjpy.js`
 
 ### Fixed
+- **Economic calendar stretched the page sideways on phones (#24)** — live on main whenever the calendar had events: at 375–414px the 383px table forced the page to 425px wide. Every card in the page column may now shrink to the screen and the calendar table scrolls inside its box. Missed in the #6 audits because the chart library was blocked in the test browser, so the page never drew the calendar; the audit now stubs the chart library. Also restored the #24 and #25 entries in `docs/ISSUES.md`, which the #23 docs commit had deleted by mistake *(cloud session, Claude Opus 5.5, 2026-11-30)*
+  `index.html`, `docs/ISSUES.md`
 - **Position calculator "£ account" used the wrong exchange rate** — it converted pounds to dollars with the current asset's price, so the risk was wrong for EUR/USD, gold, silver, SPX and oil, and would have been about 155x too high for USD/JPY. It now uses the GBP/USD price *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `index.html`
 

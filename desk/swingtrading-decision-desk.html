@@ -95,7 +95,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">11</span></h2>
+    <h2>Waiting on you <span class="count">10</span></h2>
     <div class="decisions">
 
       <!-- #13 Trump posts -->
@@ -225,22 +225,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="22"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #24 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="24">The calendar stretches the page sideways on phones (#24)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>Live on the site now: on a 375–414px phone the calendar table is wider than the screen, so the whole page scrolls sideways</li>
-          <li>It shows whenever the calendar has events (3 this week); hide the calendar and the page fits</li>
-          <li>I missed it in the mobile pass: my test browser blocked the chart library, so the page never drew the calendar</li>
-          <li>Fix: let the calendar table scroll inside its card</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#24: A — fix it"><span class="k">A</span><span>Fix it (small CSS change).</span></li>
-          <li data-say="#24: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="24"><span class="lbl">Your answer</span></div>
-      </article>
-
       <!-- #25 -->
       <article class="card">
         <div class="card-top"><h3 data-n="25">Forex and gold data includes weekend candles (#25)</h3><span class="tag">issue</span></div>
@@ -265,7 +249,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
           <li><b>What it shows:</b> every daily AI call since June (577 real calls, rebuilt from the saved history, not hindsight) scored against what the market did next, with the latest 10 BUY/SELL calls in a table. So far: right on direction 57% next day and 63% after 5 days (164 calls), and WAIT on 71% of days.</li>
           <li><b>How to read it:</b> a coin flip is 50%. Windows overlap, the assets move together, it is only a few months and the model changed in that time, so treat it as a rough guide, not proof. The card says this too.</li>
           <li><b>Tested by me:</b> every asset's figures match an independent recalculation; 17 hand-worked tests of the scoring rules; one past call re-derived from raw data; tomorrow's run simulated (new call added, yesterday scored, a repeat run changes nothing).</li>
-          <li><b>Known, separate:</b> on a phone the page may scroll sideways because of the calendar (#24 below). That is not caused by this card.</li>
+          <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24).</li>
           <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
         </ul>
         <ul class="opts">
@@ -311,7 +295,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Answer the cards above — 10 decisions waiting, plus the forward-test check.</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Answer the cards above — 9 decisions waiting, plus the forward-test check.</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>
@@ -322,6 +306,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#24</td><td>Calendar stretched the page on phones (you: "A — fix it")</td><td>Fixed on the dev branch (CSS only); tested with the chart loaded. Live bug, so it needs your OK to reach main.</td></tr>
         <tr><td class="num">#23</td><td>Close the old GitHub issues #2–#6 (you: "A — close them with a pointer comment")</td><td>Done. Each has a pointer comment to its new number (#11–#15) and is closed; the repository now has 0 open GitHub issues.</td></tr>
         <tr><td class="num">#10</td><td>Retire the yfinance fallback (you: "A — retire it")</td><td>Retired. It was only a backlog idea, so no code changed. If Yahoo RSS has gaps the fix is a different ticker.</td></tr>
         <tr><td class="num">#9</td><td>USD/JPY as the 7th asset (you: "A — add it"; "all fine" on test)</td><td>Prices, analysis, news, dashboard, JPY calendar events and a calculator fix. On main 2026-11-30 and run live: first real data in, analysis BUY (medium). Gold news is empty (separate, not caused by this).</td></tr>

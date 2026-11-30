@@ -70,9 +70,22 @@ Below 780px their left section menus are hidden (unchanged by the mobile pass). 
 Fix sketch: a "Jump to" dropdown at the top of each page on small screens.
 Waiting on: Desk card #22.
 
+### #25 — Forex and gold price data includes Saturday and Sunday candles
+
+Found 2026-11-30. Of the 100 stored candles, GBP/USD, EUR/USD and USD/JPY have 29 weekend candles each, gold has 14, silver, SPX and oil have none. They are real-looking candles, not flat copies, but quieter (Saturday 28 Nov range 0.0017 vs Friday 0.0046). Real forex markets are closed at weekends, so check whether the data source is meant to return them.
+Effect: ATR, RSI, the EMAs and the pattern detectors all run over these candles, so their periods cover fewer real trading days and ATR is pulled down. The forward test (#12) just counts candles as the dashboard does, so its "5 days" for forex are 5 calendar days.
+Fix sketch: confirm against the source, then drop Saturday and Sunday candles in `update_prices.py` before computing indicators. That changes every forex and gold indicator and signal score, so it needs your OK first.
+Waiting on: Desk card #25.
+
 ---
 
 ## Done
+
+### #24 — Economic calendar stretched the page sideways on phones (fixed on dev)
+
+Found 2026-11-30 while testing #12: at 375–414px the calendar's 383px table forced the page to 425px wide whenever the calendar had events, so it was live on main. Missed in the #6 audits because the chart library was blocked in the test browser and the page never drew the calendar.
+**What happened (Kobi: "A — fix it"):** `index.html` now lets every card in the page column shrink to the screen (`.container > * { min-width: 0 }`; grid items default to their content width) and the calendar table scrolls inside its box. Tested with the chart library loaded (stubbed): the page is exactly screen-width at 375px and 414px with the calendar showing, the 383px table scrolls inside a 321px box, all four pages pass at 375px and 768px, and the forecast card's figures still match. The audit harness now always loads the chart stub. On dev; needs Kobi's OK for main (it is a live bug).
+(This entry and #25 were accidentally deleted in the #23 docs commit `6c86258` and restored here.)
 
 ### #23 — Old GitHub issues #2–#6 closed
 
