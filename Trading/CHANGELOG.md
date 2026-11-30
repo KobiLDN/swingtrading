@@ -20,6 +20,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
   `index.html`
 
 ### Documentation
+- **Old GitHub issues #2–#6 closed (#23)** — each got a pointer comment to its number in `docs/ISSUES.md` (#11–#15) and was closed (#5 as completed, the rest as "not planned" with a "moved, not abandoned" comment); repository now has 0 open GitHub issues *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **Issues #24 and #25 logged** — the economic calendar widens the page on phones (live on main) and forex/gold data includes weekend candles; both found while testing #12, each with a Desk card, neither fixed *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **yfinance fallback retired (#10)** — closed out in `docs/DECISIONS.md`, the handoff and the Decision Desk; it was only a backlog idea from the Alpha Vantage days, so no code changed *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
