@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · calendar labelled "this week" (#26) on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · weekend candles dropped (#25) on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">3</span></h2>
+    <h2>Waiting on you <span class="count">2</span></h2>
     <div class="decisions">
 
       <!-- #18 Back-test last year -->
@@ -117,22 +117,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #25 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="25">Forex and gold data includes weekend candles (#25)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>29 of 100 stored candles for GBP/USD, EUR/USD and USD/JPY are Saturday or Sunday, 14 for gold, none for silver, SPX or oil</li>
-          <li>They are quieter than weekdays, so ATR, RSI and the EMAs run over fewer real trading days and ATR is pulled down</li>
-          <li>Real forex markets are closed at weekends, so the data source may not be meant to return them</li>
-          <li>Fix: confirm, then drop weekend candles before computing indicators. That changes every forex and gold signal, hence your OK first</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#25: A — investigate, then drop weekend candles if confirmed"><span class="k">A</span><span>Investigate, and drop them if confirmed.</span></li>
-          <li data-say="#25: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="25"><span class="lbl">Your answer</span></div>
-      </article>
-
       <!-- Test card -->
       <article class="card low">
         <div class="card-top"><h3>Try the latest build — forward test, heatmap, Trump headlines, options, Jump to</h3><span class="tag">test</span></div>
@@ -145,6 +129,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
           <li><b>Trump headlines (#13):</b> the card stays hidden on the dev preview until the daily news run fills it, which only happens once this is on main. After that it lists the last 14 days of media headlines mentioning him from all our feeds, with which assets' feeds carried each. Checked with fake feeds only; my sandbox can't reach Yahoo.</li>
           <li><b>Unusual options (#16):</b> a card on SPX, Oil and Silver listing the option contracts that traded over 3× their open interest with big premium (from CBOE's free data). Hidden until the morning price job runs on main. The data format is unchecked: my sandbox can't reach CBOE, so if the first run shows "could not fetch" or nothing flagged, that's the first thing to look at.</li>
           <li><b>Jump to (#22):</b> on your phone, open <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/traders.html" target="_blank">Traders</a> or <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/encyclopedia.html" target="_blank">Encyclopedia</a> on the dev preview: a "Jump to" dropdown sits at the top and stays there as you scroll.</li>
+          <li><b>Weekend candles gone (#25):</b> after the first live price run, forex and gold ATR will jump about 15–35% (GBP/USD about 56 → 72 pips), so suggested stops get wider and position sizes smaller. That's the fix working, not a bug.</li>
           <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24), #20 (Twelve Data pause, dead calendar call removed) and #19 (gold news now asks Yahoo for <code>GC=F</code>, then <code>GLD</code>; only a live run can show whether headlines come back).</li>
           <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
         </ul>
@@ -202,6 +187,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#25</td><td>Weekend candles in forex/gold data (you: "A — investigate, then drop them if confirmed")</td><td>Confirmed: forex has Saturday and Sunday candles every weekend and gold on some, though those markets are shut. Dropped on the dev branch. ATR rises 15–35% for forex and gold (GBP/USD 56 → 72 pips), so stops and sizing change.</td></tr>
         <tr><td class="num">#26</td><td>Next week's calendar never loads (you: "A — accept this week only and say so on the card")</td><td>Done on the dev branch: the calendar card is titled "This Week" and its footer says our free source doesn't publish next week's list. If the file ever comes back, it's picked up automatically.</td></tr>
         <tr><td class="num">#22</td><td>Section menu on phones (you: "A — add a Jump-to dropdown on phones")</td><td>Built on the dev branch for Traders and Encyclopedia: a dropdown pinned at the top that lists every section and follows your scroll. All 29 sections tested at phone size.</td></tr>
         <tr><td class="num">#16</td><td>Unusual options tracker (you: "A — small first version on SPY, USO, SLV")</td><td>Built on the dev branch: daily scan of SPY, USO and SLV option chains from CBOE's free data, flagging contracts trading over 3× open interest with big premium, on a card for SPX, Oil and Silver. Unchecked against CBOE live; the first run will tell.</td></tr>

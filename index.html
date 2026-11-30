@@ -1044,7 +1044,7 @@
     <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">
       Every daily call is saved and scored against what the market did next. These are the real calls made at the time (rebuilt from the saved history since June 2026), not hindsight.
       Scored against the price the AI was shown. "Direction" = the close 1 or 5 daily candles later is on the called side. "Plan" = within 5 candles, whether target 1 or the stop was touched first (a day touching both counts as the stop).
-      WAIT is not right or wrong; we only count how often price still moved more than 1 ATR. A "day" is one daily candle as stored: forex and gold data here include weekend candles, so their 5 days are 5 calendar days, while stocks and ETFs skip weekends. The model and prompt changed over this period.
+      WAIT is not right or wrong; we only count how often price still moved more than 1 ATR. A "day" is one daily candle as stored. Until 30 Nov 2026 forex and gold data included weekend candles, so older forex and gold calls count 5 calendar days; weekend candles are dropped from then on. The model and prompt changed over this period.
     </div>
   </div>
 

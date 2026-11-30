@@ -102,7 +102,7 @@ Written by `update_prices.py`. Format: `window.PRICES_DATA = { candles: [...], i
 Written by `generate_analysis.py`. Format: `window.ANALYSIS_DATA = { decision, confidence, entry, stop_loss, target_1, target_2, risk_reward, score, analysis, invalidation, ... }`. Committed by GitHub Actions.
 
 ### `update_prices.py` — Price Fetcher + Indicator Calculator
-- Fetches 400 daily candles from Twelve Data (`/time_series` endpoint); raised from 200 on 2026-11-30 for the up/down-day heatmap (#15). Forex/gold data include weekend candles (#25), so a year of weekdays needs about 380 candles plus indicator warm-up. The longer history also gives EMA(200) a proper warm-up, so trend labels can differ slightly from the 200-candle days
+- Fetches 400 daily candles from Twelve Data (`/time_series` endpoint); raised from 200 on 2026-11-30 for the up/down-day heatmap (#15). Twelve Data returns Saturday/Sunday candles for forex (every weekend) and gold (some); since 2026-11-30 they are dropped right after the fetch, before any indicator (#25). That leaves about 285 weekdays for forex, still a full year plus warm-up. The longer history also gives EMA(200) a proper warm-up, so trend labels can differ slightly from the 200-candle days
 - Calculates: RSI(14) Wilder smoothing, MACD(12,26,9), EMA(50), EMA(200), ATR(14)
 - Detects 9 candlestick patterns: Hammer, Inverted Hammer, Shooting Star, Hanging Man, Bullish Engulfing, Bearish Engulfing, Morning Star, Evening Star, Doji
 - Detects RSI divergence (20-candle lookback)
@@ -235,7 +235,7 @@ Dashboard card below News Sentiment, follows the asset pill. Built in the page (
 `update_forecasts.py` runs in `generate-analysis.yml` after the analysis and news steps. It saves each day's AI call and scores older calls against what the market did next, writing `forecast-data.js` (`window.FORECAST_DATA`, one record per asset per day). The dashboard shows it as the "Forward test" card under the AI Analysis card.
 
 - **Reference price** is the price the AI was shown (`price` in `prices-{slug}.json`), not the candle's final close, because forex and gold candles are still forming when the analysis runs. The AI's own "entry" is ignored (it matches the shown price in 96% of calls).
-- **Horizons:** 1 and 5 daily candles later. Forex and gold data here include weekend candles, so their 5 days are 5 calendar days.
+- **Horizons:** 1 and 5 daily candles later. Until 2026-11-30 forex and gold data included weekend candles, so calls scored before then count 5 calendar days for those assets; from then on weekend candles are dropped (#25) and 5 candles means 5 trading days.
 - **Direction right:** the close at the horizon is on the called side. **Plan:** within 5 candles, did target 1 or the stop get touched first (both in one candle counts as the stop)? **WAIT** is not scored; we count how often price still moved over 1 ATR.
 - `Trading/backfill_forecasts.py` is a one-off that rebuilt the history from git (the clone must be unshallowed first: `git fetch --unshallow`). `Trading/test_forecasts.py` holds the hand-checked scoring tests: `python -m unittest Trading/test_forecasts.py`.
 

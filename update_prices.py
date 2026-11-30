@@ -102,7 +102,7 @@ ASSET_CONFIG = {
 
 SYMBOL     = os.environ.get('ASSET', 'GBP/USD')
 API_KEY    = os.environ.get('TWELVE_DATA_API_KEY', '')
-OUTPUTSIZE = 400   # a year of weekdays + indicator warm-up; forex/gold data include weekend candles (#15, #25)
+OUTPUTSIZE = 400   # a year of weekdays + indicator warm-up after weekend candles are dropped (#15, #25)
 INTERVAL   = '1day'
 
 cfg       = ASSET_CONFIG.get(SYMBOL, ASSET_CONFIG['GBP/USD'])
@@ -281,6 +281,15 @@ def fetch_ohlc():
     df['datetime'] = pd.to_datetime(df['datetime'])
     df[['open','high','low','close']] = df[['open','high','low','close']].astype(float)
     df = df.sort_values('datetime').reset_index(drop=True)
+
+    # Drop Saturday/Sunday candles (#25). Twelve Data returns them for forex every
+    # weekend and for gold on some, but spot FX and gold don't trade Friday night to
+    # Sunday ~22:00 UTC. Left in, they are quiet days that pulled ATR down 15-35%
+    # and made every "14-day" indicator span fewer real trading days.
+    weekend = df['datetime'].dt.day_of_week >= 5
+    if weekend.any():
+        print(f"  Dropped {int(weekend.sum())} Saturday/Sunday candles")
+        df = df[~weekend].reset_index(drop=True)
     print(f"  {len(df)} candles  ({df['datetime'].iloc[0].date()} to {df['datetime'].iloc[-1].date()})")
     return df
 
