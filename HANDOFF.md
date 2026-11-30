@@ -9,6 +9,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
+- **Standing rule: "Always log issues"** (Kobi, 2026-11-30, now in `CLAUDE.md`): log any problem you notice in `docs/ISSUES.md` with a Desk card, even unasked, and fix only when told. Logged #19–#23 from the USD/JPY run (evidence in each entry). **Open finding worth a quick look first: #19 gold news is empty.**
 - **#9 USD/JPY is live** (cloud session, Kobi: "all fine, OK for main and run the workflows"): merged to main `2760051`; ran **Update Prices** then **Generate AI Analysis** by hand via `gh api` (the GitHub MCP tools are retired). Result: Twelve Data accepted `USD/JPY`, analysis BUY (medium), 8 Yahoo headlines via `JPY=X`. Still unverified: a JPY calendar event (none in the feed that week) and its badge colour. **Open finding, not fixed:** gold (`XAUUSD=X`) returned 0 Yahoo headlines, so its news card is empty — worth a look (try `GC=F`, which `AGENTS.md` lists)
 - **Doc fixes + new issue** (cloud session, 2026-11-30, on dev): stale handoff lines corrected; `AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` got the "claimed Desk threads" rule; back-test idea logged as **#18** with a Desk card (not built). Ask Kobi before main
 - **#8 Encyclopedia sections 12–15 confirmed** (local session): Sections 12–15 were already committed to `Trading/encyclopedia.html` — Loss Recovery Protocol, Position Sizing Methods, Trading Efficiency, Trader Quotes & Principles. Sidebar nav links and scroll-spy IDs all present. `docs/DECISIONS.md` updated (#8 moved to Done). Decision Desk updated to v20 (count 7→6, #8 card removed, #8 added to Done table). CHANGELOG updated. **On main (`e46b06a`).**
@@ -20,13 +21,14 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-6 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
+11 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#10** Retire yfinance fallback (A: retire)
 - **#12** Forward-test predictions (A: go ahead)
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#15** Green/red calendar heatmap (A: go ahead)
 - **#16** Unusual options tracker (B: not now)
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
+- **#19** Gold news empty (A: try `GC=F`) · **#20** Twelve Data limit headroom (A: add a pause) · **#21** dead Twelve Data calendar call + stale log text (A: remove) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown) · **#23** close old GitHub issues #2–#6 (A: close with a pointer)
 
 ## Known issues / notes
 

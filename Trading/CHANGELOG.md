@@ -18,6 +18,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
   `index.html`
 
 ### Documentation
+- **Standing rule "always log issues" and issues #19–#23** — `CLAUDE.md` gains the rule; logged from the USD/JPY run: gold news empty (#19), Twelve Data per-minute limit without headroom (#20), dead Twelve Data calendar source and stale log text (#21), no section menu on phones for Traders and Encyclopedia (#22), old GitHub issues #2–#6 still open (#23); each has a Desk card, none built *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `CLAUDE.md`, `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **Doc fixes, handoff, claimed-threads rule, issue #18** — `HANDOFF.md` branch and status lines corrected (it still said #8 and `LICENSE` were on dev); `Trading/AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` Decision Desk section gains the "one session per answer" rule after both sessions built the #7 trade log page; back-test-last-year idea logged as #18 in `docs/ISSUES.md` with a Desk card (not built) *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `HANDOFF.md`, `Trading/AGENTS.md`, `CLAUDE.md`, `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **#17B — Baseline and doc fixes** — `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table format to Keep a Changelog headings; `README.md` gains a Troubleshooting section; `Trading/AGENTS.md` updated from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary scope. *(Local, Claude Sonnet 4.6)*

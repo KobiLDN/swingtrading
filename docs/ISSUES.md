@@ -46,6 +46,36 @@ Points to settle before building:
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
 Waiting on: Desk card #18.
 
+### #19 — Gold news card is empty (Yahoo returns no headlines for XAUUSD=X)
+
+Found 2026-11-30 in the first USD/JPY run: `update_news.py` fetched 8 headlines for six assets and **0 for gold** (`XAUUSD=X`). `news-data.js` shows `xauusd: 0`. `Trading/AGENTS.md` lists gold's ticker as `GC=F` (gold futures), which may work; not tested.
+Fix sketch: try `GC=F` and check it returns headlines; keep `XAUUSD=X` only if it ever does.
+Waiting on: Desk card #19.
+
+### #20 — Twelve Data per-minute limit has no headroom after adding USD/JPY
+
+`update-prices.yml` makes 7 price fetches plus one calendar call a minute apart or less, which is 8 calls. I believe the free plan allows 8 per minute (not checked against Twelve Data's current terms), so a re-run or one extra call would be refused and that asset skipped by the workflow's "|| echo skipping" fallback.
+Fix sketch: add a short pause part-way through the fetch steps, and drop the dead calendar call (#21), which frees one call.
+Waiting on: Desk card #20.
+
+### #21 — Calendar: the Twelve Data source always fails, and a log message is stale
+
+Every run logs `Twelve Data fetch failed: 404` for `/economic_calendar` (seen in July and again 2026-11-30), so the second source never adds anything; Forex Factory supplies every event. Also the same run prints "Forex Factory: 4 high-impact USD/GBP/EUR events" although JPY is now kept. Separately the Forex Factory `ff_calendar_nextweek.json` was a 404 on Monday, so only the current week shows.
+Fix sketch: remove the dead Twelve Data call (saves a call, see #20), update the message, and confirm when next week's file appears.
+Waiting on: Desk card #21.
+
+### #22 — Traders and Encyclopedia have no section menu on a phone
+
+Below 780px their left section menus are hidden (unchanged by the mobile pass). Traders is 14 long profiles; Encyclopedia has 15 sections (it does have a search box).
+Fix sketch: a "Jump to" dropdown at the top of each page on small screens.
+Waiting on: Desk card #22.
+
+### #23 — Old GitHub issues #2–#6 are still open
+
+They were migrated to this file (#11–#15) and GitHub Issues is no longer the tracker, but the originals are still open on GitHub (#5, the fixed AI-response bug, is open too). This is housekeeping outside the repo files.
+Fix sketch: close them with a one-line comment pointing here.
+Waiting on: Desk card #23.
+
 ---
 
 ## Done

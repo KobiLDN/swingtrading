@@ -50,6 +50,7 @@ git push origin claude/friendly-dijkstra-lBUrd:main
 - Republish after every change (omit `capabilities` so `comments` carries forward). The record behind it is `docs/DECISIONS.md`; the page is only a view of it.
 - Choices that are mine go on the Desk as a card with options and a recommended one; keep working on other things.
 - "Add issue" = log it in `docs/ISSUES.md` as open + a waiting card on the Desk. Build it only when I say so.
+- **Always log issues.** Any problem you notice while working (a bug, a failing or empty feed, a risk, a stale doc) goes in `docs/ISSUES.md` as open with a Desk card, even if I did not ask and even if it is not yours to fix now. Log it with the evidence; fix it only when I say so.
 - Answers arrive as artifact comments sent to Claude ("Decision Desk answers: ..."). Reply "On it", do the work, reply with result, resolve.
 - **One session per answer.** Before building from a Desk answer, read the whole comment thread. If another Claude session has already replied "On it", leave it to them. Otherwise post your own "On it" first; if the tool rejects it as a duplicate, someone has just claimed it, so stop. (Both sessions got the same #7 answer once and built the page twice.)
 - After each batch of work: a "Try the latest build" card. When I answer "all fine": mark tested and remove the card.

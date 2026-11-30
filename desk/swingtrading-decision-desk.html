@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · USD/JPY live · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · issues #19–#23 logged · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">6</span></h2>
+    <h2>Waiting on you <span class="count">11</span></h2>
     <div class="decisions">
 
       <!-- #10 yfinance fallback -->
@@ -200,6 +200,78 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
       </article>
 
+      <!-- #19 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="19">Gold news card is empty (#19)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Yahoo returned 0 headlines for <code>XAUUSD=X</code> today; the other six assets returned 8 each</li>
+          <li><code>GC=F</code> (gold futures) is listed in the project guide and may work; not tested</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#19: A — try GC=F for gold news"><span class="k">A</span><span>Try <code>GC=F</code> and check it returns headlines.</span></li>
+          <li data-say="#19: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="19"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #20 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="20">Twelve Data limit has no headroom with 7 assets (#20)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>7 price fetches plus the calendar call is 8 calls; I believe the free plan allows 8 a minute (not checked)</li>
+          <li>One extra call and an asset gets skipped</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#20: A — add a short pause and drop the dead calendar call"><span class="k">A</span><span>Add a pause between fetches (and see #21).</span></li>
+          <li data-say="#20: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="20"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #21 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="21">Dead Twelve Data calendar source and a stale log message (#21)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Its <code>/economic_calendar</code> call returns 404 on every run, so Forex Factory supplies every event</li>
+          <li>Removing it frees one call (helps #20); the log line also still says USD/GBP/EUR</li>
+          <li>Forex Factory's next-week file was a 404 on Monday, so only this week shows</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#21: A — remove the dead call and fix the message"><span class="k">A</span><span>Remove the dead call and fix the message.</span></li>
+          <li data-say="#21: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="21"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #22 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="22">No section menu on a phone for Traders and Encyclopedia (#22)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Their side menus are hidden on small screens; Traders is 14 long profiles</li>
+          <li>Encyclopedia does have a search box</li>
+          <li>Fix: a "Jump to" dropdown at the top on small screens</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#22: A — add a Jump-to dropdown on phones"><span class="k">A</span><span>Add a "Jump to" dropdown on phones.</span></li>
+          <li data-say="#22: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="22"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #23 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="23">Close the old GitHub issues #2–#6 (#23)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>They were moved to <code>docs/ISSUES.md</code> but are still open on GitHub</li>
+          <li>Closing them is outside the repo files, so it needs your OK</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#23: A — close them with a pointer comment"><span class="k">A</span><span>Close them with a one-line pointer.</span></li>
+          <li data-say="#23: B — not now"><span class="k">B</span><span>Leave them open.</span></li>
+        </ul>
+        <div class="answer" data-num="23"><span class="lbl">Your answer</span></div>
+      </article>
+
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -235,7 +307,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Answer the cards above — 6 decisions waiting.</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Answer the cards above — 11 decisions waiting.</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
