@@ -9,6 +9,14 @@ Attribution is noted inline as *(session, model, date if different from the sect
 
 ## [Unreleased]
 
+### Added
+- **USD/JPY as the 7th asset (#9)** — `update_prices.py` config (3 decimals, 100 pips per yen, `pip_value` computed as 0.01 / price because the quote currency is JPY); `generate_analysis.py` slug; `update_news.py` ticker `JPY=X`; fetch and analyse steps in both workflows; placeholder `prices-data-usdjpy.js` and `analysis-data-usdjpy.js`; dashboard pill, "about this asset" card (Gopher, yield gap, BoJ, intervention risk) and a USD/JPY calendar explainer; `update_calendar.py` now also keeps high-impact JPY events and the table has a JPY badge. Tested by running the real `update_prices.py` on synthetic candles (ATR 1.09 yen shown as 109 pips, `pip_value` x price = 0.01) and the dashboard at 375px (pill switch, calculator 33,674 units for $100 risk and a 50-pip stop matched hand calculation). No real USD/JPY data until the workflows run on main; Twelve Data free-tier support for the symbol and the Yahoo ticker are unverified from the build sandbox *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `update_prices.py`, `generate_analysis.py`, `update_news.py`, `update_calendar.py`, `.github/workflows/*.yml`, `index.html`, `prices-data-usdjpy.js`, `analysis-data-usdjpy.js`
+
+### Fixed
+- **Position calculator "£ account" used the wrong exchange rate** — it converted pounds to dollars with the current asset's price, so the risk was wrong for EUR/USD, gold, silver, SPX and oil, and would have been about 155x too high for USD/JPY. It now uses the GBP/USD price *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `index.html`
+
 ### Documentation
 - **Doc fixes, handoff, claimed-threads rule, issue #18** — `HANDOFF.md` branch and status lines corrected (it still said #8 and `LICENSE` were on dev); `Trading/AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` Decision Desk section gains the "one session per answer" rule after both sessions built the #7 trade log page; back-test-last-year idea logged as #18 in `docs/ISSUES.md` with a Desk card (not built) *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `HANDOFF.md`, `Trading/AGENTS.md`, `CLAUDE.md`, `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`

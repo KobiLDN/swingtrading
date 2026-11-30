@@ -18,7 +18,7 @@ Only the GitHub Actions bots may push to main without asking (daily data updates
 A **live multi-asset swing trading dashboard and knowledge base** hosted on Cloudflare Pages and GitHub Pages, with a fully automated daily data pipeline powered by GitHub Actions, Python, and an OpenRouter AI model covering **6 assets: GBP/USD, EUR/USD, XAU/USD (Gold), Silver (via SLV ETF), SPX (via SPY ETF), WTI Crude (via USO ETF)**.
 
 Every weekday at 06:00 UTC:
-1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data for all 6 assets
+1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data for all 7 assets
 2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns per asset
 3. Structured prompts are sent to DeepSeek via OpenRouter — one per asset — returning BUY/SELL/WAIT decisions with entry, SL, targets, R:R, score, and full analysis
 4. Economic calendar events are fetched from Forex Factory (primary, no API key) and Twelve Data (supplementary), merged and deduplicated
@@ -189,6 +189,7 @@ Score breakdown (max 10):
 |-------|---------------|------|--------------|
 | GBP/USD (Cable) | `GBP/USD` (default) | `gbpusd` | Direct Twelve Data |
 | EUR/USD (Fiber) | `EUR/USD` | `eurusd` | Direct Twelve Data |
+| USD/JPY (Gopher) | `USD/JPY` | `usdjpy` | Direct Twelve Data. Quote currency is JPY: pip = 0.01, so `pip_value` (USD per unit per pip) is computed as `0.01 / price` at fetch time |
 | Gold | `XAU/USD` | `xauusd` | Direct Twelve Data |
 | Silver | `SLV` | `xagusd` | iShares Silver Trust ETF (XAG/USD 404s on free tier) |
 | S&P 500 | `SPY` | `spx` | SPDR S&P 500 ETF (99.9%+ correlation) |
@@ -200,7 +201,7 @@ Score breakdown (max 10):
 
 ## Multi-Asset Configuration
 
-The pipeline supports six instruments. Set the `ASSET` env var before running either Python script:
+The pipeline supports seven instruments. Set the `ASSET` env var before running either Python script:
 
 | ASSET env var | Slug | Output files |
 |---------------|------|-------------|
@@ -219,7 +220,7 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 
 ## News Feed
 
-`update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the six assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, XAU/USD→`GC=F`, Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.
+`update_news.py` fetches the latest headlines from Yahoo Finance RSS for each of the seven assets (no API key required). Ticker map: GBP/USD→`GBPUSD=X`, EUR/USD→`EURUSD=X`, USD/JPY→`JPY=X`, XAU/USD→`GC=F`, Silver→`SLV`, SPX→`SPY`, WTI→`USO`. Runs in the `generate-analysis.yml` workflow. Writes `news-data.js` → `window.NEWS_DATA`. Dashboard news card switches content per asset.
 
 > **Do not revert to Alpha Vantage** — the free-tier key was revoked/rate-limited and is no longer functional.
 

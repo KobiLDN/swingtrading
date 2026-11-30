@@ -55,6 +55,14 @@ ASSET_CONFIG = {
         'pip_label': 'pips',
         'pip_value': 0.0001,  # USD per unit per pip (quote currency = USD)
     },
+    'USD/JPY': {
+        'slug':      'usdjpy',
+        'decimals':  3,
+        'pip_mult':  100,     # atr * pip_mult = atr in pips (1 pip = 0.01 yen)
+        'pip_label': 'pips',
+        'pip_value': None,    # quote currency is JPY, so USD per unit per pip = pip_size_quote / price (computed at fetch time)
+        'pip_size_quote': 0.01,
+    },
     'XAU/USD': {
         'slug':      'xauusd',
         'decimals':  2,
@@ -355,7 +363,7 @@ def main():
         'atr_pips':    round(atr_v * PIP_MULT),
         'pip_label':   PIP_LABEL,
         'pip_mult':    PIP_MULT,
-        'pip_value':   PIP_VALUE,
+        'pip_value':   PIP_VALUE if PIP_VALUE is not None else round(cfg['pip_size_quote'] / price, 10),
         'decimals':    DECIMALS,
         'ema50':       round(e50,   DECIMALS),
         'ema200':      round(e200,  DECIMALS),

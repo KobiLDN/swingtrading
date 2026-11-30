@@ -26,6 +26,7 @@ LIMIT     = 8
 ASSETS = [
     {'slug': 'gbpusd', 'ticker': 'GBPUSD=X', 'label': 'GBP/USD'},
     {'slug': 'eurusd', 'ticker': 'EURUSD=X', 'label': 'EUR/USD'},
+    {'slug': 'usdjpy', 'ticker': 'JPY=X',    'label': 'USD/JPY'},
     {'slug': 'xauusd', 'ticker': 'XAUUSD=X', 'label': 'XAU/USD'},
     {'slug': 'xagusd', 'ticker': 'SLV',       'label': 'Silver'},
     {'slug': 'spx',    'ticker': 'SPY',        'label': 'SPX'},

@@ -91,29 +91,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · #18 back-test idea added · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · USD/JPY built on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
     <h2>Waiting on you <span class="count">7</span></h2>
     <div class="decisions">
-
-      <!-- #9 USD/JPY expansion -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="9">Add USD/JPY as a 7th asset? (#9)</h3><span class="tag">decision</span></div>
-        <p>USD/JPY would extend the multi-asset pipeline to a 7th instrument. Twelve Data free tier supports it.</p>
-        <ul class="items">
-          <li>JPY is a safe-haven currency — behaviour differs significantly from EUR/GBP pairs</li>
-          <li>BOJ intervention risk makes it higher-maintenance than the other assets</li>
-          <li>Pipeline is proven at 6 assets — adding a 7th is straightforward technically</li>
-          <li>Asset context card, calendar explainer, and analysis prompt would all need JPY-specific text</li>
-        </ul>
-        <ul class="opts">
-          <li data-say="#9: A — add USD/JPY as asset 7"><span class="k">A</span><span>Add it — worth having the JPY pair on the dashboard.</span></li>
-          <li class="pick" data-say="#9: B — not now, 6 assets is enough"><span class="k">B</span><span>Not now — 6 assets is enough; revisit when needed.</span></li>
-        </ul>
-        <div class="answer" data-num="9"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #10 yfinance fallback -->
       <article class="card">
@@ -217,6 +200,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
       </article>
 
+      <!-- Test card -->
+      <article class="card low">
+        <div class="card-top"><h3>Try the latest build — USD/JPY</h3><span class="tag">test</span></div>
+        <p>USD/JPY (#9) is on the dev preview only, not the live site: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a></p>
+        <ul class="items">
+          <li><b>New pill:</b> "USD/JPY" in the asset strip, after EUR/USD. Tap it: the page should switch to USD/JPY but show <b>empty states</b> ("No AI analysis yet"). That is correct for now: real prices only arrive when the daily job runs on the live site, and I did not put fake prices on any site.</li>
+          <li><b>Calendar:</b> the footer now says USD · GBP · EUR · JPY, so Bank of Japan events will appear.</li>
+          <li><b>Position calculator:</b> I fixed a bug. The "£ account" option was converting pounds to dollars using the current asset's price (wrong for EUR/USD, gold, silver, SPX and oil, and about 155 times too high for USD/JPY). It now uses the GBP/USD price.</li>
+          <li><b>Tested by me:</b> the real price script on made-up USD/JPY candles (3 decimals, pips, dollar-per-pip all correct), and the dashboard at phone size.</li>
+          <li><b>Not checked:</b> that Twelve Data's free plan accepts "USD/JPY", that Yahoo's "JPY=X" returns headlines, the yen calendar colour, and a real phone. The first live run will show; if the symbol fails, only USD/JPY is skipped.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="Tested USD/JPY on dev: all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily jobs to fetch real data.</span></li>
+          <li data-say="Tested USD/JPY on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+        </ul>
+        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
+      </article>
+
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -241,6 +242,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Tested on your phone: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
+        <tr><td>USD/JPY as asset 7 (#9)<br><span class="say">your "A — add it"</span></td><td>Built on the dev branch: prices, analysis, news, dashboard, calendar (BoJ) and a calculator fix. Tested on made-up data. Waiting for your look. Real data after main plus a workflow run.</td><td class="state wait">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -252,8 +254,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Answer the cards above — 7 decisions waiting.</td><td>your answers above</td></tr>
-        <tr><td class="date">Later</td><td>USD/JPY as asset 7 (#9, if approved). yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Answer the cards above — 6 decisions waiting, plus the USD/JPY test.</td><td>your answers above</td></tr>
+        <tr><td class="date">Later</td><td>yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
     </table></div>

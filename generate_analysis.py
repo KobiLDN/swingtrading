@@ -39,6 +39,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf-8-s
 ASSET_SLUGS = {
     'GBP/USD':   'gbpusd',
     'EUR/USD':   'eurusd',
+    'USD/JPY':   'usdjpy',
     'XAU/USD':   'xauusd',
     'SLV':       'xagusd',
     'SPX500USD': 'spx',

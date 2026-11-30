@@ -7,17 +7,6 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-### #9 — USD/JPY expansion
-
-**Question:** Add USD/JPY as a 7th asset?
-- Twelve Data free tier supports it
-- Safe-haven currency, BOJ intervention risk
-- Recommended: **B — not now, 6 assets is enough**
-
-Options: A: Add it · B: Not now
-
----
-
 ### #10 — Retire yfinance fallback from backlog
 
 **Question:** Remove yfinance fallback from the backlog?
@@ -37,6 +26,13 @@ Options: A: Retire — Yahoo RSS replaced it · B: Keep as potential fallback fo
 ---
 
 ## Done
+
+### #9 — USD/JPY expansion
+
+**Answer:** "A — add USD/JPY as asset 7" (Decision Desk, 2026-11-30)
+**What happened:** built on the dev branch by the cloud session. Config in `update_prices.py` (3 decimals, pip = 0.01, `pip_value` computed as 0.01 / price because the quote currency is JPY), `generate_analysis.py`, `update_news.py` (Yahoo ticker `JPY=X`), both workflows, dashboard pill, "about this asset" card and a JPY-specific calendar explainer. Also: calendar now includes JPY events (BoJ), and the position calculator's "£ account" option now converts with the GBP/USD price instead of the current asset's price (it was wrong for every non-GBP asset). Tested with synthetic candles through the real `update_prices.py` and the dashboard at 375px. No real USD/JPY data exists until the workflows run on main. Waiting for Kobi's OK for main, then a manual workflow run.
+
+---
 
 ### #8 — Encyclopedia sections 12–15
 

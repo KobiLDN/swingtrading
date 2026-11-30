@@ -38,6 +38,12 @@ jobs:
           ASSET: "EUR/USD"
         run: python generate_analysis.py || echo "EUR/USD analysis failed — skipping"
 
+      - name: Analyse USD/JPY
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ASSET: "USD/JPY"
+        run: python generate_analysis.py || echo "USD/JPY analysis failed — skipping"
+
       - name: Analyse XAU/USD
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

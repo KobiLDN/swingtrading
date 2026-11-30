@@ -35,6 +35,12 @@ jobs:
           ASSET: "EUR/USD"
         run: python update_prices.py || echo "EUR/USD fetch failed — skipping"
 
+      - name: Fetch USD/JPY prices
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          ASSET: "USD/JPY"
+        run: python update_prices.py || echo "USD/JPY fetch failed — skipping"
+
       - name: Fetch XAU/USD prices
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}

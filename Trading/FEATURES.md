@@ -79,3 +79,5 @@
 - **Analysis workflow null-content guard** — `generate_analysis.py` raises descriptive error on empty OpenRouter response instead of crashing with `TypeError` in `parse_response`
 
 - **Trade log page** — `Trading/trade-log.html` renders `Trading/trade_log.md` (stats, active and closed trades, monthly summary, keys, rules, empty state); header link on all pages; on the dev branch until Kobi OKs main
+
+- **USD/JPY as 7th asset** — full pipeline (prices, analysis, news), dashboard pill and JPY context, JPY calendar events (BoJ), JPY-aware position sizing (`pip_value` = 0.01 / price); on the dev branch until Kobi OKs main

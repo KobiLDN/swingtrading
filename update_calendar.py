@@ -5,7 +5,7 @@ Sources:
   1. Forex Factory JSON (no key, always populated) — primary
   2. Twelve Data /economic_calendar (requires TWELVE_DATA_API_KEY) — supplementary
 
-Events are merged and deduplicated. Filters for USD, GBP, EUR high-impact only.
+Events are merged and deduplicated. Filters for USD, GBP, EUR, JPY high-impact only.
 Writes calendar-data.js → window.CALENDAR_DATA = { generated, events: [...] }
 
 Usage:
@@ -34,7 +34,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf-8-s
 API_KEY   = os.environ.get('TWELVE_DATA_API_KEY', '')
 OUTPUT_JS = 'calendar-data.js'
 
-RELEVANT_CURRENCIES = {'USD', 'GBP', 'EUR'}
+RELEVANT_CURRENCIES = {'USD', 'GBP', 'EUR', 'JPY'}
 
 FF_URLS = [
     'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
