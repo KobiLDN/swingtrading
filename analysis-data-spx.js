@@ -1,27 +1,27 @@
 window.ANALYSIS_DATA_SPX = {
-  "generated": "2026-11-27T16:31:58Z",
+  "generated": "2026-11-30T08:21:05Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "SPY",
   "slug": "spx",
   "date": "2026-11-27",
-  "decision": "SELL",
-  "confidence": "MEDIUM",
-  "entry": "725.77",
-  "stop_loss": "738.00",
-  "target_1": "710.00",
-  "target_2": "695.00",
-  "risk_reward": "1:1.3",
-  "score": "6/10",
-  "analysis": "The price at 725.77 is decisively below both the EMA 50 (749.01) and EMA 200 (737.35), strongly confirming the BEARISH BIAS. The EMAs are stacked in a bearish configuration (50 above 200), and the price is trading in the \"basement\" below them, which typically signals a healthy downtrend with dynamic resistance overhead. The ATR of 15.17 provides a clear volatility context, making a 15-point move a standard deviation event.\n\nThe candlestick sequence of a Morning Star followed by a Doji is the critical nuance here. The Morning Star suggests a sharp rejection of lower prices, but the subsequent Doji indicates that bounce has stalled into indecision. This forms a textbook bear flag continuation pattern. The market is coiling for the next move, and given the bearish MACD and EMA structure, the path of least resistance is to the downside. The RSI at 43.98 is neutral, not oversold, confirming there is plenty of room for the downtrend to resume without being technically exhausted.\n\nThe MACD is firmly bearish (line below signal, histogram at -1.706), which aligns perfectly with the bearish trend and the bear flag interpretation. The lack of RSI divergence confirms the MACD and price are in sync, with no hidden bullish momentum building beneath the surface. The confluence of the bearish MACD and the bear",
-  "invalidation": "N/A",
+  "decision": "WAIT",
+  "confidence": "LOW",
+  "entry": "N/A",
+  "stop_loss": "N/A",
+  "target_1": "N/A",
+  "target_2": "N/A",
+  "risk_reward": "N/A",
+  "score": "5/10",
+  "analysis": "The trend bias is bearish, confirmed by price (728.32) trading below both the EMA 50 (749.11) and EMA 200 (737.37). The EMA 200 at 737.37 now acts as a key resistance level. However, price action shows a potential short-term reversal with a Morning Star and Hammer candlestick pattern forming over the last five candles. This suggests buying pressure is emerging near the lows, conflicting with the bearish EMA structure. The price is currently below the EMA 200, so the dominant trend remains bearish, but the candlestick patterns warn of a possible bounce.\n\nThe RSI at 45.04 is neutral and not oversold, indicating there is still room for further downside before a meaningful reversal. The MACD is bearish with the line below the signal line and a negative histogram, aligning with the bearish trend. There is no RSI divergence to suggest trend exhaustion. The confluence of indicators is mixed: the EMA trend and MACD are bearish, while the candlestick patterns hint at a bullish reversal. This lack of clear alignment reduces confidence.\n\nKey support is at the 720.00 round number, followed by 710.00 and 700.00. Resistance is at the EMA 200 (737.37), then the EMA 50 (749.11), and the 760.00 round number. The current price is in no-man's land between support and resistance. The Morning Star and Hammer patterns are not yet confirmed by a follow-through bullish candle above the Hammer\u2019s high. Until price breaks above the EMA 200 or shows a clear rejection of lower levels, the risk of a false reversal is high.\n\nGiven the bearish trend, neutral RSI, and bearish MACD, the best trade setup is to wait for confirmation. A short entry would be premature with bullish candlestick patterns forming. A long entry is risky while price is below both EMAs. The prudent action is to wait for price to either break and hold above the EMA 200 (737.37) for a potential long, or to break below the 720.00 support for a short. The current signal score of 5/10 reflects this indecision.",
+  "invalidation": "A daily close above the EMA 200 at 737.37 would invalidate the bearish bias and suggest a trend shift to neutral/bullish.",
   "support_levels": [
     720.0,
     710.0,
-    695.0
+    700.0
   ],
   "resistance_levels": [
-    737.35,
-    749.01,
+    737.37,
+    749.11,
     760.0
   ]
 };

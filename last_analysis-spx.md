@@ -1,7 +1,7 @@
 # Last AI Analysis — SPY
 
 **Date:** 2026-11-27
-**Generated:** 2026-11-27T16:31:58Z
+**Generated:** 2026-11-30T08:21:05Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,34 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | SELL |
-| **Confidence** | MEDIUM |
-| **Entry** | 725.77 |
-| **Stop Loss** | 738.00 |
-| **Target 1** | 710.00 |
-| **Target 2** | 695.00 |
-| **Risk/Reward** | 1:1.3 |
-| **Score** | 6/10 |
-| **Support** | 720.0, 710.0, 695.0 |
-| **Resistance** | 737.35, 749.01, 760.0 |
+| **Decision** | WAIT |
+| **Confidence** | LOW |
+| **Entry** | N/A |
+| **Stop Loss** | N/A |
+| **Target 1** | N/A |
+| **Target 2** | N/A |
+| **Risk/Reward** | N/A |
+| **Score** | 5/10 |
+| **Support** | 720.0, 710.0, 700.0 |
+| **Resistance** | 737.37, 749.11, 760.0 |
 
 ---
 
 ## Analysis
 
-The price at 725.77 is decisively below both the EMA 50 (749.01) and EMA 200 (737.35), strongly confirming the BEARISH BIAS. The EMAs are stacked in a bearish configuration (50 above 200), and the price is trading in the "basement" below them, which typically signals a healthy downtrend with dynamic resistance overhead. The ATR of 15.17 provides a clear volatility context, making a 15-point move a standard deviation event.
+The trend bias is bearish, confirmed by price (728.32) trading below both the EMA 50 (749.11) and EMA 200 (737.37). The EMA 200 at 737.37 now acts as a key resistance level. However, price action shows a potential short-term reversal with a Morning Star and Hammer candlestick pattern forming over the last five candles. This suggests buying pressure is emerging near the lows, conflicting with the bearish EMA structure. The price is currently below the EMA 200, so the dominant trend remains bearish, but the candlestick patterns warn of a possible bounce.
 
-The candlestick sequence of a Morning Star followed by a Doji is the critical nuance here. The Morning Star suggests a sharp rejection of lower prices, but the subsequent Doji indicates that bounce has stalled into indecision. This forms a textbook bear flag continuation pattern. The market is coiling for the next move, and given the bearish MACD and EMA structure, the path of least resistance is to the downside. The RSI at 43.98 is neutral, not oversold, confirming there is plenty of room for the downtrend to resume without being technically exhausted.
+The RSI at 45.04 is neutral and not oversold, indicating there is still room for further downside before a meaningful reversal. The MACD is bearish with the line below the signal line and a negative histogram, aligning with the bearish trend. There is no RSI divergence to suggest trend exhaustion. The confluence of indicators is mixed: the EMA trend and MACD are bearish, while the candlestick patterns hint at a bullish reversal. This lack of clear alignment reduces confidence.
 
-The MACD is firmly bearish (line below signal, histogram at -1.706), which aligns perfectly with the bearish trend and the bear flag interpretation. The lack of RSI divergence confirms the MACD and price are in sync, with no hidden bullish momentum building beneath the surface. The confluence of the bearish MACD and the bear
+Key support is at the 720.00 round number, followed by 710.00 and 700.00. Resistance is at the EMA 200 (737.37), then the EMA 50 (749.11), and the 760.00 round number. The current price is in no-man's land between support and resistance. The Morning Star and Hammer patterns are not yet confirmed by a follow-through bullish candle above the Hammer’s high. Until price breaks above the EMA 200 or shows a clear rejection of lower levels, the risk of a false reversal is high.
+
+Given the bearish trend, neutral RSI, and bearish MACD, the best trade setup is to wait for confirmation. A short entry would be premature with bullish candlestick patterns forming. A long entry is risky while price is below both EMAs. The prudent action is to wait for price to either break and hold above the EMA 200 (737.37) for a potential long, or to break below the 720.00 support for a short. The current signal score of 5/10 reflects this indecision.
 
 ---
 
 ## Invalidation
 
-N/A
+A daily close above the EMA 200 at 737.37 would invalidate the bearish bias and suggest a trend shift to neutral/bullish.
 
 ---
 

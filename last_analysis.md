@@ -1,7 +1,7 @@
 # Last AI Analysis — GBP/USD
 
-**Date:** 2026-11-27
-**Generated:** 2026-11-27T16:31:01Z
+**Date:** 2026-11-30
+**Generated:** 2026-11-30T08:20:51Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,34 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | WAIT |
-| **Confidence** | LOW |
-| **Entry** | N/A |
-| **Stop Loss** | N/A |
-| **Target 1** | N/A |
-| **Target 2** | N/A |
-| **Risk/Reward** | N/A |
-| **Score** | 5/10 |
-| **Support** | 1.31, 1.304, 1.3 |
-| **Resistance** | 1.315, 1.32, 1.3252 |
+| **Decision** | SELL |
+| **Confidence** | MEDIUM |
+| **Entry** | 1.30791 |
+| **Stop Loss** | 1.31350 |
+| **Target 1** | 1.30230 |
+| **Target 2** | 1.29670 |
+| **Risk/Reward** | 1:1.5 |
+| **Score** | 4/10 |
+| **Support** | 1.3023, 1.2967, 1.29 |
+| **Resistance** | 1.3135, 1.32339, 1.33328 |
 
 ---
 
 ## Analysis
 
-The daily chart of GBP/USD shows a strong downtrend, with price well below both the 50‑period EMA (1.3252) and 200‑period EMA (1.3370). The price action confirms the bearish EMA alignment, as each rally has been rejected and lower lows continue. However, the recent candlestick patterns are contradictory—the Evening Star and Bearish Engulfing reinforce bearish momentum, while the Bullish Engulfing and Inverted Hammer hint at potential buying pressure near the lows. This indecision is reflected in the neutral RSI (37.19), which is not yet oversold but shows a slight bearish bias. The MACD remains bearish (line below signal, histogram negative), but the histogram value is small, suggesting fading momentum rather than a strong push lower.
+The trend is unequivocally bearish. Price at 1.30791 is well below both the EMA 50 (1.32339) and EMA 200 (1.33328), confirming a strong downtrend. The price action aligns with this: the last five candles show a clear pattern of bearish rejection at higher levels, including two Bearish Engulfing patterns and an Evening Star. The Morning Star in the sequence was quickly invalidated by the subsequent Bearish Engulfing, indicating that any bullish bounce is being aggressively sold into. This confirms the EMA trend and suggests continued downside pressure.
 
-No clear chart patterns such as triangles or flags are evident from the given data. The ATR of 62 pips implies moderate volatility, and the current price is hovering near the psychological 1.3100 support. A break below this level could open the door to 1.3040 (the nearest swing low) and then 1.3000. To the upside, resistance is clustered around 1.3150 (recent intraday high) and the declining 50‑EMA at 1.3252. The mixed signals—especially the potential reversal candlesticks alongside a persistent downtrend—create a low‑confidence environment. The signal score of 5/10 captures this uncertainty, and no clear advantage exists for either a buy or a sell at current price.
+No clear triangle, flag, or double top/bottom patterns are immediately visible on the daily chart based on the given data. However, the sequence of candlestick patterns implies a failed rally attempt near the 1.31350 area (likely a short-term resistance), which now acts as a minor double-top-like structure. The nearest support is the recent swing low around 1.30230, followed by the psychological 1.3000 level and then 1.29670. Resistance is clustered at 1.31350 (recent high), then the EMA 50 at 1.32339, and the EMA 200 at 1.33328.
 
-Given the conflicting evidence, the best course is to wait for a clearer setup. A high‑probability short would require a retracement toward a resistance level (e.g., 1.3150 or higher) with bearish confirmation, while a long would necessitate a bullish breakout above 1.3150 with rising RSI and MACD cross. Until then, the risk of a false breakout or a sudden reversal is elevated, making it prudent to remain on the sidelines.
+The RSI at 35.47 is neutral but in bearish territory (below 50), and there is no divergence to suggest a reversal. The MACD is showing a bullish crossover (line above signal) with a positive histogram, which is a short-term counter-trend signal. This creates a divergence between the strong bearish trend and the early-stage MACD bullishness. Given the trend’s strength and the bearish candlestick patterns, the MACD signal is likely a dead-cat bounce or a minor correction within the larger downtrend. The RSI and MACD do not agree with the trend; the MACD is the only bullish element, but it is weak and not yet confirmed by price.
+
+The single best trade setup is a sell at current price, targeting a retest of the recent low. The bearish candlestick patterns and strong downtrend outweigh the nascent MACD bullish signal. Entry at 1.30791 with a stop above the recent swing high at 1.31350 (just above the Bearish Engulfing high) offers a reasonable risk-reward of 1:1.5 to the first target at 1.30230. The second target at 1.29670 extends the move to the next support zone. The overall signal score remains 4/10 due to the conflicting MACD signal and neutral RSI, but the trend and pattern confluence justify a medium-confidence sell.
 
 ---
 
 ## Invalidation
 
-This wait‑and‑see stance is invalidated if price breaks and closes above the 50‑EMA (1.3252) or if it collapses through 1.3000 with strong momentum, as either move would establish a clear directional bias.
+A daily close above 1.31350 would invalidate this sell setup, as it would break the immediate resistance and suggest the MACD bullish signal is gaining traction.
 
 ---
 

@@ -1,7 +1,7 @@
 # Last AI Analysis — EUR/USD
 
-**Date:** 2026-11-27
-**Generated:** 2026-11-27T16:31:15Z
+**Date:** 2026-11-30
+**Generated:** 2026-11-30T08:20:55Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -17,27 +17,25 @@
 | **Target 1** | N/A |
 | **Target 2** | N/A |
 | **Risk/Reward** | N/A |
-| **Score** | 5/10 |
-| **Support** | 1.09, 1.085, 1.08 |
-| **Resistance** | 1.1, 1.1119, 1.1375 |
+| **Score** | 4/10 |
+| **Support** | 1.0867, 1.08, 1.0725 |
+| **Resistance** | 1.098, 1.1098, 1.1145 |
 
 ---
 
 ## Analysis
 
-The daily chart shows a strong downtrend with price (1.09361) well below both the EMA50 (1.11189) and EMA200 (1.13749). This alignment confirms the bearish trend, and the RSI at 34.15, while neutral, remains in the lower half, indicating persistent selling pressure. However, the MACD has turned bullish (line above signal) with a positive histogram, suggesting early momentum shift. This creates a classic conflict between trend and momentum, often seen near potential reversal zones but requiring confirmation.  
+The pre-calculated indicators show a clear **STRONG DOWNTREND** with price (1.09218) trading well below both the EMA 50 (1.10979) and EMA 200 (1.13464). Price action confirms the EMA trend decisively, as the pair has been making lower highs and lower lows over the past several weeks. The two consecutive Evening Star candlestick patterns near the top of recent minor rallies reinforce bearish momentum, suggesting sellers remain in control despite the recent pullback from oversold conditions.
 
-The candlestick patterns add further ambiguity. A Hammer (bullish reversal) followed by an Evening Star (bearish reversal) within the last five candles indicates a failed bounce and renewed selling. This sequence suggests that buyers attempted to establish a floor but were quickly overwhelmed, reinforcing the downtrend. No additional chart patterns (triangles, flags, etc.) are evident from the given data, so the structure remains a simple downward slope with no clear consolidation.  
+However, the MACD is **bullish** (line above signal) with a positive histogram, indicating short-term momentum is shifting. The RSI at 33.21 is neutral but approaching oversold territory, and there is no bullish divergence to confirm a reversal. This creates a conflicting picture: the long-term trend is bearish, but short-term momentum is trying to turn up. The signal score of 5/10 reflects this ambiguity — the trend is clear, but the MACD divergence from price suggests a potential bounce or consolidation is likely before further downside.
 
-Key support levels are psychological and technical: 1.0900 (round number), 1.0850 (prior swing low from late November), and 1.0800 (next major support). Resistance lies at 1.1000 (psychological), the EMA50 at 1.1119, and the EMA200 at 1.1375. The current price is sandwiched between these zones, with the ATR of 55 pips suggesting typical daily moves of about half a cent.  
-
-Given the conflicting signals—strong downtrend vs. bullish MACD and indecisive candlesticks—the risk/reward is unclear. A long trade would require a break above 1.1000 and confirmation from RSI rising above 40, while a short trade would need a breakdown below 1.0900 with MACD rolling over. The 5/10 signal score reflects this neutrality. The prudent approach is to wait for either a decisive close above 1.1000 (invalidating the downtrend) or a fresh low below 1.0900 (confirming continuation) before committing capital.
+Key support near 1.0867 (prior swing low) and resistance at 1.0980 (recent minor high) define the immediate range. A break below 1.0867 would confirm trend continuation, while a move above 1.0980 would challenge the bearish structure. Given the conflicting signals and lack of a clear entry trigger, the best course is to **wait** for either a bearish breakdown with confirmation or a bearish retest of resistance (e.g., near 1.0980 or the EMA 50 at 1.1098) that fails. A short entry now risks being caught in a short-term squeeze.
 
 ---
 
 ## Invalidation
 
-This wait-and-see stance is invalidated if price breaks and holds above 1.1000 (triggering a potential long) or closes below 1.0900 (confirming a short entry), as either move would resolve the current ambiguity.
+A daily close above 1.0980 would invalidate the immediate bearish bias and suggest a deeper retracement or trend reversal is underway.
 
 ---
 

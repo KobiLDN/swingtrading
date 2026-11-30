@@ -1,5 +1,5 @@
 window.NEWS_DATA = {
-  "generated": "2026-11-27T16:32:26Z",
+  "generated": "2026-11-30T08:21:18Z",
   "assets": {
     "gbpusd": [
       {
@@ -117,6 +117,64 @@ window.NEWS_DATA = {
         "summary": "Bond investors with a hefty risk tolerance might want to invest in 10-year French bonds."
       }
     ],
+    "usdjpy": [
+      {
+        "title": "BC-Nikkei 225 Futures",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-210014486.html?.tsrc=rss",
+        "time_published": "2026-11-29 21:00",
+        "source": "Finance",
+        "summary": "NEW YORK (AP) \u2014 Prices as of 4:00:00 PM Sunday, November 29.Nikkei 225 (Yen) (CME)500 yen x Nikkei 225 YEN futures price."
+      },
+      {
+        "title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason",
+        "url": "https://www.fool.com/investing/2026/11/29/a-bear-market-in-ai-stocks-could-be-good-news-for-international-etfs-for-this-1-big-reason/?.tsrc=rss",
+        "time_published": "2026-11-29 16:50",
+        "source": "Fool",
+        "summary": "If the dollar weakerns because of the U.S. stock market sell-off, that means international stocks become a better buy."
+      },
+      {
+        "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
+        "url": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking?.tsrc=rss",
+        "time_published": "2026-11-28 17:01",
+        "source": "Decrypt",
+        "summary": "Japan\u2019s central bank is exploring how blockchain-based money could work with conventional payment systems, as officials weigh the risks of stablecoins and the potential benefits of faster settlement between banks."
+      },
+      {
+        "title": "3 Japanese Consumer Stocks With Pricing Power As Inflation Tests Household Spending",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-consumer-stocks-pricing-171450855.html?.tsrc=rss",
+        "time_published": "2026-11-27 17:14",
+        "source": "Finance",
+        "summary": "Tokyo inflation is heating up again, and the weak yen plus talk of another BOJ rate hike are reshaping the playing field for Japan\u2019s domestic consumer stocks. Some businesses are facing a squeeze from higher energy and funding costs. Others with real pricing power are finding room to grow nominal sa"
+      },
+      {
+        "title": "Denka (TSE:4061) Stock May Be A Bargain As Cash Flow Recovers",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/denka-tse-4061-stock-may-021723150.html?.tsrc=rss",
+        "time_published": "2026-11-27 02:17",
+        "source": "Finance",
+        "summary": "Denka shares have slipped in recent weeks, which puts fresh focus on a simple question for investors who care about cash flows. Is the current price still aligned with what the business can realistically generate in hard yen over time, or has the market moved further than the underlying cash stream"
+      },
+      {
+        "title": "3 Japanese Consumer Staples Stocks to Watch as Inflation Reshapes Daily Spending",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-consumer-staples-stocks-021630675.html?.tsrc=rss",
+        "time_published": "2026-11-27 02:16",
+        "source": "Finance",
+        "summary": "Japanese inflation picking up speed again has pushed the Bank of Japan back into the spotlight, and that shift in policy thinking is starting to redraw the map for local consumer staples. Higher rates and a stronger yen can reshuffle winners and losers, yet everyday goods still sit close to the fron"
+      },
+      {
+        "title": "Why Japan's Higher Yields No Longer Support the Yen",
+        "url": "https://www.trefis.com/stock/spx/articles/629174/why-japans-higher-yields-no-longer-support-the-yen/2026-11-26?.tsrc=rss",
+        "time_published": "2026-11-26 12:45",
+        "source": "Trefis",
+        "summary": "For questions about this article or underlying research, email help@trefis.com."
+      },
+      {
+        "title": "3 Japanese Exporter Stocks To Watch As A Weaker Yen Lifts Overseas Earnings",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-exporter-stocks-watch-100948109.html?.tsrc=rss",
+        "time_published": "2026-11-26 10:09",
+        "source": "Finance",
+        "summary": "Japan\u2019s rates story is finally moving, and the weaker yen is again reshaping the playing field for exporters just as the Bank of Japan talks tougher on inflation. That mix of currency pressure, rising funding costs, and global demand for AI related goods is creating winners and potential traps. This"
+      }
+    ],
     "xauusd": [],
     "xagusd": [
       {
@@ -169,14 +227,21 @@ window.NEWS_DATA = {
         "summary": "Spot gold was down 3% while spot silver dropped below $50 an ounce for the first time since November 2025."
       },
       {
-        "title": "Silver Prices Exploded 8% Overnight While Wall Street Was Closed for Thanksgiving",
-        "url": "https://247wallst.com/investing/2026/11/27/silver-prices-exploded-8-overnight-while-wall-street-was-closed-for-thanksgiving/?.tsrc=rss",
-        "time_published": "2026-11-27 16:27",
+        "title": "She Bought Silver at 66 to Protect Her Social Security From Inflation. Her 2027 Raise Is 3.6%, and the Silver Fund Is Down 44.71% This Year",
+        "url": "https://247wallst.com/personal-finance/social-security/2026/11/28/she-bought-silver-at-66-to-protect-her-social-security-from-inflation-her-2027-raise-is-3-6-and-the-silver-fund-is-down-44-71-this-year/?.tsrc=rss",
+        "time_published": "2026-11-28 21:04",
         "source": "247wallst",
-        "summary": "A thin holiday session sent silver sharply higher while SLV sat frozen on the sidelines. Before anyone calls a bottom, one earlier rally this week and a few stubborn numbers raise a harder question about what Friday's open will reveal."
+        "summary": "A retiree bought silver to shield her Social Security from rising prices, and the plan split in two directions by November. Even a profit would carry a hidden tax twist that reaches into the very check she hoped to protect."
       }
     ],
     "spx": [
+      {
+        "title": "Warren Buffett Told His Trustee to Put 90% of His Wife\u2019s Inheritance in One S&P 500 Fund and Named Vanguard. On $500,000, VOO Costs $150 a Year and SPY Costs $472.50",
+        "url": "https://247wallst.com/investing/etf/2026/11/28/warren-buffett-told-his-trustee-to-put-90-of-his-wifes-inheritance-in-one-sp-500-fund-and-named-vanguard-on-500000-voo-costs-150-a-year-and-spy-costs-472-50/?.tsrc=rss",
+        "time_published": "2026-11-28 17:23",
+        "source": "247wallst",
+        "summary": "Buffett's will tells a trustee exactly where 90% of his widow's inheritance should go, and he names the fund company but not the ticker. Two S&P 500 ETFs fit his instructions, yet one quietly costs more every year."
+      },
       {
         "title": "SoFi\u2019s 500-Stock ETF Doesn\u2019t Weight Strictly by Size. SFY Tilts America\u2019s Biggest Companies Toward Growth",
         "url": "https://247wallst.com/investing/etf/2026/11/27/sofis-500-stock-etf-doesnt-weight-strictly-by-size-sfy-tilts-americas-biggest-companies-toward-growth/?.tsrc=rss",
@@ -190,13 +255,6 @@ window.NEWS_DATA = {
         "time_published": "2026-11-27 10:20",
         "source": "Finance",
         "summary": "Style Box ETF report for SPY"
-      },
-      {
-        "title": "Dave Ramsey Is 66 and Owns Zero Bonds. Should Retirees Follow Him?",
-        "url": "https://247wallst.com/personal-finance/2026/11/26/dave-ramsey-is-66-and-owns-zero-bonds-should-retirees-follow-him/?.tsrc=rss",
-        "time_published": "2026-11-26 23:07",
-        "source": "247wallst",
-        "summary": "Dave Ramsey compares bonds to taking Xanax and says the data backs his all-stock portfolio. The numbers do favor him on growth, but one detail about his own finances shows why most retirees can't copy him safely."
       },
       {
         "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Friday Amid Technology Stock Rebound",
@@ -213,25 +271,25 @@ window.NEWS_DATA = {
         "summary": "JEPI hogs the spotlight with retirees, but its overlooked JPMorgan sibling holds Apple, Microsoft, and NVIDIA in a very different way than the S&P 500 does. Here is what it owns, where it stumbles, and who should skip it."
       },
       {
-        "title": "Stock Market Today: Markets Off to a Strong Black Friday Start",
-        "url": "https://247wallst.com/investing/2026/11/27/stock-market-today-markets-off-to-a-strong-black-friday-start/?.tsrc=rss",
-        "time_published": "2026-11-27 15:03",
+        "title": "Palantir Went From Defense Contractor to AI Powerhouse. Here\u2019s What Early Investors Made",
+        "url": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/?.tsrc=rss",
+        "time_published": "2026-11-29 18:32",
         "source": "247wallst",
-        "summary": "Tech just endured a brutal November, and a half-day session leaves little time to prove the bounce is real. One signal could show whether the selloff is finally cooling, while tariffs and oil threaten to spoil the party."
+        "summary": "Palantir's revenue nearly doubled and its AI platform won over corporate America, yet some buyers from a year ago are trailing the market. Find out what five years of patience paid, and why the next five may look nothing like them."
       },
       {
-        "title": "The Nasdaq Needs Two Huge Days to Dodge Its Worst November Since 2008",
-        "url": "https://247wallst.com/investing/2026/11/27/the-nasdaq-needs-two-huge-days-to-dodge-its-worst-november-since-2008/?.tsrc=rss",
-        "time_published": "2026-11-27 14:52",
+        "title": "Jordi Visser Expects a \u201cV Bottom\u201d for Stocks, Not a Long Slump",
+        "url": "https://247wallst.com/investing/2026/11/29/jordi-visser-expects-a-v-bottom-for-stocks-not-a-long-slump/?.tsrc=rss",
+        "time_published": "2026-11-29 17:17",
         "source": "247wallst",
-        "summary": "With only two trading sessions left and a holiday rally brewing in futures, the Nasdaq faces a month it hasn't seen in nearly two decades. The real danger may lie in what's driving the selloff, and which popular ETF is most exposed."
+        "summary": "Stocks bounced hard after a brutal month, but one analyst says the real question is whether the rebound is a clean snapback or a trap. Inflation and a hawkish Fed could decide which shape the recovery takes."
       },
       {
-        "title": "Pre-Markets Up Ahead of Shortened Trading Session",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/pre-markets-ahead-shortened-trading-141400040.html?.tsrc=rss",
-        "time_published": "2026-11-27 14:14",
-        "source": "Finance",
-        "summary": "This is the traditional day when retail shops are finally able to reach profitability for the year, thereby switching from red ink in their ledgers to black."
+        "title": "IonQ Revenue Surges 336%. Has The Quantum Computing Revolution Arrived?",
+        "url": "https://247wallst.com/investing/2026/11/29/ionq-revenue-surges-336-has-the-quantum-computing-revolution-arrived/?.tsrc=rss",
+        "time_published": "2026-11-29 17:05",
+        "source": "247wallst",
+        "summary": "IonQ posted a blockbuster quarter and a billion-dollar backlog, yet its stock keeps sliding while the cash burn accelerates. Behind the headline numbers, one figure may decide whether demand can ever turn into real profit."
       }
     ],
     "oil": [
@@ -271,13 +329,6 @@ window.NEWS_DATA = {
         "summary": "Energy stocks were edging higher pre-bell Wednesday, with the State Street Energy Select Sector SPDR"
       },
       {
-        "title": "Sector Update: Energy Stocks Decline Premarket Wednesday",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-decline-premarket-142506383.html?.tsrc=rss",
-        "time_published": "2026-11-04 14:25",
-        "source": "Finance",
-        "summary": "Energy stocks were declining premarket Wednesday, with the State Street Energy Select Sector SPDR ET"
-      },
-      {
         "title": "Sector Update: Energy Stocks Lean Lower Pre-Bell Wednesday",
         "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-lean-lower-142158117.html?.tsrc=rss",
         "time_published": "2026-11-25 14:21",
@@ -290,6 +341,13 @@ window.NEWS_DATA = {
         "time_published": "2026-11-24 14:24",
         "source": "Finance",
         "summary": "Energy stocks were edging higher pre-bell Tuesday, with the State Street Energy Select Sector SPDR E"
+      },
+      {
+        "title": "Sector Update: Energy Stocks Mixed in Early Thursday Trading",
+        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-mixed-early-143651830.html?.tsrc=rss",
+        "time_published": "2026-11-19 14:36",
+        "source": "Finance",
+        "summary": "Energy stocks were mixed in early trading on Thursday, with the State Street Energy Select Sector SP"
       }
     ]
   }

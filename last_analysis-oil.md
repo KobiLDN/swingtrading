@@ -1,7 +1,7 @@
 # Last AI Analysis — USO
 
 **Date:** 2026-11-27
-**Generated:** 2026-11-27T16:32:25Z
+**Generated:** 2026-11-30T08:21:18Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -11,31 +11,31 @@
 | Field | Value |
 |-------|-------|
 | **Decision** | WAIT |
-| **Confidence** | MEDIUM |
+| **Confidence** | LOW |
 | **Entry** | N/A |
 | **Stop Loss** | N/A |
 | **Target 1** | N/A |
 | **Target 2** | N/A |
 | **Risk/Reward** | N/A |
-| **Score** | 5/10 confirmed |
-| **Support** | 135.0, 130.0, 129.34 |
-| **Resistance** | 146.01, 150.0, 155.0 |
+| **Score** | 4/10 |
+| **Support** | 133.0, 129.33, 125.5 |
+| **Resistance** | 140.0, 145.96, 150.0 |
 
 ---
 
 ## Analysis
 
-Price at 139.16 sits below the 50 EMA (146.01) but above the 200 EMA (129.34), creating a neutral trend classification. The MACD is bearish with the line below the signal line and a negative histogram, indicating persistent downside momentum. In contrast, the last five candles show three strong bullish reversal patterns (two Morning Stars and a Bullish Engulfing), which often signal a potential bottom or short-term bounce. However, the RSI at 42.56 is neutral and does not confirm oversold exhaustion, further diluting conviction.
+Price at 137.77 is trading below the EMA 50 (145.96) but above the EMA 200 (129.33), creating a neutral trend condition. The EMA 50 is declining while the EMA 200 is still rising, indicating a potential bearish cross in the making. The recent candlestick patterns show conflicting signals — two Morning Stars and a Bullish Engulfing suggest buying pressure, but a Bearish Engulfing in the last candle warns of rejection. This mixed pattern action, combined with a neutral RSI (41.21) and a bearish MACD (line below signal, negative histogram), points to indecision rather than a clear directional edge.
 
-The overall signal score of 5/10 reflects this conflicting evidence — price action is trying to reverse but momentum indicators have not yet turned. The nearest support is around 135.00 (psychological level just below the current ATR range) and the 200 EMA at 129.34 as major long-term support. On the upside, the 50 EMA at 146.01 is the first strong resistance, followed by 150.00 and 155.00. Without a catalyst (such as a MACD cross or a clear breakout above 140+), the setup lacks confluence.
+No clear chart patterns like triangles, flags, or double tops/bottoms are evident on the daily timeframe. The price is hovering in a no-man’s land between the EMA 200 support (129.33) and the EMA 50 resistance (145.96). The nearest support below is the psychological 133.00 area, followed by the EMA 200. Resistance sits at 140.00 (round number) and then the EMA 50 at 145.96. The RSI is neutral and shows no divergence, while the MACD remains bearish but without strong momentum — they agree on a lack of trend conviction.
 
-Given the mixed signals and the absence of a clear entry trigger, the prudent course is to wait for either a bullish confirmation (e.g., price closing above 142 with rising volume) or a bearish breakdown below 135 that would validate the MACD’s bearish lean. Entering now would rely solely on candlestick patterns, which are not sufficiently supported by the trend or momentum indicators.
+The single best trade setup right now is no trade. The signal score of 5/10 reflects the mixed signals: bearish MACD and neutral RSI conflict with bullish candlestick patterns and price above the long-term EMA. The ATR of 4.95 indicates wide daily swings, increasing risk of whipsaw. A buy would lack trend confirmation above the EMA 50, and a sell would risk a bounce off the EMA 200. Waiting for a clearer catalyst — either a break below 129.33 or a reclaim of 145.96 — is prudent.
 
 ---
 
 ## Invalidation
 
-A daily close below 135.00 would cancel the bullish reversal setup and reinforce the bearish MACD signal, likely leading to a test of the 200 EMA near 129.34.
+This setup is invalidated if price closes decisively above 145.96 (triggering a bullish trend shift) or below 129.33 (confirming a bearish breakdown), as either would provide a clear directional bias.
 
 ---
 
