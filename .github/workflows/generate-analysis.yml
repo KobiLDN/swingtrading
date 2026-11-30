@@ -1,13 +1,20 @@
 name: Generate AI Analysis
 
 on:
-  schedule:
-    # 06:10 UTC daily — 10 min after update-prices
-    - cron: '10 6 * * 1-5'
+  # Runs when Update Prices finishes (scheduled or run by hand), so the AI always
+  # reads that morning's prices. It used to have its own 06:10 clock, which only
+  # worked while GitHub happened to start the two in the right order (#27).
+  # workflow_run only fires from the workflow file on the default branch (main).
+  workflow_run:
+    workflows: ["Update Prices"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   analyse:
+    # Skip if the price update failed: analysing stale prices would repeat yesterday.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -794,7 +794,7 @@
     <div class="card" id="verdict-mini-card">
       <div class="card-title">AI Quick Verdict</div>
       <div class="verdict-mini" id="verdict-mini-body">
-        <div class="ctx-desc" style="color:var(--muted);font-size:12px">Analysis loads daily at 06:10 UTC.</div>
+        <div class="ctx-desc" style="color:var(--muted);font-size:12px">Analysis runs each weekday morning after the price update.</div>
       </div>
     </div>
 
@@ -847,7 +847,7 @@
     <div class="card-title">News Sentiment — <span id="news-asset-label">GBP/USD</span></div>
     <div id="news-list"></div>
     <div style="font-size:10px;color:var(--muted);margin-top:10px">
-      Powered by Yahoo Finance RSS &nbsp;·&nbsp; Updated daily at 06:10 UTC &nbsp;·&nbsp; Headlines only — not a trade signal
+      Powered by Yahoo Finance RSS &nbsp;·&nbsp; Updated each weekday after the price update &nbsp;·&nbsp; Headlines only — not a trade signal
     </div>
   </div>
 
@@ -1310,7 +1310,7 @@ function updateVerdictMini() {
   if (!body) return;
   var a = window.ANALYSIS_DATA;
   if (!a || !a.decision) {
-    body.innerHTML = '<div class="ctx-desc" style="color:var(--muted);font-size:12px">Analysis loads daily at 06:10 UTC.</div>';
+    body.innerHTML = '<div class="ctx-desc" style="color:var(--muted);font-size:12px">Analysis runs each weekday morning after the price update.</div>';
     return;
   }
   var dec = (a.decision || '').toUpperCase();
@@ -1507,7 +1507,7 @@ function renderPrices() {
   if (!d) {
     // No data yet for this asset — clear all display elements
     var label = ASSET_LABELS[CURRENT_ASSET] || CURRENT_ASSET.toUpperCase();
-    el('last-updated').textContent = label + ' — no data yet · pipeline runs Mon–Fri 06:00 UTC';
+    el('last-updated').textContent = label + ' — no data yet · pipeline runs Mon–Fri from 05:37 UTC';
     el('price-val').textContent = '—';
     el('atr-val').textContent = '—';
     if (el('atr-label')) el('atr-label').textContent = '—';
@@ -1524,7 +1524,7 @@ function renderPrices() {
     el('score-num').textContent = '—'; el('verdict-badge').textContent = '—'; el('verdict-badge').style.color = '';
     el('verdict-sub').textContent = 'Trigger the pipeline to populate ' + label;
     el('score-wrap').className = 'score-wrap';
-    el('pattern-list').innerHTML = '<span class="pat-none">No data yet — GitHub Actions populates this Mon–Fri at 06:00 UTC.</span>';
+    el('pattern-list').innerHTML = '<span class="pat-none">No data yet — GitHub Actions populates this each weekday morning.</span>';
     if (el('chart-title')) el('chart-title').textContent = 'Daily Chart — ' + label;
     el('prompt-box').value = label + ' data not yet available.\nTrigger the GitHub Actions workflow manually to generate it.';
     return;

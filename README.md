@@ -14,12 +14,12 @@ A multi-asset swing trading knowledge base and AI-powered analysis dashboard cov
 
 ## What it does
 
-- Fetches 400 daily candles for all 7 assets (GBP/USD, EUR/USD, USD/JPY, gold, silver via SLV, SPX via SPY, WTI via USO) from Twelve Data every weekday at 06:00 UTC
+- Fetches 400 daily candles for all 7 assets (GBP/USD, EUR/USD, USD/JPY, gold, silver via SLV, SPX via SPY, WTI via USO) from Twelve Data every weekday (scheduled 05:37 UTC; GitHub often starts it later)
 - Fetches the economic calendar from **Forex Factory** (no API key), deduplicated
 - Calculates RSI(14), MACD(12,26,9), EMA(50/200), ATR(14) per asset
 - Detects 9 candlestick patterns on the last 5 candles
 - Scores the setup 0–10 using confluence rules from the encyclopedia
-- Calls OpenRouter (DeepSeek) at 06:10 UTC for a structured AI analysis per asset
+- Calls OpenRouter (DeepSeek) for a structured AI analysis per asset, as soon as the price update finishes
 - Commits `prices-data-{slug}.js` + `analysis-data-{slug}.js` + `sims/topic-{slug}.txt` to the repo
 - GitHub Pages serves the live dashboard automatically
 - `sims/topic-{slug}.txt` provides a ready-made debate prompt for the Sims multi-agent model
@@ -48,8 +48,8 @@ swingtrading/
 ├── generate_analysis.py          ← calls OpenRouter, writes analysis + sims topic
 ├── requirements.txt              ← pandas, numpy, requests, python-dotenv
 ├── .github/workflows/
-│   ├── update-prices.yml         ← runs daily Mon–Fri 06:00 UTC
-│   └── generate-analysis.yml     ← runs daily Mon–Fri 06:10 UTC
+│   ├── update-prices.yml         ← runs Mon–Fri, scheduled 05:37 UTC
+│   └── generate-analysis.yml     ← runs when Update Prices finishes
 └── Trading/                      ← knowledge base + HTML pages
     ├── encyclopedia.html         ← pattern recognition guide (live HTML)
     ├── traders.html              ← 10 legendary trader profiles (live HTML)

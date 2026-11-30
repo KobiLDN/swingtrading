@@ -17,7 +17,7 @@ Only the GitHub Actions bots may push to main without asking (daily data updates
 
 A **live multi-asset swing trading dashboard and knowledge base** hosted on Cloudflare Pages and GitHub Pages, with a fully automated daily data pipeline powered by GitHub Actions, Python, and an OpenRouter AI model covering **6 assets: GBP/USD, EUR/USD, XAU/USD (Gold), Silver (via SLV ETF), SPX (via SPY ETF), WTI Crude (via USO ETF)**.
 
-Every weekday at 06:00 UTC:
+Every weekday from 05:37 UTC (GitHub often starts scheduled runs late; see #27):
 1. GitHub Actions fetches 400 daily OHLC candles from Twelve Data for all 7 assets (200 until 2026-11-30)
 2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns per asset
 3. Structured prompts are sent to DeepSeek via OpenRouter — one per asset — returning BUY/SELL/WAIT decisions with entry, SL, targets, R:R, score, and full analysis
@@ -58,8 +58,8 @@ SwingTrading/                           ← repo root (GitHub Pages serves from 
 ├── .gitignore                          ← ignores .env
 ├── .github/
 │   └── workflows/
-│       ├── update-prices.yml           ← GitHub Action: runs update_prices.py Mon-Fri 06:00 UTC
-│       └── generate-analysis.yml      ← GitHub Action: runs generate_analysis.py Mon-Fri 06:10 UTC
+│       ├── update-prices.yml           ← GitHub Action: runs update_prices.py Mon-Fri, scheduled 05:37 UTC
+│       └── generate-analysis.yml      ← GitHub Action: runs generate_analysis.py when Update Prices finishes
 └── Trading/                            ← knowledge base + local tools
     ├── AGENTS.md                       ← you are here; read first
     ├── CHANGELOG.md                    ← all changes, newest first
@@ -123,8 +123,8 @@ Both workflows live in `.github/workflows/` and require `permissions: contents: 
 
 | Workflow | Schedule | Steps |
 |----------|----------|-------|
-| `update-prices.yml` | Mon–Fri 06:00 UTC | checkout → setup Python → pip install → run update_prices.py → commit prices-data.js + prices.json |
-| `generate-analysis.yml` | Mon–Fri 06:10 UTC | checkout → setup Python → pip install → run generate_analysis.py → commit analysis-data.js + last_analysis.md |
+| `update-prices.yml` | Mon–Fri 05:37 UTC (cron; often starts late) | checkout → setup Python → pip install → run update_prices.py → commit prices-data.js + prices.json |
+| `generate-analysis.yml` | When Update Prices finishes successfully (`workflow_run`), or by hand | checkout → setup Python → pip install → run generate_analysis.py → commit analysis-data.js + last_analysis.md |
 
 The 10-minute gap ensures `prices.json` exists before `generate_analysis.py` reads it.
 
@@ -230,7 +230,7 @@ Dashboard card below News Sentiment, follows the asset pill. Built in the page (
 
 `update_forecasts.py` runs in `generate-analysis.yml` after the analysis and news steps. It saves each day's AI call and scores older calls against what the market did next, writing `forecast-data.js` (`window.FORECAST_DATA`, one record per asset per day). The dashboard shows it as the "Forward test" card under the AI Analysis card.
 
-- **Reference price** is the price the AI was shown (`price` in `prices-{slug}.json`), not the candle's final close, because forex and gold candles are still forming at 06:10 UTC. The AI's own "entry" is ignored (it matches the shown price in 96% of calls).
+- **Reference price** is the price the AI was shown (`price` in `prices-{slug}.json`), not the candle's final close, because forex and gold candles are still forming when the analysis runs. The AI's own "entry" is ignored (it matches the shown price in 96% of calls).
 - **Horizons:** 1 and 5 daily candles later. Forex and gold data here include weekend candles, so their 5 days are 5 calendar days.
 - **Direction right:** the close at the horizon is on the called side. **Plan:** within 5 candles, did target 1 or the stop get touched first (both in one candle counts as the stop)? **WAIT** is not scored; we count how often price still moved over 1 ATR.
 - `Trading/backfill_forecasts.py` is a one-off that rebuilt the history from git (the clone must be unshallowed first: `git fetch --unshallow`). `Trading/test_forecasts.py` holds the hand-checked scoring tests: `python -m unittest Trading/test_forecasts.py`.

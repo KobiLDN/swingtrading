@@ -2,8 +2,10 @@ name: Update Prices
 
 on:
   schedule:
-    # 06:00 UTC daily (after London open)
-    - cron: '0 6 * * 1-5'
+    # 05:37 UTC Mon-Fri. Off the top of the hour because GitHub delays busy
+    # on-the-hour schedules most (06:00 runs were starting 7-11 hours late, #27).
+    # Generate AI Analysis starts when this workflow finishes.
+    - cron: '37 5 * * 1-5'
   workflow_dispatch:
 
 jobs:

@@ -20,7 +20,7 @@ git push origin claude/friendly-dijkstra-lBUrd:main
 ## Project facts
 
 - GitHub Pages static site — `main` branch root; also deployed via Cloudflare Pages
-- Pipeline: `update_prices.py` → `generate_analysis.py` → GitHub Actions Mon–Fri 06:00/06:10 UTC
+- Pipeline: `update_prices.py` → `generate_analysis.py` → GitHub Actions Mon–Fri: prices scheduled 05:37 UTC, analysis starts when prices finish (often hours late; #27)
 - 7 assets: GBP/USD, EUR/USD, USD/JPY, XAU/USD (Gold), Silver (via SLV), SPX (via SPY), WTI Oil (via USO)
 - AI model: `deepseek/deepseek-v4-flash` via OpenRouter
 

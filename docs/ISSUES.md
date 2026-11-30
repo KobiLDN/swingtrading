@@ -52,12 +52,6 @@ Found 2026-11-30 while checking #21. `ff_calendar_nextweek.json` returned 404 on
 Options: accept this week only (and say so on the card), or look for another free source for next week's events (not researched; the cloud session's network blocks most sites).
 Waiting on: Desk card #26.
 
-### #27 — Scheduled jobs start 7–11 hours late
-
-Found 2026-11-30. `update-prices.yml` is set for 06:00 UTC and `generate-analysis.yml` for 06:10, but every scheduled run 13–27 Nov started between 13:09 and 16:49 UTC (prices) and 14:27 and 17:56 (analysis). GitHub delays scheduled runs when it is busy; times on the hour are the worst hit. So "the morning analysis" actually lands mid-afternoon UK time. The order has held (analysis ran 40–70 minutes after prices each day), but nothing guarantees it: if analysis ran first, the AI would read yesterday's prices.
-Fix sketch: start the analysis from the price job finishing (`workflow_run`) instead of its own clock, and move the price job off the top of the hour (e.g. 05:37). Delays can't be removed entirely on GitHub's free scheduler.
-Waiting on: Desk card #27.
-
 ### #22 — Traders and Encyclopedia have no section menu on a phone
 
 Below 780px their left section menus are hidden (unchanged by the mobile pass). Traders is 14 long profiles; Encyclopedia has 15 sections (it does have a search box).
@@ -74,6 +68,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #27 — Scheduled jobs started 7–11 hours late (changed on dev, not yet seen live)
+
+Every scheduled run 13–27 Nov started between 13:09 and 17:56 UTC instead of 06:00/06:10, and the analysis only ran after the prices because GitHub happened to start it later.
+**What happened (2026-11-30, Kobi: "A — chain analysis after prices and move off the hour"):** Generate AI Analysis now starts when Update Prices finishes (`workflow_run`, skipped if prices failed); Update Prices moved to 05:37 UTC. Page/doc text no longer promises 06:00/06:10. Workflow files checked; the chain only works from main, so it is unproven until then, and GitHub may still start the 05:37 run late. On dev; needs Kobi's OK for main.
 
 ### #28 — Calendar times were New York time but labelled UTC (fixed on dev)
 
