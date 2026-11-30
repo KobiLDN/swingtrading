@@ -7,17 +7,6 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-### #10 — Retire yfinance fallback from backlog
-
-**Question:** Remove yfinance fallback from the backlog?
-- Was planned as supplement to Alpha Vantage news
-- Alpha Vantage is gone; Yahoo Finance RSS is now the primary (no API key needed)
-- Recommended: **A — retire it**
-
-Options: A: Retire — Yahoo RSS replaced it · B: Keep as potential fallback for Yahoo RSS gaps
-
----
-
 ### #17 — Remaining baseline and doc-drift fixes
 
 **Answer:** "B — everything except LICENSE" (Decision Desk, 2026-11-29)
@@ -26,6 +15,13 @@ Options: A: Retire — Yahoo RSS replaced it · B: Keep as potential fallback fo
 ---
 
 ## Done
+
+### #10 — Retire the yfinance fallback
+
+**Answer:** "A — retire it, Yahoo RSS replaced it" (Decision Desk, 2026-11-30)
+**What happened:** retired. It was only a backlog idea (a fallback for when Alpha Vantage rate-limited the news feed), so there was no code to remove; no file other than this log, the handoff and the Desk mentioned it. News runs on Yahoo Finance RSS with no key. If Yahoo RSS ever has gaps (gold currently returns none, see #19) the fix is to change the ticker, not to add a second library.
+
+---
 
 ### #9 — USD/JPY expansion
 

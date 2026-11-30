@@ -18,6 +18,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
   `index.html`
 
 ### Documentation
+- **yfinance fallback retired (#10)** — closed out in `docs/DECISIONS.md`, the handoff and the Decision Desk; it was only a backlog idea from the Alpha Vantage days, so no code changed *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `docs/DECISIONS.md`, `HANDOFF.md`, `desk/swingtrading-decision-desk.html`
 - **Standing rule "always log issues" and issues #19–#23** — `CLAUDE.md` gains the rule; logged from the USD/JPY run: gold news empty (#19), Twelve Data per-minute limit without headroom (#20), dead Twelve Data calendar source and stale log text (#21), no section menu on phones for Traders and Encyclopedia (#22), old GitHub issues #2–#6 still open (#23); each has a Desk card, none built *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `CLAUDE.md`, `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **Doc fixes, handoff, claimed-threads rule, issue #18** — `HANDOFF.md` branch and status lines corrected (it still said #8 and `LICENSE` were on dev); `Trading/AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` Decision Desk section gains the "one session per answer" rule after both sessions built the #7 trade log page; back-test-last-year idea logged as #18 in `docs/ISSUES.md` with a Desk card (not built) *(cloud session, Claude Sonnet 5.5, 2026-11-30)*

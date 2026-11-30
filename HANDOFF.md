@@ -9,6 +9,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
+- **#10 yfinance fallback retired** (cloud session, Kobi: "A — retire"): docs-only; it was a backlog note, no code. Dev branch
 - **Standing rule: "Always log issues"** (Kobi, 2026-11-30, now in `CLAUDE.md`): log any problem you notice in `docs/ISSUES.md` with a Desk card, even unasked, and fix only when told. Logged #19–#23 from the USD/JPY run (evidence in each entry). **Open finding worth a quick look first: #19 gold news is empty.**
 - **#9 USD/JPY is live** (cloud session, Kobi: "all fine, OK for main and run the workflows"): merged to main `2760051`; ran **Update Prices** then **Generate AI Analysis** by hand via `gh api` (the GitHub MCP tools are retired). Result: Twelve Data accepted `USD/JPY`, analysis BUY (medium), 8 Yahoo headlines via `JPY=X`. Still unverified: a JPY calendar event (none in the feed that week) and its badge colour. **Open finding, not fixed:** gold (`XAUUSD=X`) returned 0 Yahoo headlines, so its news card is empty — worth a look (try `GC=F`, which `AGENTS.md` lists)
 - **Doc fixes + new issue** (cloud session, 2026-11-30, on dev): stale handoff lines corrected; `AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` got the "claimed Desk threads" rule; back-test idea logged as **#18** with a Desk card (not built). Ask Kobi before main
@@ -21,8 +22,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-11 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#10** Retire yfinance fallback (A: retire)
+10 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#12** Forward-test predictions (A: go ahead)
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#15** Green/red calendar heatmap (A: go ahead)
