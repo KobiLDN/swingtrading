@@ -58,12 +58,6 @@ Found 2026-11-30. `update-prices.yml` is set for 06:00 UTC and `generate-analysi
 Fix sketch: start the analysis from the price job finishing (`workflow_run`) instead of its own clock, and move the price job off the top of the hour (e.g. 05:37). Delays can't be removed entirely on GitHub's free scheduler.
 Waiting on: Desk card #27.
 
-### #28 — Calendar times are New York time but labelled UTC
-
-Found 2026-11-30. Forex Factory gives times with a New York offset (e.g. `-05:00`) and `update_calendar.py` keeps the local clock time, so Non-Farm Payrolls is stored as 08:30 (it is 13:30 UTC). The dashboard's today banner and the copy-prompt print these as "UTC", 5 hours early (4 in US summer time); evening New York events can also land on the wrong date. Separately the gold "What moves" note says NFP is at "08:30 UTC" while the USD/JPY one says 13:30 UTC.
-Fix sketch: convert each event to UTC in `update_calendar.py` before storing date and time, and correct the gold note.
-Waiting on: Desk card #28.
-
 ### #22 — Traders and Encyclopedia have no section menu on a phone
 
 Below 780px their left section menus are hidden (unchanged by the mobile pass). Traders is 14 long profiles; Encyclopedia has 15 sections (it does have a search box).
@@ -80,6 +74,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #28 — Calendar times were New York time but labelled UTC (fixed on dev)
+
+Forex Factory gives New York times; `update_calendar.py` kept the clock time, so NFP showed as 08:30 "UTC" (really 13:30) and evening New York events landed on the wrong day. The gold note also said NFP is at 08:30 UTC.
+**What happened (2026-11-30, Kobi: "A — convert calendar times to UTC"):** times converted to UTC before saving (date, time and the today/past flags); gold note corrected. Tested with the feed mocked (winter, summer, a cross-midnight event, a UK event). The saved calendar file keeps the old times until the next live price run. On dev; needs Kobi's OK for main.
 
 ### #21 — Calendar log messages were out of date
 

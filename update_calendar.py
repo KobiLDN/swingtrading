@@ -69,10 +69,14 @@ def fetch_ff():
             if impact != 'high':
                 continue
 
-            # FF date is ISO 8601 e.g. "2026-06-10T12:30:00-04:00"
+            # FF date is ISO 8601 in New York time, e.g. "2026-06-05T08:30:00-04:00".
+            # Convert to UTC before storing (that example becomes 12:30 UTC; 13:30
+            # in US winter time), because the page labels these times UTC (#28).
             raw_date = str(e.get('date', ''))
             try:
                 dt = datetime.fromisoformat(raw_date)
+                if dt.tzinfo is not None:
+                    dt = dt.astimezone(timezone.utc)
                 event_date = dt.strftime('%Y-%m-%d')
                 event_time = dt.strftime('%H:%M')
             except Exception:

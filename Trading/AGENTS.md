@@ -216,7 +216,7 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 
 ## Economic Calendar
 
-`update_calendar.py` fetches the **Forex Factory** JSON feeds (no API key needed) and deduplicates by normalised (date, currency, title prefix). The Twelve Data `/economic_calendar` source was removed on 2026-11-30 (#20): it returned 404 on every run and used one of the free plan's 8 calls a minute. Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
+`update_calendar.py` fetches the **Forex Factory** JSON feeds (no API key needed) and deduplicates by normalised (date, currency, title prefix). Forex Factory gives New York times with an offset; they are converted to UTC before the date and time are stored (#28, 2026-11-30), so `date`, `time`, `today` and `past` are all UTC. The Twelve Data `/economic_calendar` source was removed on 2026-11-30 (#20): it returned 404 on every run and used one of the free plan's 8 calls a minute. Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
 
 ## Up/down-day heatmap (#15)
 
