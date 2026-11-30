@@ -4,11 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), Trump headlines (#13) and options tracker (#16), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev, logged #26; earlier: forward test (#12), #24 fix
-**Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker, #13 Trump headlines, #16 options tracker, #21/#27/#28 fixes and several docs commits (not on main yet)
+**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), Trump headlines (#13), options tracker (#16) and Jump-to (#22), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev, logged #26; earlier: forward test (#12), #24 fix
+**Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker, #13 Trump headlines, #16 options tracker, #22 Jump-to, #21/#27/#28 fixes and several docs commits (not on main yet)
 
 ## Just done
 
+- **#22 "Jump to" dropdown BUILT on dev** (cloud session, Kobi: "A"): `Trading/jump-to.js` (shared) builds a pinned dropdown from each page's side menu below 780px on Traders and Encyclopedia; styles in `styles/site.css`. All 29 sections tested at 375px
 - **#16 Unusual options tracker BUILT on dev** (cloud session, Kobi: "A — small first version on SPY, USO, SLV"): `update_options.py` reads CBOE free delayed chains in the price job, flags volume > 3× OI with big premium; card on SPX/Oil/Silver; `Trading/test_options.py` 13 tests. **CBOE's JSON format is unverified** (cloud can't reach it; a GitHub-runner probe was refused by the safety check). Local session could check it: `python update_options.py` and look at `options-data.js`
 - **#13 Trump headlines BUILT on dev** (cloud session, Kobi: "A — media headlines in the daily news run"): `update_news.py` scans all items of every feed plus `^GSPC`, `DX-Y.NYB`, `CL=F` for "Trump", keeps 14 days in `NEWS_DATA.trump`; card below News Sentiment. Mock-tested only (no Yahoo access from the cloud). Card is hidden until the first live news run fills it. On the Desk test card
 - **#27 job timing changed on dev** (cloud session, Kobi: "A — chain + move off the hour"): Generate AI Analysis now triggers on Update Prices finishing (`workflow_run`, main only; skipped if prices failed); Update Prices cron 05:37 UTC. **After main: the next Update Prices run (scheduled or by hand) should start Generate AI Analysis by itself. Running Update Prices by hand is now enough; don't also dispatch the analysis or it runs twice**
@@ -34,10 +35,10 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-5 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
+4 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
 - **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
-- **#26** next-week calendar never loads (A: accept this week only) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
+- **#26** next-week calendar never loads (A: accept this week only)
 
 ## Known issues / notes
 

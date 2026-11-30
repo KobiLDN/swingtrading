@@ -52,12 +52,6 @@ Found 2026-11-30 while checking #21. `ff_calendar_nextweek.json` returned 404 on
 Options: accept this week only (and say so on the card), or look for another free source for next week's events (not researched; the cloud session's network blocks most sites).
 Waiting on: Desk card #26.
 
-### #22 — Traders and Encyclopedia have no section menu on a phone
-
-Below 780px their left section menus are hidden (unchanged by the mobile pass). Traders is 14 long profiles; Encyclopedia has 15 sections (it does have a search box).
-Fix sketch: a "Jump to" dropdown at the top of each page on small screens.
-Waiting on: Desk card #22.
-
 ### #25 — Forex and gold price data includes Saturday and Sunday candles
 
 Found 2026-11-30. Of the 100 stored candles, GBP/USD, EUR/USD and USD/JPY have 29 weekend candles each, gold has 14, silver, SPX and oil have none. They are real-looking candles, not flat copies, but quieter (Saturday 28 Nov range 0.0017 vs Friday 0.0046). Real forex markets are closed at weekends, so check whether the data source is meant to return them.
@@ -68,6 +62,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #22 — Traders and Encyclopedia had no section menu on a phone (fixed on dev)
+
+Below 780px their side menus are hidden.
+**What happened (2026-11-30, Kobi: "A — add a Jump-to dropdown on phones"):** a "Jump to" dropdown at the top on small screens, built from each page's own side menu by `Trading/jump-to.js` (styles in `styles/site.css`), pinned under the header and following the scroll. All 29 sections tested at 375px, light and dark. On dev; needs Kobi's OK for main.
 
 ### #27 — Scheduled jobs started 7–11 hours late (changed on dev, not yet seen live)
 

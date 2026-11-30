@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · options tracker (#16) built on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · Jump to (#22) built on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">5</span></h2>
+    <h2>Waiting on you <span class="count">4</span></h2>
     <div class="decisions">
 
       <!-- #18 Back-test last year -->
@@ -133,21 +133,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="26"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #22 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="22">No section menu on a phone for Traders and Encyclopedia (#22)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>Their side menus are hidden on small screens; Traders is 14 long profiles</li>
-          <li>Encyclopedia does have a search box</li>
-          <li>Fix: a "Jump to" dropdown at the top on small screens</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#22: A — add a Jump-to dropdown on phones"><span class="k">A</span><span>Add a "Jump to" dropdown on phones.</span></li>
-          <li data-say="#22: B — not now"><span class="k">B</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="22"><span class="lbl">Your answer</span></div>
-      </article>
-
       <!-- #25 -->
       <article class="card">
         <div class="card-top"><h3 data-n="25">Forex and gold data includes weekend candles (#25)</h3><span class="tag">issue</span></div>
@@ -166,7 +151,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- Test card -->
       <article class="card low">
-        <div class="card-top"><h3>Try the latest build — forward test, heatmap, Trump headlines, options</h3><span class="tag">test</span></div>
+        <div class="card-top"><h3>Try the latest build — forward test, heatmap, Trump headlines, options, Jump to</h3><span class="tag">test</span></div>
         <p>Three new cards are on the dev preview only: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a>. "Headlines mentioning Trump" (#13) and "Up and down days" (#15) are under News Sentiment; "Forward test" (#12) is under the AI Analysis card. Tap through the asset pills; both follow the asset.</p>
         <ul class="items">
           <li><b>What it shows:</b> every daily AI call since June (577 real calls, rebuilt from the saved history, not hindsight) scored against what the market did next, with the latest 10 BUY/SELL calls in a table. So far: right on direction 57% next day and 63% after 5 days (164 calls), and WAIT on 71% of days.</li>
@@ -175,12 +160,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
           <li><b>Heatmap (#15):</b> one square per weekday, green up / red down vs the day before, darker for bigger moves (sized by ATR). Tap a square for the detail; win rate, runs, best/worst day underneath. Until it reaches main and the morning price job runs, it only covers the last ~70–100 days. Once live, the price job fetches 400 days instead of 200, which also gives the 200-day average a proper warm-up, so a trend label may shift slightly. Figures checked against a separate recount.</li>
           <li><b>Trump headlines (#13):</b> the card stays hidden on the dev preview until the daily news run fills it, which only happens once this is on main. After that it lists the last 14 days of media headlines mentioning him from all our feeds, with which assets' feeds carried each. Checked with fake feeds only; my sandbox can't reach Yahoo.</li>
           <li><b>Unusual options (#16):</b> a card on SPX, Oil and Silver listing the option contracts that traded over 3× their open interest with big premium (from CBOE's free data). Hidden until the morning price job runs on main. The data format is unchecked: my sandbox can't reach CBOE, so if the first run shows "could not fetch" or nothing flagged, that's the first thing to look at.</li>
+          <li><b>Jump to (#22):</b> on your phone, open <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/traders.html" target="_blank">Traders</a> or <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev/Trading/encyclopedia.html" target="_blank">Encyclopedia</a> on the dev preview: a "Jump to" dropdown sits at the top and stays there as you scroll.</li>
           <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24), #20 (Twelve Data pause, dead calendar call removed) and #19 (gold news now asks Yahoo for <code>GC=F</code>, then <code>GLD</code>; only a live run can show whether headlines come back).</li>
           <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
         </ul>
         <ul class="opts">
-          <li class="pick" data-say="Tested the forward test, heatmap, Trump headlines and options on dev: all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily job once.</span></li>
-          <li data-say="Tested the forward test, heatmap, Trump headlines and options on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+          <li class="pick" data-say="Tested the latest dev build (forward test, heatmap, Trump headlines, options, Jump to): all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily job once.</span></li>
+          <li data-say="Tested the latest dev build: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
         </ul>
         <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
       </article>
@@ -232,6 +218,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#22</td><td>Section menu on phones (you: "A — add a Jump-to dropdown on phones")</td><td>Built on the dev branch for Traders and Encyclopedia: a dropdown pinned at the top that lists every section and follows your scroll. All 29 sections tested at phone size.</td></tr>
         <tr><td class="num">#16</td><td>Unusual options tracker (you: "A — small first version on SPY, USO, SLV")</td><td>Built on the dev branch: daily scan of SPY, USO and SLV option chains from CBOE's free data, flagging contracts trading over 3× open interest with big premium, on a card for SPX, Oil and Silver. Unchecked against CBOE live; the first run will tell.</td></tr>
         <tr><td class="num">#13</td><td>Trump headlines (you: "A — media headlines mentioning him, in the daily news run")</td><td>Built on the dev branch: the daily news run collects headlines mentioning him from all our feeds plus three broad market feeds, keeps 14 days, and shows them on a new card. Try it with the test card above (it fills only once on main).</td></tr>
         <tr><td class="num">#27</td><td>Daily jobs starting hours late (you: "A — chain analysis after prices and move off the hour")</td><td>Changed on the dev branch: the analysis now starts as soon as the price update finishes (and skips if it failed), and the price update is scheduled for 05:37 UTC instead of 06:00. This can only be seen working once it's on main; GitHub may still start runs late, but the analysis can no longer run before the prices.</td></tr>

@@ -121,3 +121,20 @@ header {
 @media (max-width: 360px) {
   .brand-word { display: none; }        /* keep just the slash mark on the smallest phones */
 }
+
+/* ── "Jump to" dropdown on phones (#22), built by Trading/jump-to.js ── */
+.jump-wrap { display: none; }
+@media (max-width: 780px) {
+  .jump-wrap {
+    display: flex; align-items: center; gap: 10px;
+    position: sticky; z-index: 90;            /* top set by the script, under the header */
+    background: var(--bg); padding: 8px 0; margin: -8px 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .jump-wrap label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .jump-wrap select {
+    flex: 1; min-width: 0; font: inherit; font-size: 14px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius, 8px); padding: 8px 10px;
+  }
+}
