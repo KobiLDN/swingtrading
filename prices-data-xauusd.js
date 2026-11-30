@@ -1,30 +1,24 @@
 window.PRICES_DATA_XAUUSD = {
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "generated": "2026-11-27T15:49:24Z",
-  "date": "2026-11-27",
-  "price": 3628.3,
-  "atr": 87.44,
-  "atr_pips": 87,
+  "generated": "2026-11-30T08:20:02Z",
+  "date": "2026-11-30",
+  "price": 3654.25,
+  "atr": 74.86,
+  "atr_pips": 75,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 3903.93,
-  "ema200": 4293.69,
-  "rsi": 38.07,
-  "macd_line": -121.706649,
-  "macd_signal": -113.296331,
-  "macd_hist": -8.410318,
+  "ema50": 3876.57,
+  "ema200": 4252.3,
+  "rsi": 40.34,
+  "macd_line": -95.006773,
+  "macd_signal": -107.38744,
+  "macd_hist": 12.380667,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-23",
-      "name": "Bullish Engulfing",
-      "signal": "STRONG BULLISH",
-      "strength": 4
-    },
     {
       "date": "2026-11-26",
       "name": "Bullish Engulfing",
@@ -36,32 +30,29 @@ window.PRICES_DATA_XAUUSD = {
       "name": "Morning Star",
       "signal": "STRONG BULLISH REVERSAL",
       "strength": 5
+    },
+    {
+      "date": "2026-11-28",
+      "name": "Shooting Star",
+      "signal": "BEARISH REVERSAL",
+      "strength": 3
+    },
+    {
+      "date": "2026-11-29",
+      "name": "Doji",
+      "signal": "INDECISION",
+      "strength": 2
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Doji",
+      "signal": "INDECISION",
+      "strength": 2
     }
   ],
-  "score": 5,
-  "verdict": "WATCH",
+  "score": 4,
+  "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-29",
-      "open": 4027.86,
-      "high": 4116.68,
-      "low": 3995.78,
-      "close": 4066.16
-    },
-    {
-      "date": "2026-07-30",
-      "open": 4064.68,
-      "high": 4120.43,
-      "low": 4028.44,
-      "close": 4103.58
-    },
-    {
-      "date": "2026-07-31",
-      "open": 4104.8,
-      "high": 4116.3,
-      "low": 4020.82,
-      "close": 4042.67
-    },
     {
       "date": "2026-08-03",
       "open": 4077.11,
@@ -739,7 +730,28 @@ window.PRICES_DATA_XAUUSD = {
       "open": 3567.4,
       "high": 3684.87,
       "low": 3556.04,
-      "close": 3628.3
+      "close": 3654.4
+    },
+    {
+      "date": "2026-11-28",
+      "open": 3654.23,
+      "high": 3655.37,
+      "low": 3654.16,
+      "close": 3654.49
+    },
+    {
+      "date": "2026-11-29",
+      "open": 3654.51,
+      "high": 3661.59,
+      "low": 3650.7,
+      "close": 3654.56
+    },
+    {
+      "date": "2026-11-30",
+      "open": 3654.58,
+      "high": 3703.98,
+      "low": 3647.14,
+      "close": 3654.25
     }
   ]
 };

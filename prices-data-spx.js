@@ -1,21 +1,21 @@
 window.PRICES_DATA_SPX = {
   "symbol": "SPY",
   "slug": "spx",
-  "generated": "2026-11-27T15:49:25Z",
+  "generated": "2026-11-30T08:20:03Z",
   "date": "2026-11-27",
-  "price": 725.77,
-  "atr": 15.17,
+  "price": 728.32,
+  "atr": 15.35,
   "atr_pips": 15,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 749.01,
-  "ema200": 737.35,
-  "rsi": 43.98,
-  "macd_line": -12.19401,
-  "macd_signal": -10.48736,
-  "macd_hist": -1.70665,
+  "ema50": 749.11,
+  "ema200": 737.37,
+  "rsi": 45.04,
+  "macd_line": -11.990989,
+  "macd_signal": -10.446756,
+  "macd_hist": -1.544234,
   "trend": "BEARISH BIAS",
   "divergence": "None",
   "patterns": [
@@ -27,9 +27,9 @@ window.PRICES_DATA_SPX = {
     },
     {
       "date": "2026-11-27",
-      "name": "Doji",
-      "signal": "INDECISION",
-      "strength": 2
+      "name": "Hammer",
+      "signal": "BULLISH REVERSAL",
+      "strength": 3
     }
   ],
   "score": 5,
@@ -731,9 +731,9 @@ window.PRICES_DATA_SPX = {
     {
       "date": "2026-11-27",
       "open": 725.86,
-      "high": 726.62,
-      "low": 719.66,
-      "close": 725.77
+      "high": 729.15,
+      "low": 719.61,
+      "close": 728.32
     }
   ]
 };

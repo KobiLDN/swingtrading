@@ -1,21 +1,21 @@
 window.PRICES_DATA_OIL = {
   "symbol": "USO",
   "slug": "oil",
-  "generated": "2026-11-27T15:49:26Z",
+  "generated": "2026-11-30T08:20:04Z",
   "date": "2026-11-27",
-  "price": 139.16,
-  "atr": 4.83,
+  "price": 137.77,
+  "atr": 4.95,
   "atr_pips": 5,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 146.01,
-  "ema200": 129.34,
-  "rsi": 42.56,
-  "macd_line": -4.440375,
-  "macd_signal": -3.927733,
-  "macd_hist": -0.512641,
+  "ema50": 145.96,
+  "ema200": 129.33,
+  "rsi": 41.21,
+  "macd_line": -4.551258,
+  "macd_signal": -3.94991,
+  "macd_hist": -0.601348,
   "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
@@ -36,6 +36,12 @@ window.PRICES_DATA_OIL = {
       "name": "Morning Star",
       "signal": "STRONG BULLISH REVERSAL",
       "strength": 5
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Bearish Engulfing",
+      "signal": "STRONG BEARISH",
+      "strength": 4
     }
   ],
   "score": 5,
@@ -737,9 +743,9 @@ window.PRICES_DATA_OIL = {
     {
       "date": "2026-11-27",
       "open": 139.98,
-      "high": 140.0,
-      "low": 138.97,
-      "close": 139.16
+      "high": 140.06,
+      "low": 137.33,
+      "close": 137.77
     }
   ]
 };

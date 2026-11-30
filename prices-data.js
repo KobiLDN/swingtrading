@@ -1,36 +1,24 @@
 window.PRICES_DATA = {
   "symbol": "GBP/USD",
   "slug": "gbpusd",
-  "generated": "2026-11-27T15:49:23Z",
-  "date": "2026-11-27",
-  "price": 1.31007,
-  "atr": 0.00623,
-  "atr_pips": 62,
+  "generated": "2026-11-30T08:20:01Z",
+  "date": "2026-11-30",
+  "price": 1.30791,
+  "atr": 0.0056,
+  "atr_pips": 56,
   "pip_label": "pips",
   "pip_mult": 10000,
   "pip_value": 0.0001,
   "decimals": 5,
-  "ema50": 1.32519,
-  "ema200": 1.337,
-  "rsi": 37.19,
-  "macd_line": -0.006337,
-  "macd_signal": -0.006025,
-  "macd_hist": -0.000311,
+  "ema50": 1.32339,
+  "ema200": 1.33328,
+  "rsi": 35.47,
+  "macd_line": -0.005763,
+  "macd_signal": -0.005961,
+  "macd_hist": 0.000198,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-23",
-      "name": "Evening Star",
-      "signal": "STRONG BEARISH REVERSAL",
-      "strength": 5
-    },
-    {
-      "date": "2026-11-24",
-      "name": "Bullish Engulfing",
-      "signal": "STRONG BULLISH",
-      "strength": 4
-    },
     {
       "date": "2026-11-26",
       "name": "Bearish Engulfing",
@@ -42,32 +30,29 @@ window.PRICES_DATA = {
       "name": "Inverted Hammer",
       "signal": "BULLISH REVERSAL",
       "strength": 3
+    },
+    {
+      "date": "2026-11-29",
+      "name": "Morning Star",
+      "signal": "STRONG BULLISH REVERSAL",
+      "strength": 5
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Bearish Engulfing",
+      "signal": "STRONG BEARISH",
+      "strength": 4
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Evening Star",
+      "signal": "STRONG BEARISH REVERSAL",
+      "strength": 5
     }
   ],
-  "score": 5,
-  "verdict": "WATCH",
+  "score": 4,
+  "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-08-20",
-      "open": 1.3607,
-      "high": 1.36584,
-      "low": 1.35949,
-      "close": 1.3631
-    },
-    {
-      "date": "2026-08-21",
-      "open": 1.3631,
-      "high": 1.36752,
-      "low": 1.36188,
-      "close": 1.36453
-    },
-    {
-      "date": "2026-08-22",
-      "open": 1.36448,
-      "high": 1.36478,
-      "low": 1.36379,
-      "close": 1.36443
-    },
     {
       "date": "2026-08-23",
       "open": 1.36444,
@@ -744,8 +729,29 @@ window.PRICES_DATA = {
       "date": "2026-11-27",
       "open": 1.31085,
       "high": 1.31365,
-      "low": 1.30938,
-      "close": 1.31007
+      "low": 1.30904,
+      "close": 1.3097
+    },
+    {
+      "date": "2026-11-28",
+      "open": 1.30967,
+      "high": 1.31094,
+      "low": 1.30929,
+      "close": 1.31009
+    },
+    {
+      "date": "2026-11-29",
+      "open": 1.31006,
+      "high": 1.31115,
+      "low": 1.30864,
+      "close": 1.31049
+    },
+    {
+      "date": "2026-11-30",
+      "open": 1.31052,
+      "high": 1.31126,
+      "low": 1.30677,
+      "close": 1.30791
     }
   ]
 };

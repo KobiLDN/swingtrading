@@ -1,32 +1,32 @@
 {
   "symbol": "EUR/USD",
   "slug": "eurusd",
-  "generated": "2026-11-27T15:49:24Z",
-  "date": "2026-11-27",
-  "price": 1.09361,
-  "atr": 0.00554,
-  "atr_pips": 55,
+  "generated": "2026-11-30T08:20:01Z",
+  "date": "2026-11-30",
+  "price": 1.09218,
+  "atr": 0.00544,
+  "atr_pips": 54,
   "pip_label": "pips",
   "pip_mult": 10000,
   "pip_value": 0.0001,
   "decimals": 5,
-  "ema50": 1.11189,
-  "ema200": 1.13749,
-  "rsi": 34.15,
-  "macd_line": -0.00571,
-  "macd_signal": -0.005825,
-  "macd_hist": 0.000114,
+  "ema50": 1.10979,
+  "ema200": 1.13464,
+  "rsi": 33.21,
+  "macd_line": -0.005422,
+  "macd_signal": -0.005654,
+  "macd_hist": 0.000232,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
     {
-      "date": "2026-11-25",
-      "name": "Hammer",
-      "signal": "BULLISH REVERSAL",
-      "strength": 3
+      "date": "2026-11-27",
+      "name": "Evening Star",
+      "signal": "STRONG BEARISH REVERSAL",
+      "strength": 5
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "name": "Evening Star",
       "signal": "STRONG BEARISH REVERSAL",
       "strength": 5
@@ -35,27 +35,6 @@
   "score": 5,
   "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-08-20",
-      "open": 1.1678,
-      "high": 1.17109,
-      "low": 1.16699,
-      "close": 1.16791
-    },
-    {
-      "date": "2026-08-21",
-      "open": 1.1679,
-      "high": 1.17108,
-      "low": 1.16694,
-      "close": 1.16764
-    },
-    {
-      "date": "2026-08-22",
-      "open": 1.16764,
-      "high": 1.16933,
-      "low": 1.16715,
-      "close": 1.16788
-    },
     {
       "date": "2026-08-23",
       "open": 1.16788,
@@ -732,8 +711,29 @@
       "date": "2026-11-27",
       "open": 1.0972,
       "high": 1.09847,
-      "low": 1.09352,
-      "close": 1.09361
+      "low": 1.09321,
+      "close": 1.09354
+    },
+    {
+      "date": "2026-11-28",
+      "open": 1.0935,
+      "high": 1.09578,
+      "low": 1.09288,
+      "close": 1.09433
+    },
+    {
+      "date": "2026-11-29",
+      "open": 1.0943,
+      "high": 1.09573,
+      "low": 1.08802,
+      "close": 1.09386
+    },
+    {
+      "date": "2026-11-30",
+      "open": 1.0938,
+      "high": 1.09453,
+      "low": 1.09045,
+      "close": 1.09218
     }
   ]
 }
