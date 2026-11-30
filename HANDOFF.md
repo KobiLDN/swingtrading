@@ -4,11 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), fixed #20, #19 (gold news ticker) and #21 (calendar messages) and #28 (calendar times to UTC) on dev, logged #26–#27; earlier: forward test (#12), #24 fix
+**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev, logged #26; earlier: forward test (#12), #24 fix
 **Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker and several docs commits (not on main yet)
 
 ## Just done
 
+- **#27 job timing changed on dev** (cloud session, Kobi: "A — chain + move off the hour"): Generate AI Analysis now triggers on Update Prices finishing (`workflow_run`, main only; skipped if prices failed); Update Prices cron 05:37 UTC. **After main: the next Update Prices run (scheduled or by hand) should start Generate AI Analysis by itself. Running Update Prices by hand is now enough; don't also dispatch the analysis or it runs twice**
 - **#28 calendar times now UTC on dev** (cloud session, Kobi: "A — convert"): `update_calendar.py` converts Forex Factory's New York times to UTC before saving (NFP 13:30, not 08:30); gold note's NFP time fixed. Mock-tested; the saved `calendar-data.js` keeps New York times until the next live price run
 - **#21 calendar messages fixed on dev** (cloud session, Kobi: "A — fix the messages and watch for next week's file"). Checking run logs found three new problems, logged with Desk cards, not fixed: **#26** Forex Factory's next-week file 404s on every run (since at least 22 Sep), **#27** scheduled jobs start 7–11 h late (13:00–18:00 UTC instead of 06:00), **#28** calendar times are New York time labelled UTC (NFP shows 08:30, really 13:30 UTC)
 - **#19 gold news ticker changed on dev** (cloud session, Kobi: "A — try GC=F"): `update_news.py` uses `GC=F`, then `GLD` if empty (old `XAUUSD=X` gave 0 headlines every run since 10 Nov). Mock-tested only; the cloud sandbox can't reach Yahoo. **After it reaches main, check the gold news card has headlines**
@@ -16,7 +17,7 @@ The last active session fills this in before ending. The next session reads it f
 - **#20 Twelve Data headroom FIXED on dev** (cloud session, Kobi: "A — add a short pause and drop the dead calendar call"): `update-prices.yml` pauses 65 s after the fourth price fetch (calls go 4 then 3); `update_calendar.py` is Forex Factory only (the Twelve Data `/economic_calendar` call 404'd every run) and its step no longer gets the API key. Tested with the feed mocked; not seen live yet. This also did the dead-call half of **#21**; its stale log messages remain (Desk card updated)
 - **#24 calendar overflow FIXED on dev** (cloud session, Kobi: "A — fix it"): CSS only in `index.html`; tested with the chart library stubbed (the reason it was missed). **It is a live bug, so it should reach main soon.** Dev also carries the untested forward test (#12), so if Kobi OKs #24 before #12, cherry-pick just the #24 commit onto main. (The #23 docs commit had deleted the #24/#25 entries from `docs/ISSUES.md`; restored)
 - **#23 GitHub issues #2–#6 closed** (cloud session, Kobi: "A — close them with a pointer comment"): pointer comment on each, then closed; 0 open on GitHub. Not a file change beyond the docs
-- **#12 Forward test BUILT on dev** (cloud session, Kobi: "A — go ahead"): `update_forecasts.py` + `forecast-data.js` + a "Forward test" card under the AI Analysis card + a new step in `generate-analysis.yml`; 577 real past calls backfilled from git history (`Trading/backfill_forecasts.py`; needs `git fetch --unshallow`); 17 scoring tests (`python -m unittest Trading/test_forecasts.py`). Early read: 57% right next day, 63% after 5 days across 164 BUY/SELL calls, WAIT on 71% of days (coin flip = 50%; windows overlap, assets correlate, model changed). **Not on main; Kobi to try it first.** After OK: merge, then run **Generate AI Analysis** once by hand (`gh api -X POST repos/KobiLDN/swingtrading/actions/workflows/generate-analysis.yml/dispatches -f ref=main`) to confirm the new step works live
+- **#12 Forward test BUILT on dev** (cloud session, Kobi: "A — go ahead"): `update_forecasts.py` + `forecast-data.js` + a "Forward test" card under the AI Analysis card + a new step in `generate-analysis.yml`; 577 real past calls backfilled from git history (`Trading/backfill_forecasts.py`; needs `git fetch --unshallow`); 17 scoring tests (`python -m unittest Trading/test_forecasts.py`). Early read: 57% right next day, 63% after 5 days across 164 BUY/SELL calls, WAIT on 71% of days (coin flip = 50%; windows overlap, assets correlate, model changed). **Not on main; Kobi to try it first.** After OK: merge, then run **Update Prices** once by hand, which now also starts **Generate AI Analysis** (#27), to confirm the new steps work live
 - **Two findings logged, not fixed:** **#24 the economic calendar makes the page scroll sideways on phones, live on main now** (my #6 audits missed it because the chart library was blocked in my test browser; test with `LightweightCharts` stubbed) and **#25 forex/gold data includes weekend candles** (29 of 100 for FX, 14 for gold)
 - **#10 yfinance fallback retired** (cloud session, Kobi: "A — retire"): docs-only; it was a backlog note, no code. Dev branch
 - **Standing rule: "Always log issues"** (Kobi, 2026-11-30, now in `CLAUDE.md`): log any problem you notice in `docs/ISSUES.md` with a Desk card, even unasked, and fix only when told. Logged #19–#23 from the USD/JPY run (evidence in each entry). (#19 gold news: fixed on dev, see above.)
@@ -31,12 +32,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-8 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
+7 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#16** Unusual options tracker (B: not now)
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
 - **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
-- **#26** next-week calendar never loads (A: accept this week only) · **#27** jobs start hours late (A: chain + move off the hour) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
+- **#26** next-week calendar never loads (A: accept this week only) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
 
 ## Known issues / notes
 
