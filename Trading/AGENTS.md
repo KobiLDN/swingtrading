@@ -136,7 +136,7 @@ The 10-minute gap ensures `prices.json` exists before `generate_analysis.py` rea
 - Run via `Trading/run_calculator.bat` on Windows
 
 ### `Trading/encyclopedia.html` — Knowledge Base (HTML)
-Styled version of `encyclopedia.md`. Fixed left sidebar nav with 11 sections, IntersectionObserver scroll spy, dark/light theme matching dashboard. Sections: Candlestick Patterns, Chart Patterns, S&R, Momentum (RSI/MACD/EMA), Volume, GBP/USD Characteristics, Scoring System, Pseudocode, Books/Reading, Market Regime, Risk Management. Live at: https://kobildn.github.io/swingtrading/Trading/encyclopedia.html
+Styled version of `encyclopedia.md`. Fixed left sidebar nav with 15 sections, IntersectionObserver scroll spy, dark/light theme matching dashboard. Sections: Candlestick Patterns, Chart Patterns, S&R, Momentum (RSI/MACD/EMA), Volume, GBP/USD Characteristics, Scoring System, Pseudocode, Books/Reading, Market Regime, Risk Management. Live at: https://kobildn.github.io/swingtrading/Trading/encyclopedia.html
 
 ---
 

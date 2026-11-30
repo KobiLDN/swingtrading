@@ -10,6 +10,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
 ## [Unreleased]
 
 ### Documentation
+- **Doc fixes, handoff, claimed-threads rule, issue #18** — `HANDOFF.md` branch and status lines corrected (it still said #8 and `LICENSE` were on dev); `Trading/AGENTS.md` Encyclopedia section count 11 → 15; `CLAUDE.md` Decision Desk section gains the "one session per answer" rule after both sessions built the #7 trade log page; back-test-last-year idea logged as #18 in `docs/ISSUES.md` with a Desk card (not built) *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
+  `HANDOFF.md`, `Trading/AGENTS.md`, `CLAUDE.md`, `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **#17B — Baseline and doc fixes** — `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table format to Keep a Changelog headings; `README.md` gains a Troubleshooting section; `Trading/AGENTS.md` updated from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary scope. *(Local, Claude Sonnet 4.6)*
   `VERSION`, `Trading/CHANGELOG.md`, `README.md`, `Trading/AGENTS.md`
 - **#8 — Encyclopedia sections 12–15 reviewed** — Sections 12 (Loss Recovery Protocol), 13 (Position Sizing Methods), 14 (Trading Efficiency), 15 (Trader Quotes & Principles) confirmed present in `Trading/encyclopedia.html` with sidebar nav links and scroll-spy IDs. Already live. `docs/DECISIONS.md` updated. *(Local, Claude Sonnet 4.6)*

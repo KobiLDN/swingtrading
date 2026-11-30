@@ -31,6 +31,21 @@ Waiting on: Desk card #15.
 From the Reddit thread about a claimed $3.4M NVDA call. Public data shows size, strike and premium but never the buyer, and the thread's own maths disputes the claim. Sketch: a daily `update_options.py` that scans option chains for SPY, USO and SLV and flags strikes where volume is more than 3x open interest with large premium. End-of-day only, and covers our assets, not NVDA.
 Waiting on: Desk card #16.
 
+### #18 — Back-test last year: best times to buy and sell, and what news caused them
+
+Kobi's ask (2026-11-30): back-test with last year's data. What was the best time to buy and the best time to sell, and cross-reference with the news to see what caused each up or down move?
+Note: #12 was logged as "forward-test instead of backtests". This is a deliberate change of direction, so both can exist: forward-testing judges the AI going forward, this looks back over a year.
+What exists: `Trading/backtest.py` and `Trading/backtesting.md` (GBP/USD, 730 days, tests candlestick patterns by regime). They don't pick buy/sell points or look at news.
+Points to settle before building:
+- **"Time" means date, not hour.** Everything we store is daily candles. Hours need intraday data from Twelve Data, which I haven't checked against the free tier limits.
+- **Best buy/sell in hindsight is just the lows and highs.** More useful: mark each asset's real turning points with a stated rule (for example a reversal of at least 2 ATR), then measure how early or late the dashboard's own signals (score of 5 or more, patterns) were against them.
+- **Historical news is the hard part.** Yahoo Finance RSS only returns recent headlines, the Alpha Vantage key is gone, and the Forex Factory feed only covers this and next week. A year-back source would need researching (central-bank and data-release dates, a news archive). I haven't verified any candidate's coverage or limits.
+- **News shows what coincided, not what caused.** Each explanation should cite the actual headlines. An AI summary written without citations would be guesswork.
+- **Data length.** The price fetch holds 200 days (about 9.5 months). A year needs 260 or more (same change as #15).
+- The cloud session's network blocks most sites, so news research may need the local session or an allowed host.
+Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
+Waiting on: Desk card #18.
+
 ---
 
 ## Done
