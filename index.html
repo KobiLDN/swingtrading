@@ -827,7 +827,7 @@
 
   <!-- Economic Calendar -->
   <div class="card" id="calendar-card" style="display:none">
-    <div class="card-title">Economic Calendar — High-Impact Events (Next 7 Days)</div>
+    <div class="card-title">Economic Calendar — High-Impact Events</div>
     <div id="calendar-table-wrap">
       <span class="cal-empty">Loading...</span>
     </div>
@@ -1753,7 +1753,7 @@ function buildPrompt(d) {
   var cal   = window.CALENDAR_DATA;
   var today = new Date().toISOString().slice(0, 10);
   if (cal && cal.events && cal.events.length) {
-    prompt += '\n── UPCOMING HIGH-IMPACT EVENTS (next 7 days) ──\n';
+    prompt += '\n── HIGH-IMPACT EVENTS (this week) ──\n';
     cal.events.forEach(function(e) {
       var todayMark = e.date === today ? ' ← TODAY' : '';
       var fc = e.forecast ? '  Forecast: ' + e.forecast : '';

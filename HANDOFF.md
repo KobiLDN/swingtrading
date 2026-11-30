@@ -4,11 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), fixed #20 and #19 (gold news ticker) on dev; earlier: forward test (#12), #24 fix
+**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), fixed #20, #19 (gold news ticker) and #21 (calendar messages) on dev, logged #26–#28; earlier: forward test (#12), #24 fix
 **Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker and several docs commits (not on main yet)
 
 ## Just done
 
+- **#21 calendar messages fixed on dev** (cloud session, Kobi: "A — fix the messages and watch for next week's file"). Checking run logs found three new problems, logged with Desk cards, not fixed: **#26** Forex Factory's next-week file 404s on every run (since at least 22 Sep), **#27** scheduled jobs start 7–11 h late (13:00–18:00 UTC instead of 06:00), **#28** calendar times are New York time labelled UTC (NFP shows 08:30, really 13:30 UTC)
 - **#19 gold news ticker changed on dev** (cloud session, Kobi: "A — try GC=F"): `update_news.py` uses `GC=F`, then `GLD` if empty (old `XAUUSD=X` gave 0 headlines every run since 10 Nov). Mock-tested only; the cloud sandbox can't reach Yahoo. **After it reaches main, check the gold news card has headlines**
 - **#15 Up/down-day heatmap BUILT on dev** (cloud session, Kobi: "A — go ahead, build the heatmap"): card under News Sentiment in `index.html` (`renderHeatmap`); `update_prices.py` fetches 400 candles (was 200) and writes `history` = last 366 days of `[date, close, atr]`. Weekend candles are skipped (Monday vs Friday). Until a live price run, the card falls back to the 100 chart candles. **400 candles also changes EMA200 warm-up, so trend labels may shift a little on the first run.** On the shared Desk test card with the forward test
 - **#20 Twelve Data headroom FIXED on dev** (cloud session, Kobi: "A — add a short pause and drop the dead calendar call"): `update-prices.yml` pauses 65 s after the fourth price fetch (calls go 4 then 3); `update_calendar.py` is Forex Factory only (the Twelve Data `/economic_calendar` call 404'd every run) and its step no longer gets the API key. Tested with the feed mocked; not seen live yet. This also did the dead-call half of **#21**; its stale log messages remain (Desk card updated)
@@ -29,12 +30,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-7 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
+9 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#13** Trump headlines (A: media headlines in daily run)
 - **#16** Unusual options tracker (B: not now)
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
 - **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
-- **#21** stale calendar log text + missing next-week feed (A: fix messages) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
+- **#26** next-week calendar never loads (A: accept this week only) · **#27** jobs start hours late (A: chain + move off the hour) · **#28** calendar times not UTC (A: convert) · **#22** no section menu on phones for Traders/Encyclopedia (A: Jump-to dropdown)
 
 ## Known issues / notes
 

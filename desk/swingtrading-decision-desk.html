@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · heatmap (#15) built on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · #21 done, #26–#28 logged · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">7</span></h2>
+    <h2>Waiting on you <span class="count">9</span></h2>
     <div class="decisions">
 
       <!-- #13 Trump posts -->
@@ -151,19 +151,51 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- #21 -->
+      <!-- #28 -->
       <article class="card">
-        <div class="card-top"><h3 data-n="21">Calendar: stale log message and missing next-week feed (#21)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="28">Calendar times are New York time, labelled UTC (#28)</h3><span class="tag">issue</span></div>
         <ul class="items">
-          <li>The dead Twelve Data call is already gone (done with #20)</li>
-          <li>The log line still says USD/GBP/EUR (JPY is kept too) and "next 7 days" (the window is two weeks)</li>
-          <li>Forex Factory's next-week file was a 404 on Monday, so only this week shows</li>
+          <li>Payrolls shows as 08:30 "UTC"; it is really 13:30 UTC (08:30 New York)</li>
+          <li>The today banner and the copy-prompt are 5 hours early (4 in US summer); late New York events can land on the wrong day</li>
+          <li>Fix: convert to UTC when the calendar is saved, and correct the gold note that says NFP is at 08:30 UTC</li>
         </ul>
         <ul class="opts">
-          <li class="pick" data-say="#21: A — fix the messages and watch for next week's file"><span class="k">A</span><span>Fix the two messages and check when next week's file appears.</span></li>
-          <li data-say="#21: B — not now"><span class="k">B</span><span>Not now.</span></li>
+          <li class="pick" data-say="#28: A — convert calendar times to UTC"><span class="k">A</span><span>Fix it: convert to UTC.</span></li>
+          <li data-say="#28: B — not now"><span class="k">B</span><span>Not now.</span></li>
         </ul>
-        <div class="answer" data-num="21"><span class="lbl">Your answer</span></div>
+        <div class="answer" data-num="28"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #27 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="27">Daily jobs start 7–11 hours late (#27)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Set for 06:00/06:10 UTC; every scheduled run 13–27 Nov started between 13:09 and 17:56 UTC</li>
+          <li>GitHub delays busy schedules, worst on the hour. So the "morning" analysis lands mid-afternoon UK time</li>
+          <li>Analysis has always run after prices so far, but nothing forces that order</li>
+          <li>Fix: start the analysis when the price job finishes, and move the price job off the hour (e.g. 05:37). It can't remove GitHub's delays entirely</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#27: A — chain analysis after prices and move off the hour"><span class="k">A</span><span>Chain the jobs and move off the hour.</span></li>
+          <li data-say="#27: B — not now"><span class="k">B</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="27"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <!-- #26 -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="26">Next week's calendar never loads (#26)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>Forex Factory's next-week file was missing on every run checked: all of 16–30 Nov, every weekday, and samples back to 22 Sep</li>
+          <li>So the calendar only shows this week; on a Friday nothing ahead is shown</li>
+          <li>Another free source would need researching (not done; my network blocks most sites)</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#26: A — accept this week only and say so on the card"><span class="k">A</span><span>Accept this week only; say so on the card.</span></li>
+          <li data-say="#26: B — research another source for next week"><span class="k">B</span><span>Research another source for next week.</span></li>
+          <li data-say="#26: C — not now"><span class="k">C</span><span>Not now.</span></li>
+        </ul>
+        <div class="answer" data-num="26"><span class="lbl">Your answer</span></div>
       </article>
 
       <!-- #22 -->
@@ -263,6 +295,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#21</td><td>Calendar log messages (you: "A — fix the messages and watch for next week's file")</td><td>Fixed on the dev branch: the log names the currencies actually kept and no longer says "next 7 days"; same wording fixed on the dashboard. The next-week file turned out to be missing on every run, not just Mondays: new card #26. Also found #27 (jobs start hours late) and #28 (times labelled UTC are New York time).</td></tr>
         <tr><td class="num">#19</td><td>Gold news empty (you: "A — try GC=F for gold news")</td><td>Changed on the dev branch: gold news now uses <code>GC=F</code>, with the gold ETF <code>GLD</code> as a backup. It was empty on every run since November with the old ticker. I can't reach Yahoo from here, so the first live run is the real test.</td></tr>
         <tr><td class="num">#15</td><td>Green/red day heatmap (you: "A — go ahead, build the heatmap")</td><td>Built on the dev branch: a card under News Sentiment with a square per weekday and win rate, runs and best/worst day. Try it with the test card above.</td></tr>
         <tr><td class="num">#20</td><td>Twelve Data limit headroom (you: "A — add a short pause and drop the dead calendar call")</td><td>Fixed on the dev branch: a 65-second pause after the fourth price fetch (calls go 4, then 3), and the calendar no longer calls Twelve Data. Tested with the feed mocked; not yet seen in a live run. Needs your OK for main.</td></tr>

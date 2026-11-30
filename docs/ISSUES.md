@@ -46,12 +46,23 @@ Points to settle before building:
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
 Waiting on: Desk card #18.
 
-### #21 — Calendar: a log message is stale, and next week's feed was missing
+### #26 — Next week's economic calendar never loads
 
-~~Every run logs `Twelve Data fetch failed: 404` for `/economic_calendar`~~ — **the dead Twelve Data source was removed with #20 (2026-11-30, on dev).**
-Still open: the run prints "Forex Factory: 4 high-impact USD/GBP/EUR events" although JPY is now kept (and "events in next 7 days" although the window is two weeks). Separately the Forex Factory `ff_calendar_nextweek.json` was a 404 on Monday, so only the current week shows.
-Fix sketch: update the two messages, and confirm when next week's file appears.
-Waiting on: Desk card #21.
+Found 2026-11-30 while checking #21. `ff_calendar_nextweek.json` returned 404 on every Update Prices run checked: all 11 weekday runs 16–30 Nov (Monday to Friday alike), and sampled runs on 22 Sep, 13 Oct and 3 Nov. So it is not "published later in the week"; that address no longer serves a file. The calendar only ever shows this week, so on a Friday it shows nothing ahead.
+Options: accept this week only (and say so on the card), or look for another free source for next week's events (not researched; the cloud session's network blocks most sites).
+Waiting on: Desk card #26.
+
+### #27 — Scheduled jobs start 7–11 hours late
+
+Found 2026-11-30. `update-prices.yml` is set for 06:00 UTC and `generate-analysis.yml` for 06:10, but every scheduled run 13–27 Nov started between 13:09 and 16:49 UTC (prices) and 14:27 and 17:56 (analysis). GitHub delays scheduled runs when it is busy; times on the hour are the worst hit. So "the morning analysis" actually lands mid-afternoon UK time. The order has held (analysis ran 40–70 minutes after prices each day), but nothing guarantees it: if analysis ran first, the AI would read yesterday's prices.
+Fix sketch: start the analysis from the price job finishing (`workflow_run`) instead of its own clock, and move the price job off the top of the hour (e.g. 05:37). Delays can't be removed entirely on GitHub's free scheduler.
+Waiting on: Desk card #27.
+
+### #28 — Calendar times are New York time but labelled UTC
+
+Found 2026-11-30. Forex Factory gives times with a New York offset (e.g. `-05:00`) and `update_calendar.py` keeps the local clock time, so Non-Farm Payrolls is stored as 08:30 (it is 13:30 UTC). The dashboard's today banner and the copy-prompt print these as "UTC", 5 hours early (4 in US summer time); evening New York events can also land on the wrong date. Separately the gold "What moves" note says NFP is at "08:30 UTC" while the USD/JPY one says 13:30 UTC.
+Fix sketch: convert each event to UTC in `update_calendar.py` before storing date and time, and correct the gold note.
+Waiting on: Desk card #28.
 
 ### #22 — Traders and Encyclopedia have no section menu on a phone
 
@@ -69,6 +80,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #21 — Calendar log messages were out of date
+
+The log said "USD/GBP/EUR" though JPY is kept, and "next 7 days" though the window is this week and next. (The dead Twelve Data call it also covered went with #20.)
+**What happened (2026-11-30, Kobi: "A — fix the messages and watch for next week's file"):** messages fixed in `update_calendar.py`; the card title and copy-prompt heading on the dashboard no longer say "next 7 days". The next-week check found that file 404s on every run (logged as #26); also found #27 (late schedules) and #28 (time zone). On dev; needs Kobi's OK for main.
 
 ### #19 — Gold news card was empty (fixed on dev, not yet seen live)
 

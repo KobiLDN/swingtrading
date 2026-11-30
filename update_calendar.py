@@ -49,6 +49,13 @@ def fetch_ff():
             resp = requests.get(url, timeout=15)
             resp.raise_for_status()
             raw = resp.json()
+        except requests.HTTPError as e:
+            if 'nextweek' in url and e.response is not None and e.response.status_code == 404:
+                # 404 on every run since at least 2026-09-22 (#21, #26): only this week shows
+                print("  FF next-week file not published (404) - calendar shows this week only")
+            else:
+                print(f"  FF fetch failed ({url}): {e}")
+            continue
         except Exception as e:
             print(f"  FF fetch failed ({url}): {e}")
             continue
@@ -84,7 +91,7 @@ def fetch_ff():
                 'source':   'ff',
             })
 
-    print(f"  Forex Factory: {len(events)} high-impact USD/GBP/EUR events")
+    print(f"  Forex Factory: {len(events)} high-impact {'/'.join(sorted(RELEVANT_CURRENCIES))} events")
     return events
 
 
@@ -114,7 +121,7 @@ def tidy_events(events):
     return out
 
 
-# ── Filter to next 7 days ───────────────────────────────────────────────────────
+# ── Filter to this week + next ───────────────────────────────────────────────────────
 
 def filter_window(events):
     today = datetime.now(timezone.utc).date()
@@ -152,7 +159,7 @@ def main():
     js = f"window.CALENDAR_DATA = {json.dumps(payload, indent=2)};\n"
     with open(OUTPUT_JS, 'w', encoding='utf-8') as f:
         f.write(js)
-    print(f"\n  Written: {OUTPUT_JS}  ({len(events)} events in next 7 days)")
+    print(f"\n  Written: {OUTPUT_JS}  ({len(events)} events, this week and next)")
 
     today_events = [e for e in events if e.get('today')]
     if today_events:
