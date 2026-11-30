@@ -559,6 +559,8 @@
   .news-title a { color: inherit; text-decoration: none; }
   .news-title a:hover { color: var(--accent); }
   .news-meta  { font-size: 11px; color: var(--muted); }
+  .tr-tag { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+  #trump-card .news-title a { overflow-wrap: anywhere; }
   .news-summary { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
   .news-empty { font-size: 13px; color: var(--muted); padding: 16px 0; }
   .cal-event-row .cal-ccy  { font-weight: 700; margin: 0 4px; }
@@ -848,6 +850,15 @@
     <div id="news-list"></div>
     <div style="font-size:10px;color:var(--muted);margin-top:10px">
       Powered by Yahoo Finance RSS &nbsp;·&nbsp; Updated each weekday after the price update &nbsp;·&nbsp; Headlines only — not a trade signal
+    </div>
+  </div>
+
+  <!-- Headlines mentioning Trump (#13) -->
+  <div class="card" id="trump-card" style="display:none">
+    <div class="card-title">Headlines mentioning Trump · all assets · last 14 days</div>
+    <div id="trump-list"></div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px">
+      Media headlines from the Yahoo Finance feeds the dashboard already reads, plus S&amp;P 500, dollar index and oil futures feeds &nbsp;·&nbsp; Not his own posts &nbsp;·&nbsp; A mention is not a market move: check the chart
     </div>
   </div>
 
@@ -1374,6 +1385,7 @@ function switchAsset(slug) {
   renderNews(slug, labels[slug] || slug.toUpperCase());
   renderForecast(slug, labels[slug] || slug.toUpperCase());
   renderHeatmap(labels[slug] || slug.toUpperCase());
+  renderTrump();
 }
 
 // ── Chart ────────────────────────────────────────────────────────────────────
@@ -2062,6 +2074,30 @@ function renderForecast(slug, label) {
           '</td><td>' + (r.score === null || r.score === undefined ? '—' : r.score) + '</td><td>' + Number(r.price).toFixed(dp) + '</td>' + cell(r.h1) + cell(r.h5) + plan(r) + '</tr>';
       }).join('') + '</tbody></table>'
     : '<div style="font-size:12px;color:var(--muted)">No BUY or SELL calls yet for this asset.</div>';
+  card.style.display = 'block';
+}
+
+// ── Headlines mentioning Trump (#13) ─────────────────────────────────────────
+function renderTrump() {
+  var card = el('trump-card'), list = el('trump-list');
+  var nd = window.NEWS_DATA;
+  if (!card || !list) return;
+  if (!nd || !('trump' in nd)) { card.style.display = 'none'; return; }   // older news file
+  var names = { gbpusd: 'GBP/USD', eurusd: 'EUR/USD', usdjpy: 'USD/JPY', xauusd: 'Gold', xagusd: 'Silver', spx: 'SPX', oil: 'Oil',
+                '^GSPC': 'S&P 500', 'DX-Y.NYB': 'Dollar index', 'CL=F': 'Oil futures' };
+  function esc(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var items = nd.trump || [];
+  if (!items.length) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--muted)">No headlines mentioning him in the last 14 days of these feeds.</div>';
+  } else {
+    list.innerHTML = items.map(function(a) {
+      var tags = (a.feeds || []).map(function(f) { return '<span class="tr-tag">' + esc(names[f] || f) + '</span>'; }).join('');
+      return '<div class="news-item"><div class="news-body">' +
+        '<div class="news-title"><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a></div>' +
+        '<div class="news-meta">' + esc(a.source) + ' &nbsp;·&nbsp; ' + esc(a.time_published) + ' UTC' + tags + '</div>' +
+        '</div></div>';
+    }).join('');
+  }
   card.style.display = 'block';
 }
 

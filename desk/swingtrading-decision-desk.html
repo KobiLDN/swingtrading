@@ -91,29 +91,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · #27 job timing changed on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · Trump headlines (#13) built on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">7</span></h2>
+    <h2>Waiting on you <span class="count">6</span></h2>
     <div class="decisions">
-
-      <!-- #13 Trump posts -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="13">Track Trump posts that move markets — how? (#13)</h3><span class="tag">issue</span></div>
-        <p>You asked whether it can run every hour and whether to follow his own platform or the media. Logged earlier as GitHub issue #4.</p>
-        <ul class="items">
-          <li>Hourly is possible: a GitHub Actions schedule can run every hour</li>
-          <li>His own posts are on Truth Social, which has no official public API; unofficial scrapers break and may breach its terms</li>
-          <li>Media coverage through RSS is the dependable route and reuses the news fetch we already have</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#13: A — media headlines mentioning him, in the daily news run"><span class="k">A</span><span>Media headlines that mention him, added to the news card in the daily run.</span></li>
-          <li data-say="#13: B — separate hourly headline job"><span class="k">B</span><span>A separate hourly job for those headlines.</span></li>
-          <li data-say="#13: C — not now"><span class="k">C</span><span>Not now.</span></li>
-        </ul>
-        <div class="answer" data-num="13"><span class="lbl">Your answer</span></div>
-      </article>
 
       <!-- #16 Unusual options activity -->
       <article class="card">
@@ -200,19 +183,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- Test card -->
       <article class="card low">
-        <div class="card-top"><h3>Try the latest build — forward test and up/down-day heatmap</h3><span class="tag">test</span></div>
-        <p>Two new cards are on the dev preview only: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a>. "Up and down days" (#15) is under News Sentiment; "Forward test" (#12) is under the AI Analysis card. Tap through the asset pills; both follow the asset.</p>
+        <div class="card-top"><h3>Try the latest build — forward test, heatmap and Trump headlines</h3><span class="tag">test</span></div>
+        <p>Three new cards are on the dev preview only: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a>. "Headlines mentioning Trump" (#13) and "Up and down days" (#15) are under News Sentiment; "Forward test" (#12) is under the AI Analysis card. Tap through the asset pills; both follow the asset.</p>
         <ul class="items">
           <li><b>What it shows:</b> every daily AI call since June (577 real calls, rebuilt from the saved history, not hindsight) scored against what the market did next, with the latest 10 BUY/SELL calls in a table. So far: right on direction 57% next day and 63% after 5 days (164 calls), and WAIT on 71% of days.</li>
           <li><b>How to read it:</b> a coin flip is 50%. Windows overlap, the assets move together, it is only a few months and the model changed in that time, so treat it as a rough guide, not proof. The card says this too.</li>
           <li><b>Tested by me:</b> every asset's figures match an independent recalculation; 17 hand-worked tests of the scoring rules; one past call re-derived from raw data; tomorrow's run simulated (new call added, yesterday scored, a repeat run changes nothing).</li>
           <li><b>Heatmap (#15):</b> one square per weekday, green up / red down vs the day before, darker for bigger moves (sized by ATR). Tap a square for the detail; win rate, runs, best/worst day underneath. Until it reaches main and the morning price job runs, it only covers the last ~70–100 days. Once live, the price job fetches 400 days instead of 200, which also gives the 200-day average a proper warm-up, so a trend label may shift slightly. Figures checked against a separate recount.</li>
+          <li><b>Trump headlines (#13):</b> the card stays hidden on the dev preview until the daily news run fills it, which only happens once this is on main. After that it lists the last 14 days of media headlines mentioning him from all our feeds, with which assets' feeds carried each. Checked with fake feeds only; my sandbox can't reach Yahoo.</li>
           <li><b>Also fixed on dev:</b> the calendar no longer stretches the page sideways on phones (#24), #20 (Twelve Data pause, dead calendar call removed) and #19 (gold news now asks Yahoo for <code>GC=F</code>, then <code>GLD</code>; only a live run can show whether headlines come back).</li>
           <li><b>Not checked:</b> a real phone, and the first live run of the new daily step.</li>
         </ul>
         <ul class="opts">
-          <li class="pick" data-say="Tested the forward test and heatmap on dev: all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily job once.</span></li>
-          <li data-say="Tested the forward test and heatmap on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
+          <li class="pick" data-say="Tested the forward test, heatmap and Trump headlines on dev: all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily job once.</span></li>
+          <li data-say="Tested the forward test, heatmap and Trump headlines on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
         </ul>
         <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
       </article>
@@ -264,6 +248,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#13</td><td>Trump headlines (you: "A — media headlines mentioning him, in the daily news run")</td><td>Built on the dev branch: the daily news run collects headlines mentioning him from all our feeds plus three broad market feeds, keeps 14 days, and shows them on a new card. Try it with the test card above (it fills only once on main).</td></tr>
         <tr><td class="num">#27</td><td>Daily jobs starting hours late (you: "A — chain analysis after prices and move off the hour")</td><td>Changed on the dev branch: the analysis now starts as soon as the price update finishes (and skips if it failed), and the price update is scheduled for 05:37 UTC instead of 06:00. This can only be seen working once it's on main; GitHub may still start runs late, but the analysis can no longer run before the prices.</td></tr>
         <tr><td class="num">#28</td><td>Calendar times labelled UTC were New York time (you: "A — convert calendar times to UTC")</td><td>Fixed on the dev branch: times are converted to UTC when saved, so Payrolls shows 13:30, not 08:30, and late New York events land on the right day. The gold note's NFP time is corrected too. The saved calendar keeps the old times until the next live price run.</td></tr>
         <tr><td class="num">#21</td><td>Calendar log messages (you: "A — fix the messages and watch for next week's file")</td><td>Fixed on the dev branch: the log names the currencies actually kept and no longer says "next 7 days"; same wording fixed on the dashboard. The next-week file turned out to be missing on every run, not just Mondays: new card #26. Also found #27 (jobs start hours late) and #28 (times labelled UTC are New York time).</td></tr>

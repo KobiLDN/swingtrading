@@ -19,7 +19,7 @@ Sketch: store each day's BUY/SELL/WAIT call with its levels, score it against th
 
 Your questions: do we track it every hour, and is it on his social platform or in the media?
 Facts: a GitHub Actions schedule can run hourly. His own posts are on Truth Social, which has no official public API; unofficial scrapers are fragile. Media coverage via RSS is the dependable route.
-Waiting on: Desk card #13.
+**Built on dev 2026-11-30** (Kobi: "A — media headlines mentioning him, in the daily news run"). `update_news.py` collects headlines with "Trump" from every feed it reads plus three broad feeds, kept 14 days; new dashboard card. Runs once a day with the news, not hourly. Waiting for Kobi's test and OK for main (Desk test card).
 
 ### #15 — Daily green/red calendar heatmap per asset (GH #6)
 

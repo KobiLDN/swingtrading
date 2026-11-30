@@ -4,11 +4,12 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev, logged #26; earlier: forward test (#12), #24 fix
-**Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker and several docs commits (not on main yet)
+**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15) and Trump headlines (#13), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev, logged #26; earlier: forward test (#12), #24 fix
+**Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker, #13 Trump headlines, #21/#27/#28 fixes and several docs commits (not on main yet)
 
 ## Just done
 
+- **#13 Trump headlines BUILT on dev** (cloud session, Kobi: "A — media headlines in the daily news run"): `update_news.py` scans all items of every feed plus `^GSPC`, `DX-Y.NYB`, `CL=F` for "Trump", keeps 14 days in `NEWS_DATA.trump`; card below News Sentiment. Mock-tested only (no Yahoo access from the cloud). Card is hidden until the first live news run fills it. On the Desk test card
 - **#27 job timing changed on dev** (cloud session, Kobi: "A — chain + move off the hour"): Generate AI Analysis now triggers on Update Prices finishing (`workflow_run`, main only; skipped if prices failed); Update Prices cron 05:37 UTC. **After main: the next Update Prices run (scheduled or by hand) should start Generate AI Analysis by itself. Running Update Prices by hand is now enough; don't also dispatch the analysis or it runs twice**
 - **#28 calendar times now UTC on dev** (cloud session, Kobi: "A — convert"): `update_calendar.py` converts Forex Factory's New York times to UTC before saving (NFP 13:30, not 08:30); gold note's NFP time fixed. Mock-tested; the saved `calendar-data.js` keeps New York times until the next live price run
 - **#21 calendar messages fixed on dev** (cloud session, Kobi: "A — fix the messages and watch for next week's file"). Checking run logs found three new problems, logged with Desk cards, not fixed: **#26** Forex Factory's next-week file 404s on every run (since at least 22 Sep), **#27** scheduled jobs start 7–11 h late (13:00–18:00 UTC instead of 06:00), **#28** calendar times are New York time labelled UTC (NFP shows 08:30, really 13:30 UTC)
@@ -32,8 +33,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Waiting on Kobi
 
-7 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#13** Trump headlines (A: media headlines in daily run)
+6 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#16** Unusual options tracker (B: not now)
 - **#18** Back-test last year: best buy/sell points + what news caused them (A: prices-only phase first)
 - **#25** weekend candles in forex/gold data (A: investigate, then drop them if confirmed)
