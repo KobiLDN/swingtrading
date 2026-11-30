@@ -46,12 +46,6 @@ Points to settle before building:
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
 Waiting on: Desk card #18.
 
-### #26 — Next week's economic calendar never loads
-
-Found 2026-11-30 while checking #21. `ff_calendar_nextweek.json` returned 404 on every Update Prices run checked: all 11 weekday runs 16–30 Nov (Monday to Friday alike), and sampled runs on 22 Sep, 13 Oct and 3 Nov. So it is not "published later in the week"; that address no longer serves a file. The calendar only ever shows this week, so on a Friday it shows nothing ahead.
-Options: accept this week only (and say so on the card), or look for another free source for next week's events (not researched; the cloud session's network blocks most sites).
-Waiting on: Desk card #26.
-
 ### #25 — Forex and gold price data includes Saturday and Sunday candles
 
 Found 2026-11-30. Of the 100 stored candles, GBP/USD, EUR/USD and USD/JPY have 29 weekend candles each, gold has 14, silver, SPX and oil have none. They are real-looking candles, not flat copies, but quieter (Saturday 28 Nov range 0.0017 vs Friday 0.0046). Real forex markets are closed at weekends, so check whether the data source is meant to return them.
@@ -62,6 +56,11 @@ Waiting on: Desk card #25.
 ---
 
 ## Done
+
+### #26 — Next week's economic calendar never loads (accepted; card says so, on dev)
+
+`ff_calendar_nextweek.json` returned 404 on every run checked since at least 22 Sep, so the calendar only shows this week.
+**What happened (2026-11-30, Kobi: "A — accept this week only and say so on the card"):** card title "High-Impact Events This Week", footer explains next week isn't published by the free source, empty message updated. The fetch is kept so next week would reappear on its own. On dev; needs Kobi's OK for main.
 
 ### #22 — Traders and Encyclopedia had no section menu on a phone (fixed on dev)
 

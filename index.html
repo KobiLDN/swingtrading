@@ -829,12 +829,12 @@
 
   <!-- Economic Calendar -->
   <div class="card" id="calendar-card" style="display:none">
-    <div class="card-title">Economic Calendar — High-Impact Events</div>
+    <div class="card-title">Economic Calendar — High-Impact Events This Week</div>
     <div id="calendar-table-wrap">
       <span class="cal-empty">Loading...</span>
     </div>
     <div id="cal-footer" style="font-size:10px;color:var(--muted);margin-top:10px">
-      USD · GBP · EUR · JPY events only &nbsp;·&nbsp; <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:3px"></span>High impact &nbsp;·&nbsp; Today's events highlighted in amber
+      This week only: our free source (Forex Factory) doesn't publish next week's list &nbsp;·&nbsp; USD · GBP · EUR · JPY events only &nbsp;·&nbsp; <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:3px"></span>High impact &nbsp;·&nbsp; Today's events highlighted in amber
     </div>
   </div>
 
@@ -1355,7 +1355,7 @@ function updateCalendarExplainer(slug) {
   if (assetEl)  assetEl.textContent = cfg.label;
   if (bodyEl)   bodyEl.innerHTML    = cfg.body;
   if (footerEl) {
-    footerEl.innerHTML = cfg.footer + ' &nbsp;·&nbsp; <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:3px"></span>High impact &nbsp;·&nbsp; Today\'s events highlighted in amber';
+    footerEl.innerHTML = 'This week only: our free source (Forex Factory) doesn\'t publish next week\'s list &nbsp;·&nbsp; ' + cfg.footer + ' &nbsp;·&nbsp; <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:3px"></span>High impact &nbsp;·&nbsp; Today\'s events highlighted in amber';
   }
 }
 
@@ -1903,7 +1903,7 @@ function renderCalendar() {
   if (!wrap) return;
 
   if (events.length === 0) {
-    wrap.innerHTML = '<span class="cal-empty">No high-impact events this week or next.</span>';
+    wrap.innerHTML = '<span class="cal-empty">No high-impact events this week.</span>';
     if (card) card.style.display = 'block';
     return;
   }
