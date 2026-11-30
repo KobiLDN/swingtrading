@@ -24,7 +24,7 @@ Waiting on: Desk card #13.
 ### #15 — Daily green/red calendar heatmap per asset (GH #6)
 
 GitHub-contributions-style grid of up/down days per asset, shaded by move size in ATR units, with a stats strip (win rate, streaks, best/worst day). Needs `update_prices.py` `outputsize` 200 → 260 for a full year. Full spec is in GitHub issue #6.
-Waiting on: Desk card #15.
+**Built on dev 2026-11-30** (Kobi: "A — go ahead, build the heatmap"). Card below News Sentiment; `outputsize` went to 400, not 260, because forex/gold data include weekend candles (#25), which the heatmap skips. Waiting for Kobi's test and OK for main (Desk test card).
 
 ### #16 — Unusual options activity tracker
 

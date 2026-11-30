@@ -14,7 +14,7 @@ A multi-asset swing trading knowledge base and AI-powered analysis dashboard cov
 
 ## What it does
 
-- Fetches 200 daily candles for GBP/USD, XAU/USD, and SPX (SPY) from Twelve Data every weekday at 06:00 UTC
+- Fetches 400 daily candles for all 7 assets (GBP/USD, EUR/USD, USD/JPY, gold, silver via SLV, SPX via SPY, WTI via USO) from Twelve Data every weekday at 06:00 UTC
 - Fetches the economic calendar from **Forex Factory** (no API key), deduplicated
 - Calculates RSI(14), MACD(12,26,9), EMA(50/200), ATR(14) per asset
 - Detects 9 candlestick patterns on the last 5 candles

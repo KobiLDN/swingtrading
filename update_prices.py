@@ -102,7 +102,7 @@ ASSET_CONFIG = {
 
 SYMBOL     = os.environ.get('ASSET', 'GBP/USD')
 API_KEY    = os.environ.get('TWELVE_DATA_API_KEY', '')
-OUTPUTSIZE = 200
+OUTPUTSIZE = 400   # a year of weekdays + indicator warm-up; forex/gold data include weekend candles (#15, #25)
 INTERVAL   = '1day'
 
 cfg       = ASSET_CONFIG.get(SYMBOL, ASSET_CONFIG['GBP/USD'])
@@ -353,6 +353,16 @@ def main():
         for _, r in df.tail(100).iterrows()
     ]
 
+    # Up/down-day heatmap (#15): one row per candle for the last 366 days,
+    # [date, close, atr]. ATR is that day's own value; the page sizes each day's
+    # move by the previous trading day's ATR, so a day never sizes itself.
+    cutoff = last['datetime'] - pd.Timedelta(days=366)
+    history = [
+        [r['datetime'].strftime('%Y-%m-%d'), round(float(r['close']), DECIMALS),
+         None if pd.isna(r['atr']) else round(float(r['atr']), DECIMALS)]
+        for _, r in df[df['datetime'] >= cutoff].iterrows()
+    ]
+
     payload = {
         'symbol':      SYMBOL,
         'slug':        SLUG,
@@ -377,6 +387,7 @@ def main():
         'score':       score,
         'verdict':     verdict,
         'candles':     candles,
+        'history':     history,
     }
 
     write_outputs(payload)

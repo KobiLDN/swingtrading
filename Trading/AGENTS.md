@@ -18,7 +18,7 @@ Only the GitHub Actions bots may push to main without asking (daily data updates
 A **live multi-asset swing trading dashboard and knowledge base** hosted on Cloudflare Pages and GitHub Pages, with a fully automated daily data pipeline powered by GitHub Actions, Python, and an OpenRouter AI model covering **6 assets: GBP/USD, EUR/USD, XAU/USD (Gold), Silver (via SLV ETF), SPX (via SPY ETF), WTI Crude (via USO ETF)**.
 
 Every weekday at 06:00 UTC:
-1. GitHub Actions fetches 200 daily OHLC candles from Twelve Data for all 7 assets
+1. GitHub Actions fetches 400 daily OHLC candles from Twelve Data for all 7 assets (200 until 2026-11-30)
 2. Python calculates all indicators (RSI, MACD, EMA 50/200, ATR) and detects 9 candlestick patterns per asset
 3. Structured prompts are sent to DeepSeek via OpenRouter — one per asset — returning BUY/SELL/WAIT decisions with entry, SL, targets, R:R, score, and full analysis
 4. Economic calendar events are fetched from Forex Factory (no API key) and deduplicated
@@ -102,12 +102,12 @@ Written by `update_prices.py`. Format: `window.PRICES_DATA = { candles: [...], i
 Written by `generate_analysis.py`. Format: `window.ANALYSIS_DATA = { decision, confidence, entry, stop_loss, target_1, target_2, risk_reward, score, analysis, invalidation, ... }`. Committed by GitHub Actions.
 
 ### `update_prices.py` — Price Fetcher + Indicator Calculator
-- Fetches 200 daily candles from Twelve Data (`/time_series` endpoint)
+- Fetches 400 daily candles from Twelve Data (`/time_series` endpoint); raised from 200 on 2026-11-30 for the up/down-day heatmap (#15). Forex/gold data include weekend candles (#25), so a year of weekdays needs about 380 candles plus indicator warm-up. The longer history also gives EMA(200) a proper warm-up, so trend labels can differ slightly from the 200-candle days
 - Calculates: RSI(14) Wilder smoothing, MACD(12,26,9), EMA(50), EMA(200), ATR(14)
 - Detects 9 candlestick patterns: Hammer, Inverted Hammer, Shooting Star, Hanging Man, Bullish Engulfing, Bearish Engulfing, Morning Star, Evening Star, Doji
 - Detects RSI divergence (20-candle lookback)
 - Computes 0–10 signal score
-- Writes `prices-data.js` and `prices.json`
+- Writes `prices-data.js` and `prices.json`. Payload keeps `candles` (last 100, OHLC, for the chart) and `history` (last 366 days as `[date, close, atr]`, for the heatmap)
 - Env var required: `TWELVE_DATA_API_KEY`
 
 ### `generate_analysis.py` — AI Analysis Generator
@@ -195,7 +195,7 @@ Score breakdown (max 10):
 | S&P 500 | `SPY` | `spx` | SPDR S&P 500 ETF (99.9%+ correlation) |
 | WTI Crude Oil | `USO` | `oil` | United States Oil Fund ETF |
 
-**Timeframe:** Daily (200 candles). **AI model:** `deepseek/deepseek-v4-flash` via OpenRouter. **Typical swing duration:** 3–10 days.
+**Timeframe:** Daily (400 candles). **AI model:** `deepseek/deepseek-v4-flash` via OpenRouter. **Typical swing duration:** 3–10 days.
 
 ---
 
@@ -217,6 +217,14 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 ## Economic Calendar
 
 `update_calendar.py` fetches the **Forex Factory** JSON feeds (no API key needed) and deduplicates by normalised (date, currency, title prefix). The Twelve Data `/economic_calendar` source was removed on 2026-11-30 (#20): it returned 404 on every run and used one of the free plan's 8 calls a minute. Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
+
+## Up/down-day heatmap (#15)
+
+Dashboard card below News Sentiment, follows the asset pill. Built in the page (`renderHeatmap` in `index.html`) from the payload's `history`; older payloads without it fall back to the 100 chart candles with ATR(14) worked out the same way as `update_prices.py`.
+- **Green/red:** each weekday's close vs the previous weekday's close. Saturday/Sunday candles are skipped, so Monday is compared with Friday (#25).
+- **Shade:** the move in units of the previous trading day's ATR: pale under 0.3×, mid 0.3–1×, solid over 1×. Grey if unchanged.
+- **Layout:** weeks as columns (oldest left, scrolled to the newest), Mon–Fri rows, month labels on top; tap or hover a day for its date, close, move in pips/points and % and the ATR multiple.
+- **Stats:** % of days up, current run, longest up and down runs, best and worst day, average up day vs average down day. A note says it shows what happened, not a pattern to trade.
 
 ## Forward Test
 

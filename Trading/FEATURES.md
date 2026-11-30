@@ -83,3 +83,4 @@
 - **USD/JPY as 7th asset** — full pipeline (prices, analysis, news), dashboard pill and JPY context, JPY calendar events (BoJ), JPY-aware position sizing (`pip_value` = 0.01 / price); on the dev branch until Kobi OKs main
 
 - **Forward test** — every daily AI call saved and scored 1 and 5 candles later (direction, target-vs-stop, WAIT missed moves); dashboard card with hit-rates and recent calls; 577 real past calls backfilled from git history; on the dev branch until Kobi OKs main
+- **Up/down-day heatmap (#15)** — per-asset grid of green/red weekdays (close vs previous weekday close) shaded by the move in ATR units, tap/hover detail, stats strip (% up days, current and longest runs, best/worst day, average up vs down day); price fetch raised to 400 candles with a year of `[date, close, atr]` history in each price file; on the dev branch until Kobi OKs main

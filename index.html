@@ -655,6 +655,24 @@
   .fc-tbl tr:last-child td { border-bottom: none; }
   .fc-buy { color: var(--green); font-weight: 600; } .fc-sell { color: var(--red); font-weight: 600; }
   .fc-ok { color: var(--green); } .fc-bad { color: var(--red); } .fc-pend { color: var(--muted); }
+  /* Up/down-day heatmap (#15) */
+  #hm-card { min-width: 0; }
+  .hm-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .hm-grid { display: inline-flex; gap: 3px; }
+  .hm-col { display: flex; flex-direction: column; gap: 3px; }
+  .hm-axis { position: sticky; left: 0; z-index: 1; background: var(--surface); padding-right: 2px; }
+  .hm-axis .hm-cell { background: none; border: none; font-family: var(--mono); font-size: 9px; color: var(--muted); line-height: 12px; width: 22px; }
+  .hm-mon { height: 14px; font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; width: 12px; overflow: visible; }
+  .hm-cell { width: 12px; height: 12px; border-radius: 2px; background: var(--surface2); border: 1px solid transparent; box-sizing: border-box; padding: 0; cursor: pointer; }
+  .hm-cell.hm-none { cursor: default; opacity: .5; }
+  .hm-cell.hm-sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hm-g3 { background: rgba(34,197,94,1); }   .hm-g2 { background: rgba(34,197,94,.6); }  .hm-g1 { background: rgba(34,197,94,.25); }
+  .hm-r3 { background: rgba(239,68,68,1); }   .hm-r2 { background: rgba(239,68,68,.6); }  .hm-r1 { background: rgba(239,68,68,.25); }
+  .hm-z  { background: var(--border); }
+  .hm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin: 10px 0 4px; }
+  .hm-legend .hm-cell { cursor: default; display: inline-block; }
+  .hm-key { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 8px; }
+  .hm-detail { font-family: var(--mono); font-size: 12px; color: var(--text); min-height: 18px; margin: 6px 0 12px; overflow-wrap: anywhere; }
 
   /* ── Responsive ── */
   @media (max-width: 768px) {
@@ -831,6 +849,16 @@
     <div style="font-size:10px;color:var(--muted);margin-top:10px">
       Powered by Yahoo Finance RSS &nbsp;·&nbsp; Updated daily at 06:10 UTC &nbsp;·&nbsp; Headlines only — not a trade signal
     </div>
+  </div>
+
+  <!-- Up/down-day heatmap (#15) -->
+  <div class="card" id="hm-card" style="display:none">
+    <div class="card-title">Up and down days · <span id="hm-asset"></span> · close vs previous close</div>
+    <div class="hm-scroll" id="hm-scroll"><div class="hm-grid" id="hm-grid"></div></div>
+    <div class="hm-legend" id="hm-legend"></div>
+    <div class="hm-detail" id="hm-detail"></div>
+    <div class="fc-tiles" id="hm-tiles"></div>
+    <div class="fc-note" id="hm-note"></div>
   </div>
 
   <!-- Indicators row -->
@@ -1345,6 +1373,7 @@ function switchAsset(slug) {
   var labels = { gbpusd: 'GBP/USD', eurusd: 'EUR/USD', usdjpy: 'USD/JPY', xauusd: 'XAU/USD', xagusd: 'XAG/USD', spx: 'SPX', oil: 'WTI Crude Oil' };
   renderNews(slug, labels[slug] || slug.toUpperCase());
   renderForecast(slug, labels[slug] || slug.toUpperCase());
+  renderHeatmap(labels[slug] || slug.toUpperCase());
 }
 
 // ── Chart ────────────────────────────────────────────────────────────────────
@@ -2034,6 +2063,160 @@ function renderForecast(slug, label) {
       }).join('') + '</tbody></table>'
     : '<div style="font-size:12px;color:var(--muted)">No BUY or SELL calls yet for this asset.</div>';
   card.style.display = 'block';
+}
+
+// ── Up/down-day heatmap (#15) ────────────────────────────────────────────────
+// Each weekday's close vs the previous weekday's close, shaded by the size of the
+// move in units of the previous day's ATR. Saturday/Sunday candles are skipped.
+function hmRows(pd) {
+  if (pd.history && pd.history.length) {
+    return { rows: pd.history.map(function(r) { return { date: r[0], close: r[1], atr: r[2] }; }), full: true };
+  }
+  // Older price files have no history yet: fall back to the 100 chart candles,
+  // with ATR(14) worked out the same way as update_prices.py (Wilder smoothing).
+  var c = pd.candles || [], rows = [], atr = null, prev = null;
+  c.forEach(function(k, i) {
+    var tr = prev === null ? k.high - k.low
+      : Math.max(k.high - k.low, Math.abs(k.high - prev), Math.abs(k.low - prev));
+    atr = atr === null ? tr : atr + (tr - atr) / 14;
+    rows.push({ date: k.date, close: k.close, atr: i >= 13 ? atr : null });
+    prev = k.close;
+  });
+  return { rows: rows, full: false };
+}
+
+function hmDow(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }   // 0 Sun … 6 Sat
+
+function hmDays(rows) {
+  var wk = rows.filter(function(r) { var d = hmDow(r.date); return d >= 1 && d <= 5; });
+  var days = [];
+  for (var i = 1; i < wk.length; i++) {
+    var p = wk[i - 1], r = wk[i], mv = r.close - p.close;
+    days.push({ date: r.date, close: r.close, move: mv, pct: mv / p.close * 100,
+                ratio: p.atr ? mv / p.atr : null });
+  }
+  return { days: days, skipped: rows.length - wk.length };
+}
+
+function hmClass(d) {
+  if (d.move === 0) return 'hm-z';
+  var a = d.ratio === null ? 0.5 : Math.abs(d.ratio);   // no ATR yet: middle shade
+  var lvl = a > 1 ? 3 : a >= 0.3 ? 2 : 1;
+  return (d.move > 0 ? 'hm-g' : 'hm-r') + lvl;
+}
+
+function hmStats(days) {
+  var s = { n: days.length, up: 0, down: 0, flat: 0, sumUp: 0, sumDn: 0, best: null, worst: null,
+            runUp: 0, runDn: 0, runUpEnd: '', runDnEnd: '', cur: 0, curSign: 0 };
+  var run = 0, sign = 0;
+  days.forEach(function(d) {
+    var sg = d.move > 0 ? 1 : d.move < 0 ? -1 : 0;
+    if (sg > 0) { s.up++; s.sumUp += d.pct; } else if (sg < 0) { s.down++; s.sumDn += d.pct; } else s.flat++;
+    if (!s.best || d.pct > s.best.pct) s.best = d;
+    if (!s.worst || d.pct < s.worst.pct) s.worst = d;
+    run = (sg !== 0 && sg === sign) ? run + 1 : (sg !== 0 ? 1 : 0);
+    sign = sg;
+    if (sg > 0 && run > s.runUp) { s.runUp = run; s.runUpEnd = d.date; }
+    if (sg < 0 && run > s.runDn) { s.runDn = run; s.runDnEnd = d.date; }
+  });
+  s.cur = run; s.curSign = sign;
+  return s;
+}
+
+function hmFmtDate(date, withYear) {
+  var d = new Date(date + 'T12:00:00Z');
+  var o = { day: 'numeric', month: 'short', timeZone: 'UTC' };
+  if (withYear) { o.year = 'numeric'; o.weekday = 'short'; }
+  return d.toLocaleDateString('en-GB', o);
+}
+
+function hmMoveText(d, pd) {
+  var pm = pd.pip_mult || 1, lbl = pd.pip_label || 'pts', dp = pd.decimals || 5;
+  var units = d.move * pm;
+  var u = (units > 0 ? '+' : '') + (pm === 1 ? units.toFixed(2) : units.toFixed(1)) + ' ' + lbl;
+  var pc = (d.pct > 0 ? '+' : '') + d.pct.toFixed(2) + '%';
+  var at = d.ratio === null ? '' : ' · ' + Math.abs(d.ratio).toFixed(1) + '× ATR';
+  return hmFmtDate(d.date, true) + ' · close ' + Number(d.close).toFixed(dp) + ' · ' + u + ' (' + pc + ')' + at;
+}
+
+function renderHeatmap(label) {
+  var card = el('hm-card');
+  var pd = window.PRICES_DATA;
+  if (!card) return;
+  if (!pd || !(pd.history || pd.candles)) { card.style.display = 'none'; return; }
+  var src = hmRows(pd), res = hmDays(src.rows), days = res.days;
+  if (days.length < 5) { card.style.display = 'none'; return; }
+  el('hm-asset').textContent = label;
+
+  // Columns = weeks (Mon–Fri), oldest on the left
+  function monday(date) {
+    var d = new Date(date + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+    return d.toISOString().slice(0, 10);
+  }
+  var byDate = {};
+  days.forEach(function(d, i) { byDate[d.date] = i; });
+  var start = new Date(monday(days[0].date) + 'T12:00:00Z');
+  var end = new Date(monday(days[days.length - 1].date) + 'T12:00:00Z');
+  var html = '<div class="hm-col hm-axis"><div class="hm-mon"></div>' +
+    ['Mon', '', 'Wed', '', 'Fri'].map(function(t) { return '<div class="hm-cell">' + t + '</div>'; }).join('') + '</div>';
+  var lastMonth = '';
+  for (var w = new Date(start); w <= end; w.setUTCDate(w.getUTCDate() + 7)) {
+    var col = '', mon = '';
+    for (var k = 0; k < 5; k++) {
+      var dd = new Date(w); dd.setUTCDate(dd.getUTCDate() + k);
+      var ds = dd.toISOString().slice(0, 10);
+      var m = dd.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+      if (k === 0 && m !== lastMonth) { mon = m; lastMonth = m; }
+      if (byDate[ds] !== undefined) {
+        var d = days[byDate[ds]];
+        col += '<button type="button" class="hm-cell ' + hmClass(d) + '" data-i="' + byDate[ds] + '" title="' + hmMoveText(d, pd) + '" aria-label="' + hmMoveText(d, pd) + '"></button>';
+      } else {
+        col += '<div class="hm-cell hm-none" title="' + ds + ': no data"></div>';
+      }
+    }
+    html += '<div class="hm-col"><div class="hm-mon">' + mon + '</div>' + col + '</div>';
+  }
+  var grid = el('hm-grid');
+  grid.innerHTML = html;
+  var detail = el('hm-detail');
+  detail.textContent = 'Tap or hover a day for its close and move. Latest: ' + hmMoveText(days[days.length - 1], pd);
+  grid.onclick = function(e) {
+    var b = e.target.closest('button.hm-cell');
+    if (!b) return;
+    grid.querySelectorAll('.hm-sel').forEach(function(x) { x.classList.remove('hm-sel'); });
+    b.classList.add('hm-sel');
+    detail.textContent = hmMoveText(days[+b.dataset.i], pd);
+  };
+
+  el('hm-legend').innerHTML = '<span class="hm-key">Down <span class="hm-cell hm-r3"></span><span class="hm-cell hm-r2"></span><span class="hm-cell hm-r1"></span>' +
+    '<span class="hm-cell hm-g1"></span><span class="hm-cell hm-g2"></span><span class="hm-cell hm-g3"></span> Up</span>' +
+    '<span>pale: move under 0.3× ATR · mid: 0.3–1× · solid: over 1×</span>';
+
+  var s = hmStats(days);
+  function pc(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
+  var curTxt = s.curSign === 0 ? 'flat' : s.cur + ' ' + (s.curSign > 0 ? 'up' : 'down') + (s.cur === 1 ? ' day' : ' days');
+  var tiles = [
+    [Math.round(s.up / s.n * 100) + '%', s.up + ' up · ' + s.down + ' down' + (s.flat ? ' · ' + s.flat + ' flat' : ''), 'days that closed up'],
+    [curTxt, 'to ' + hmFmtDate(days[days.length - 1].date), 'current run'],
+    [s.runUp + ' / ' + s.runDn, 'up to ' + hmFmtDate(s.runUpEnd) + ' / down to ' + hmFmtDate(s.runDnEnd), 'longest up run / longest down run (days)'],
+    [pc(s.best.pct), hmFmtDate(s.best.date, true), 'best day'],
+    [pc(s.worst.pct), hmFmtDate(s.worst.date, true), 'worst day'],
+    [(s.up ? pc(s.sumUp / s.up) : '—') + ' / ' + (s.down ? pc(s.sumDn / s.down) : '—'), 'average up day / average down day', 'size of a typical up vs down day']
+  ];
+  el('hm-tiles').innerHTML = tiles.map(function(t) {
+    return '<div class="fc-tile"><div class="fc-tile-num">' + t[0] + '</div><div class="fc-tile-sub">' + t[1] + '</div><div class="fc-tile-lbl">' + t[2] + '</div></div>';
+  }).join('');
+
+  var note = 'This shows what happened, not a pattern to trade: runs and "red Mondays" over one window are mostly chance. ' +
+    'Covers ' + s.n + ' trading days, ' + hmFmtDate(days[0].date, true) + ' to ' + hmFmtDate(days[days.length - 1].date, true) + '.';
+  if (!src.full) note += ' Only the last ' + src.rows.length + ' candles are saved so far; a full year appears after the next daily price update.';
+  if (res.skipped) note += ' The data has ' + res.skipped + ' Saturday/Sunday candles; they are left out, so Monday is compared with Friday.';
+  el('hm-note').textContent = note;
+
+  card.style.display = 'block';
+  var sc = el('hm-scroll');
+  sc.scrollLeft = sc.scrollWidth;   // newest weeks in view
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────
