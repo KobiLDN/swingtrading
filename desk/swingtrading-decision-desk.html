@@ -91,11 +91,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · USD/JPY built on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-11-30 · USD/JPY live · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">7</span></h2>
+    <h2>Waiting on you <span class="count">6</span></h2>
     <div class="decisions">
 
       <!-- #10 yfinance fallback -->
@@ -200,24 +200,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
       </article>
 
-      <!-- Test card -->
-      <article class="card low">
-        <div class="card-top"><h3>Try the latest build — USD/JPY</h3><span class="tag">test</span></div>
-        <p>USD/JPY (#9) is on the dev preview only, not the live site: <a href="https://claude-friendly-dijkstra-lbu.swingtrading.pages.dev" target="_blank">open the dev preview</a></p>
-        <ul class="items">
-          <li><b>New pill:</b> "USD/JPY" in the asset strip, after EUR/USD. Tap it: the page should switch to USD/JPY but show <b>empty states</b> ("No AI analysis yet"). That is correct for now: real prices only arrive when the daily job runs on the live site, and I did not put fake prices on any site.</li>
-          <li><b>Calendar:</b> the footer now says USD · GBP · EUR · JPY, so Bank of Japan events will appear.</li>
-          <li><b>Position calculator:</b> I fixed a bug. The "£ account" option was converting pounds to dollars using the current asset's price (wrong for EUR/USD, gold, silver, SPX and oil, and about 155 times too high for USD/JPY). It now uses the GBP/USD price.</li>
-          <li><b>Tested by me:</b> the real price script on made-up USD/JPY candles (3 decimals, pips, dollar-per-pip all correct), and the dashboard at phone size.</li>
-          <li><b>Not checked:</b> that Twelve Data's free plan accepts "USD/JPY", that Yahoo's "JPY=X" returns headlines, the yen calendar colour, and a real phone. The first live run will show; if the symbol fails, only USD/JPY is skipped.</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="Tested USD/JPY on dev: all fine, OK for main and run the workflows"><span class="k">A</span><span>Looks fine: OK to go to main, then run the daily jobs to fetch real data.</span></li>
-          <li data-say="Tested USD/JPY on dev: found problems, see note" data-needs-note="1"><span class="k">B</span><span>Found problems: describe them in the box below.</span></li>
-        </ul>
-        <div class="answer" data-num="test" data-labels="Tested: all fine|Found problems"><span class="lbl">Result</span></div>
-      </article>
-
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -242,7 +224,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Mobile responsive pass (#6)<br><span class="say">your "start the pass"</span></td><td>Tested on your phone: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
-        <tr><td>USD/JPY as asset 7 (#9)<br><span class="say">your "A — add it"</span></td><td>Built on the dev branch: prices, analysis, news, dashboard, calendar (BoJ) and a calculator fix. Tested on made-up data. Waiting for your look. Real data after main plus a workflow run.</td><td class="state wait">on dev</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -254,7 +235,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Answer the cards above — 6 decisions waiting, plus the USD/JPY test.</td><td>your answers above</td></tr>
+        <tr><td class="date">Next</td><td>Answer the cards above — 6 decisions waiting.</td><td>your answers above</td></tr>
         <tr><td class="date">Later</td><td>yfinance fallback (#10, if kept).</td><td>your answers above</td></tr>
         <tr><td class="date">Also queued</td><td>Forward-test predictions (#12), Trump headlines (#13), green/red calendar (#15), options tracker (#16).</td><td>your answers above</td></tr>
       </tbody>
@@ -266,6 +247,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#9</td><td>USD/JPY as the 7th asset (you: "A — add it"; "all fine" on test)</td><td>Prices, analysis, news, dashboard, JPY calendar events and a calculator fix. On main 2026-11-30 and run live: first real data in, analysis BUY (medium). Gold news is empty (separate, not caused by this).</td></tr>
         <tr><td class="num">#8</td><td>Encyclopedia sections 12–15 (you: "A — go ahead, review and publish")</td><td>Sections 12–15 already committed to <code>Trading/encyclopedia.html</code>: Loss Recovery Protocol, Position Sizing Methods, Trading Efficiency, Trader Quotes &amp; Principles. All four have sidebar nav links and scroll-spy IDs. Already live on main.</td></tr>
         <tr><td class="num">#17</td><td>Baseline fixes (you: "B — everything except LICENSE" then "yes go ahead" on LICENSE)</td><td><code>VERSION</code> (0.8.0), CHANGELOG to Keep a Changelog headings, README troubleshooting table, AGENTS.md 6-asset refresh, <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td></tr>
         <tr><td class="num">#7</td><td>Trade log page (you: "A — dedicated page"; "all fine" on test)</td><td><code>Trading/trade-log.html</code> — reads <code>trade_log.md</code> in browser; tiles, tables, keys, empty-state fallback. Nav link on all four pages. On main 2026-11-29.</td></tr>
