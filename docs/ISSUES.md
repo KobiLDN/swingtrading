@@ -29,7 +29,7 @@ GitHub-contributions-style grid of up/down days per asset, shaded by move size i
 ### #16 — Unusual options activity tracker
 
 From the Reddit thread about a claimed $3.4M NVDA call. Public data shows size, strike and premium but never the buyer, and the thread's own maths disputes the claim. Sketch: a daily `update_options.py` that scans option chains for SPY, USO and SLV and flags strikes where volume is more than 3x open interest with large premium. End-of-day only, and covers our assets, not NVDA.
-Waiting on: Desk card #16.
+**Built on dev 2026-11-30** (Kobi: "A — small first version on SPY, USO, SLV"). `update_options.py` (CBOE free delayed data, in the price job) + a card on SPX/Oil/Silver; 13 tests. The CBOE format is unverified live (no network from the cloud session). Waiting for Kobi's test and OK for main (Desk test card).
 
 ### #18 — Back-test last year: best times to buy and sell, and what news caused them
 

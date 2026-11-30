@@ -218,6 +218,10 @@ JS globals: `window.PRICES_DATA_GBPUSD`, `window.PRICES_DATA_EURUSD`, `window.PR
 
 `update_calendar.py` fetches the **Forex Factory** JSON feeds (no API key needed) and deduplicates by normalised (date, currency, title prefix). Forex Factory gives New York times with an offset; they are converted to UTC before the date and time are stored (#28, 2026-11-30), so `date`, `time`, `today` and `past` are all UTC. The Twelve Data `/economic_calendar` source was removed on 2026-11-30 (#20): it returned 404 on every run and used one of the free plan's 8 calls a minute. Always fetches current week Mon–Sun plus next week Mon–Sun regardless of day. Runs in the `update-prices.yml` workflow after the price fetches. Writes `calendar-data.js` → `window.CALENDAR_DATA`. Dashboard shows a warning banner for same-day events and a collapsible events table.
 
+## Unusual options activity (#16)
+
+`update_options.py` reads CBOE's free delayed option chains (`https://cdn.cboe.com/api/global/delayed_quotes/options/{SPY,USO,SLV}.json`, no key) in the `update-prices.yml` run, so the volumes are the previous US session's. A contract is flagged when volume > 3× open interest (or open interest is 0), volume ≥ 500 and premium (volume × price × 100, price = last trade or bid/ask mid) ≥ $1M for SPY, $100k for USO and SLV; expired contracts skipped. Writes `options-data.js` → `window.OPTIONS_DATA` (top 10 by premium per ticker, plus counts and flagged call/put premium). Dashboard card shows only on SPX, Oil and Silver. It shows size, not who traded or which side. 13 tests: `python -m unittest Trading/test_options.py`. The CBOE format was not checked live (the cloud session can't reach it); if the first run fails, the card says so.
+
 ## Up/down-day heatmap (#15)
 
 Dashboard card below News Sentiment, follows the asset pill. Built in the page (`renderHeatmap` in `index.html`) from the payload's `history`; older payloads without it fall back to the 100 chart candles with ATR(14) worked out the same way as `update_prices.py`.

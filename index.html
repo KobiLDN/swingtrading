@@ -862,6 +862,14 @@
     </div>
   </div>
 
+  <!-- Unusual options activity (#16) -->
+  <div class="card" id="opt-card" style="display:none">
+    <div class="card-title">Unusual options activity · <span id="opt-asset"></span></div>
+    <div class="fc-all" id="opt-summary"></div>
+    <div class="fc-tbl-wrap" id="opt-table"></div>
+    <div class="fc-note" id="opt-note"></div>
+  </div>
+
   <!-- Up/down-day heatmap (#15) -->
   <div class="card" id="hm-card" style="display:none">
     <div class="card-title">Up and down days · <span id="hm-asset"></span> · close vs previous close</div>
@@ -1139,6 +1147,7 @@
 <script src="analysis-data-oil.js"></script>
 <!-- Economic calendar -->
 <script src="calendar-data.js"></script>
+<script src="options-data.js"></script>
 <!-- News sentiment -->
 <script src="news-data.js"></script>
 <!-- Forward test -->
@@ -1386,6 +1395,7 @@ function switchAsset(slug) {
   renderForecast(slug, labels[slug] || slug.toUpperCase());
   renderHeatmap(labels[slug] || slug.toUpperCase());
   renderTrump();
+  renderOptions(slug);
 }
 
 // ── Chart ────────────────────────────────────────────────────────────────────
@@ -2098,6 +2108,41 @@ function renderTrump() {
         '</div></div>';
     }).join('');
   }
+  card.style.display = 'block';
+}
+
+// ── Unusual options activity (#16) ───────────────────────────────────────────
+function renderOptions(slug) {
+  var card = el('opt-card');
+  var od = window.OPTIONS_DATA;
+  if (!card) return;
+  var tk = null, t = null;
+  if (od && od.tickers) Object.keys(od.tickers).forEach(function(k) { if (od.tickers[k].slug === slug) { tk = k; t = od.tickers[k]; } });
+  if (!t) { card.style.display = 'none'; return; }   // only SPY (SPX), USO (oil), SLV (silver)
+  el('opt-asset').textContent = tk + ' options';
+  function usd(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1000) + 'k'; }
+  function n(v) { return Number(v).toLocaleString('en-GB'); }
+  var rule = od.rule || { vol_oi_ratio: 3, min_volume: 500 };
+  if (!t.ok) {
+    el('opt-summary').textContent = 'Could not fetch ' + tk + "'s option chain on the last run.";
+    el('opt-table').innerHTML = '';
+  } else {
+    el('opt-summary').innerHTML = '<b>' + t.flagged_count + '</b> of ' + n(t.contracts) + ' ' + tk + ' contracts flagged' +
+      (t.flagged_count ? ' · flagged premium: calls ' + usd(t.flagged_call_premium) + ', puts ' + usd(t.flagged_put_premium) : '') +
+      (t.as_of ? ' · data as of ' + t.as_of : '');
+    var rows = t.flagged || [];
+    el('opt-table').innerHTML = rows.length
+      ? '<table class="fc-tbl"><thead><tr><th>Expiry</th><th>Type</th><th>Strike</th><th>Volume</th><th>Open int.</th><th>Vol/OI</th><th>Price</th><th>Premium</th></tr></thead><tbody>' +
+        rows.map(function(x) {
+          return '<tr><td>' + x.expiry + '</td><td class="' + (x.type === 'call' ? 'fc-buy' : 'fc-sell') + '">' + x.type + '</td><td>' + x.strike +
+            '</td><td>' + n(x.volume) + '</td><td>' + n(x.open_interest) + '</td><td>' + (x.ratio === null ? 'new' : x.ratio + '×') +
+            '</td><td>' + x.price.toFixed(2) + '</td><td>' + usd(x.premium) + '</td></tr>';
+        }).join('') + '</tbody></table>'
+      : '<div style="font-size:12px;color:var(--muted)">Nothing met the rule on the last session.</div>';
+  }
+  el('opt-note').textContent = 'Flagged: volume over ' + rule.vol_oi_ratio + '× open interest (mostly new positions), at least ' + n(rule.min_volume) +
+    ' contracts and ' + usd(t.min_premium || 0) + ' premium. Shows where size went, not who traded or whether they bought or sold: a big call print can be someone selling calls. ' +
+    'Previous US session, from CBOE\'s free delayed data; green/red here is call/put, not bullish/bearish.';
   card.style.display = 'block';
 }
 

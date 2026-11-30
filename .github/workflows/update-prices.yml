@@ -75,11 +75,17 @@ jobs:
       - name: Fetch economic calendar
         run: python update_calendar.py || echo "Calendar fetch failed — skipping"
 
+      # Unusual options activity for SPY, USO, SLV from CBOE's free delayed quotes (#16).
+      # No API key and no Twelve Data call.
+      - name: Scan unusual options activity
+        run: python update_options.py || echo "Options scan failed — skipping"
+
       - name: Commit updated data
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add prices-data*.js prices*.json
           git add calendar-data.js 2>/dev/null || true
+          git add options-data.js 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Update prices — $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push origin main
