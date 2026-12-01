@@ -4,7 +4,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-12-01 — released the whole 30 Nov dev build to main (Kobi: Desk "all fine, OK for main" + "push" in chat) and checked the first live run; logged #29 (CBOE options 403)
+**Last active:** local session (Claude Sonnet 4.6), 2026-12-01 — #18 research done; Guardian API + NYT recommended; Desk updated v22; waiting for Kobi's source choice
 **Branches:** `main` and `claude/friendly-dijkstra-lBUrd` are level at the release (plus bot data commits on main). Nothing waiting on dev.
 
 ## Just done
@@ -43,7 +43,7 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#18 phase 2 → LOCAL SESSION:** Kobi answered "A — research a news source for phase 2 (local session)" (Desk, 1 Dec). Cloud did not claim the Desk thread so you can. Task: find a free year-back source of dated financial headlines, check coverage/limits/terms, put options on the Desk. Phase 1 report: `Trading/backtest-turns.md`
+- **#18 phase 2 source choice:** Research done (1 Dec) — 8 candidates checked; Guardian API + NYT recommended (both free, year+ history, keyword+date search). Card on the Desk. Once Kobi picks a source, build the annotation script.
 - **#30** same-day SPY options crowd the options list (A: skip contracts expiring within 7 days)
 
 ## Known issues / notes
