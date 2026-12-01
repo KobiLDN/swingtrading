@@ -46,6 +46,8 @@ Attribution is noted inline as *(session, model, date if different from the sect
   `index.html`
 
 ### Documentation
+- **Released to main 2026-12-01 and checked on the first live run** — everything under [Unreleased] above reached main as `d71d8ae` after Kobi tested it ("all fine, OK for main" + "push"). Update Prices was run by hand and Generate AI Analysis started by itself. Live results: weekend candles dropped (106 per forex pair, 14 for gold), ATR GBP/USD 73 pips / EUR/USD 64 / USD/JPY 79 / gold $101 as predicted, 262 days of heatmap history, calendar in UTC (NFP 13:30), 17 gold headlines via `GC=F`, 2 Trump headlines, forecasts recorded and scored. Failed: CBOE refused the options download (403) for all three tickers; logged as #29. Also restored the "## Done" heading and #25 entry in `docs/ISSUES.md`, deleted by the #25 docs edit; #17 moved to Done in `docs/DECISIONS.md` *(cloud session, Claude Opus 5.5, 2026-12-01)*
+  `docs/ISSUES.md`, `docs/DECISIONS.md`, `HANDOFF.md`, `desk/swingtrading-decision-desk.html`
 - **Old GitHub issues #2–#6 closed (#23)** — each got a pointer comment to its number in `docs/ISSUES.md` (#11–#15) and was closed (#5 as completed, the rest as "not planned" with a "moved, not abandoned" comment); repository now has 0 open GitHub issues *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
   `docs/ISSUES.md`, `desk/swingtrading-decision-desk.html`
 - **Issues #24 and #25 logged** — the economic calendar widens the page on phones (live on main) and forex/gold data includes weekend candles; both found while testing #12, each with a Desk card, neither fixed *(cloud session, Claude Sonnet 5.5, 2026-11-30)*
