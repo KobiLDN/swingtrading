@@ -118,8 +118,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #29 CBOE options blocked -->
       <article class="card">
-        <div class="card-top"><h3 data-n="29">Options card is empty: CBOE refused the download (#29)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="29">Options: browser identity ready, needs a push to test (#29)</h3><span class="tag">issue</span></div>
         <ul class="items">
+          <li><b>Your answer (1 Dec): A.</b> Done on the dev branch: the script now asks like a browser and tries both CBOE addresses. Only a live run can show if CBOE accepts it, so it needs "push" in chat, then one Update Prices run.</li>
           <li>First live run (1 Dec): CBOE answered "403 Forbidden" for SPY, USO and SLV, so the options card says "could not fetch". Everything else in the build worked.</li>
           <li>CBOE now redirects to a different address and seems to block programs; our script identifies itself as a bot.</li>
           <li>Option A: send an ordinary browser identity and the headers CBOE's own site sends. Cheap; might work; can only be tested on a live run.</li>

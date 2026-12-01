@@ -43,7 +43,7 @@ The last active session fills this in before ending. The next session reads it f
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#18 phase 2 → LOCAL SESSION:** Kobi answered "A — research a news source for phase 2 (local session)" (Desk, 1 Dec). Cloud did not claim the Desk thread so you can. Task: find a free year-back source of dated financial headlines, check coverage/limits/terms, put options on the Desk. Phase 1 report: `Trading/backtest-turns.md`
-- **#29** options card empty, CBOE 403 (A: try a browser identity, test on one live run)
+- **#29** CBOE options 403: browser-identity fix built on dev (1 Dec); needs "push" in chat, then one Update Prices run to test. If still 403, options B (other source) or C (hide card)
 
 ## Known issues / notes
 

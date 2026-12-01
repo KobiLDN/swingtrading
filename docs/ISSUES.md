@@ -13,7 +13,7 @@ Numbers are shared with `docs/DECISIONS.md` and never reused. "GH #n" is the old
 
 Found 2026-12-01 on the first live run of `update_options.py` (#16): all three requests (SPY, USO, SLV) were redirected to `cdn-api.cboe.com` and answered `403 Forbidden`, so `options-data.js` has `ok: false` for each and the card says "could not fetch". The script sends `User-Agent: Mozilla/5.0 (compatible; swingtrading-bot/1.0)`; CBOE may block anything that looks like a program.
 Options: A) send a normal browser User-Agent plus the Accept/Referer headers CBOE's site sends (cheap, unproven, only testable live); B) research another free source; C) hide the card until a source works.
-Waiting on: Desk card #29.
+**Built on dev 2026-12-01** (Kobi: "A — try a browser identity for CBOE, test on a live run"): `update_options.py` now sends a normal browser User-Agent with JSON Accept and cboe.com Referer/Origin, tries `cdn-api.cboe.com` then `cdn.cboe.com`, and logs each refusal. Checked with fake responses only. Needs a push to main and one Update Prices run to know if CBOE accepts it.
 
 ### #18 — Back-test last year: best times to buy and sell, and what news caused them
 

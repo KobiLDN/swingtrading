@@ -32,8 +32,21 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf-8-s
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 OUTPUT_JS = 'options-data.js'
-URL       = 'https://cdn.cboe.com/api/global/delayed_quotes/options/{ticker}.json'
-HEADERS   = {'User-Agent': 'Mozilla/5.0 (compatible; swingtrading-bot/1.0)'}
+# The first live run (1 Dec 2026) got 403 Forbidden: cdn.cboe.com now redirects to
+# cdn-api.cboe.com, which refused our bot User-Agent (#29). Ask the way CBOE's own
+# web page does: browser identity, JSON accept, cboe.com as referrer/origin.
+URLS = [
+    'https://cdn-api.cboe.com/api/global/delayed_quotes/options/{ticker}.json',
+    'https://cdn.cboe.com/api/global/delayed_quotes/options/{ticker}.json',
+]
+HEADERS = {
+    'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                   '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'),
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'en-GB,en;q=0.9',
+    'Referer': 'https://www.cboe.com/',
+    'Origin': 'https://www.cboe.com',
+}
 
 VOL_OI_RATIO = 3
 MIN_VOLUME   = 500
@@ -118,9 +131,17 @@ def scan(payload, min_premium, today=None):
 
 
 def fetch(ticker):
-    resp = requests.get(URL.format(ticker=ticker), headers=HEADERS, timeout=30)
-    resp.raise_for_status()
-    return resp.json()
+    """Try each CBOE address in turn; raise the last error if none works."""
+    last = None
+    for url in URLS:
+        try:
+            resp = requests.get(url.format(ticker=ticker), headers=HEADERS, timeout=30)
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as e:
+            print(f'    {url.split("/")[2]}: {e.__class__.__name__}: {str(e)[:120]}')
+            last = e
+    raise last
 
 
 def main():
