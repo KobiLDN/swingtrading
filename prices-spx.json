@@ -1,22 +1,22 @@
 {
   "symbol": "SPY",
   "slug": "spx",
-  "generated": "2026-12-01T08:14:24Z",
-  "date": "2026-11-30",
-  "price": 732.92,
-  "atr": 14.79,
-  "atr_pips": 15,
+  "generated": "2026-12-01T21:24:01Z",
+  "date": "2026-12-01",
+  "price": 739.16,
+  "atr": 14.25,
+  "atr_pips": 14,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 748.48,
-  "ema200": 733.24,
-  "rsi": 47.0,
-  "macd_line": -10.715704,
-  "macd_signal": -10.500547,
-  "macd_hist": -0.215156,
-  "trend": "BEARISH BIAS",
+  "ema50": 748.11,
+  "ema200": 733.3,
+  "rsi": 49.62,
+  "macd_line": -9.096651,
+  "macd_signal": -10.219768,
+  "macd_hist": 1.123117,
+  "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
     {
@@ -35,13 +35,6 @@
   "score": 5,
   "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-07-10",
-      "open": 752.05,
-      "high": 755.42,
-      "low": 748.1,
-      "close": 754.95
-    },
     {
       "date": "2026-07-13",
       "open": 752.47,
@@ -734,6 +727,13 @@
       "high": 735.74,
       "low": 728.83,
       "close": 732.92
+    },
+    {
+      "date": "2026-12-01",
+      "open": 735.54,
+      "high": 740.24,
+      "low": 733.47,
+      "close": 739.16
     }
   ],
   "history": [
@@ -1991,6 +1991,11 @@
       "2026-11-30",
       732.92,
       14.79
+    ],
+    [
+      "2026-12-01",
+      739.16,
+      14.25
     ]
   ]
 }
