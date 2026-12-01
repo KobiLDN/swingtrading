@@ -95,8 +95,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">0</span></h2>
+    <h2>Waiting on you <span class="count">1</span></h2>
     <div class="decisions">
+
+      <!-- #31 NYT docs -->
+      <article class="card">
+        <div class="card-top"><h3 data-n="31">Docs still say the news back-test needs an NY Times key (#31)</h3><span class="tag">issue</span></div>
+        <ul class="items">
+          <li>NY Times has closed new developer sign-ups, so phase 2 ran on the Guardian only. The script already copes without an NYT key.</li>
+          <li>But the changelog and the script's own notes still say an NYT key is required and link the closed sign-up page.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#31: A — update the docs to say Guardian only"><span class="k">A</span><span>Update the notes to say Guardian only (docs only).</span></li>
+          <li data-say="#31: B — leave it"><span class="k">B</span><span>Leave it.</span></li>
+        </ul>
+        <div class="answer" data-num="31"><span class="lbl">Your answer</span></div>
+      </article>
       <p style="color:var(--muted);font-size:14px;margin:0;">Nothing waiting right now. 🎉</p>
     </div>
 
