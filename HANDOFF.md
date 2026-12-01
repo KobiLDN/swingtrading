@@ -4,7 +4,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-12-01 — #18 research done; Guardian API + NYT recommended; Desk updated v22; waiting for Kobi's source choice
+**Last active:** local session (Claude Sonnet 4.6), 2026-12-01 — #18 built: `Trading/backtest_news.py` queries Guardian + NYT for all 44 turns; needs two free API keys in .env to run
 **Branches:** `main` and `claude/friendly-dijkstra-lBUrd` are level at the release (plus bot data commits on main). Nothing waiting on dev.
 
 ## Just done
@@ -43,7 +43,7 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#18 phase 2 source choice:** Research done (1 Dec) — 8 candidates checked; Guardian API + NYT recommended (both free, year+ history, keyword+date search). Card on the Desk. Once Kobi picks a source, build the annotation script.
+- **#18 phase 2 BUILT:** `Trading/backtest_news.py` queries Guardian API + NYT for all 44 turns. Needs `GUARDIAN_API_KEY` and `NYT_API_KEY` in `.env` (both free — links in the script header). Run `python Trading/backtest_news.py` → writes `Trading/backtest-news.md`.
 - **#30** same-day SPY options crowd the options list (A: skip contracts expiring within 7 days)
 
 ## Known issues / notes
