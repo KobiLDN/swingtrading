@@ -7,14 +7,18 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-### #17 — Remaining baseline and doc-drift fixes
-
-**Answer:** "B — everything except LICENSE" (Decision Desk, 2026-11-29)
-**What happened:** `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table rows to Keep a Changelog headings (8 versions `0.1.0`–`0.8.0` + `[Unreleased]`); `README.md` Troubleshooting section added (8-row table); `Trading/AGENTS.md` refreshed from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary. `LICENSE` added — "All Rights Reserved (KobiLDN)" (Kobi chose this after session explained MIT vs Apache vs GPL; "this code is mine, they can't use it or sell it"). All items on dev branch 2026-11-29.
+_None. Open questions are on the Decision Desk and in `docs/ISSUES.md`._
 
 ---
 
 ## Done
+
+### #17 — Remaining baseline and doc-drift fixes
+
+**Answer:** "B — everything except LICENSE" (Decision Desk, 2026-11-29)
+**What happened:** `VERSION` file added (`0.8.0`); `Trading/CHANGELOG.md` converted from table rows to Keep a Changelog headings (8 versions `0.1.0`–`0.8.0` + `[Unreleased]`); `README.md` Troubleshooting section added (8-row table); `Trading/AGENTS.md` refreshed from 3-asset/GBP-only/Twelve-Data-calendar to 6-asset/multi-currency/Forex-Factory-primary. `LICENSE` added — "All Rights Reserved (KobiLDN)" (Kobi chose this after session explained MIT vs Apache vs GPL; "this code is mine, they can't use it or sell it"). All items on dev branch 2026-11-29. On main 2026-11-29 (`7b57979`).
+
+---
 
 ### #10 — Retire the yfinance fallback
 

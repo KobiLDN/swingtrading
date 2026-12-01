@@ -4,11 +4,13 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** cloud session (Claude Opus 5.5), 2026-11-30 — built the heatmap (#15), Trump headlines (#13), options tracker (#16) and Jump-to (#22), labelled the calendar "this week" (#26), dropped weekend candles (#25), fixed #20, #19 (gold news ticker) and #21 (calendar messages) #28 (calendar times to UTC) and #27 (job timing) on dev; earlier: forward test (#12), #24 fix
-**Branches:** `main` has USD/JPY and the bot data commits; `claude/friendly-dijkstra-lBUrd` is ahead with the forward test (#12), the #24 calendar fix, the #20 fix, the #15 heatmap, the #19 gold news ticker, #13 Trump headlines, #16 options tracker, #22 Jump-to, #21/#27/#28 fixes and several docs commits (not on main yet)
+**Last active:** cloud session (Claude Opus 5.5), 2026-12-01 — released the whole 30 Nov dev build to main (Kobi: Desk "all fine, OK for main" + "push" in chat) and checked the first live run; logged #29 (CBOE options 403)
+**Branches:** `main` and `claude/friendly-dijkstra-lBUrd` are level at the release (plus bot data commits on main). Nothing waiting on dev.
 
 ## Just done
 
+- **RELEASED to main 2026-12-01** (`d71d8ae`): #12 forward test, #13 Trump headlines, #15 heatmap, #16 options, #19 gold news, #20 pause, #21/#26/#28 calendar, #22 Jump-to, #24 calendar width, #25 weekend candles, #27 job chaining, #18 phase 1 report. Ran Update Prices by hand; **Generate AI Analysis started by itself** (#27 works). Live checks: weekend candles dropped (106 per forex pair, 14 gold); ATR GBP/USD 73 pips (was 56), gold $101 (was $75); history 262 days; calendar times UTC (NFP 13:30); gold news 17 headlines via `GC=F`; Trump list 2; forecasts recorded and scored. **Failed: CBOE options 403 for SPY/USO/SLV → #29**
+- **Fixed a docs slip:** the #25 commit had deleted the "## Done" heading and the #25 entry from `docs/ISSUES.md` (cut up to the next heading); restored. Lesson again: assert counts before and after any block cut
 - **#18 back-test phase 1 BUILT on dev** (cloud session, Kobi: "A — prices-only first"): `Trading/backtest_turns.py` → `Trading/backtest-turns.md`. 80% of turns had a signal nearby vs ~69% by chance: no clear edge. Phase 2 (news) needs a year-back source, not researched; Desk card #18 asks whether the local session should research it
 - **Merged latest `main` into dev and tried to push to main** after Kobi's Desk "all fine, OK for main": blocked by the safety check, which wants "push" typed in the chat. Dev is merge-clean with main; waiting for that word
 - **#25 weekend candles dropped on dev** (cloud session, Kobi: "A — investigate, then drop"): confirmed (forex every weekend, gold some; quiet, market shut). `update_prices.py` drops Sat/Sun after the fetch. **First live run: forex/gold ATR up 15–35% (GBP/USD 56 → 72 pips), so stops, sizing and scores shift; expected**
@@ -41,7 +43,7 @@ The last active session fills this in before ending. The next session reads it f
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#18 phase 2 → LOCAL SESSION:** Kobi answered "A — research a news source for phase 2 (local session)" (Desk, 1 Dec). Cloud did not claim the Desk thread so you can. Task: find a free year-back source of dated financial headlines, check coverage/limits/terms, put options on the Desk. Phase 1 report: `Trading/backtest-turns.md`
-- **Push to main**: Kobi OK'd on the Desk; needs "push" in chat (safety check)
+- **#29** options card empty, CBOE 403 (A: try a browser identity, test on one live run)
 
 ## Known issues / notes
 
