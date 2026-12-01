@@ -1,5 +1,5 @@
 window.NEWS_DATA = {
-  "generated": "2026-11-30T18:59:13Z",
+  "generated": "2026-12-01T08:15:20Z",
   "assets": {
     "gbpusd": [
       {
@@ -119,18 +119,25 @@ window.NEWS_DATA = {
     ],
     "usdjpy": [
       {
+        "title": "Dollar steady near 20-mth peak after strong Nov gains",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/asia-muted-dollar-steady-near-051441914.html?.tsrc=rss",
+        "time_published": "2026-12-01 05:14",
+        "source": "Finance",
+        "summary": "Investing.com-- The dollar steadied on Tuesday after logging strong gains in November as markets maintained their bets on an imminent hike in U.S. interest rates in the coming weeks."
+      },
+      {
+        "title": "BC-Nikkei 225 Futures",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-233015461.html?.tsrc=rss",
+        "time_published": "2026-11-30 23:30",
+        "source": "Finance",
+        "summary": "NEW YORK (AP) \u2014 Prices as of 7:30:00 PM Monday, November 30.Nikkei 225 (Yen) (CME)500 yen x Nikkei 225 YEN futures price."
+      },
+      {
         "title": "3 Japanese Exporter Stocks Facing A Stronger Yen Including Fanuc Stock",
         "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-exporter-stocks-facing-121052823.html?.tsrc=rss",
         "time_published": "2026-11-30 12:10",
         "source": "Finance",
         "summary": "Japanese exporters suddenly sit in a very different world. A likely Bank of Japan rate hike, a firmer yen and moderating but persistent inflation could all reshape how foreign revenue translates back into yen, affecting both costs and competitiveness. That shift creates potential openings as well as"
-      },
-      {
-        "title": "BC-Nikkei 225 Futures",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-210014486.html?.tsrc=rss",
-        "time_published": "2026-11-29 21:00",
-        "source": "Finance",
-        "summary": "NEW YORK (AP) \u2014 Prices as of 4:00:00 PM Sunday, November 29.Nikkei 225 (Yen) (CME)500 yen x Nikkei 225 YEN futures price."
       },
       {
         "title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason",
@@ -166,16 +173,66 @@ window.NEWS_DATA = {
         "time_published": "2026-11-27 02:16",
         "source": "Finance",
         "summary": "Japanese inflation picking up speed again has pushed the Bank of Japan back into the spotlight, and that shift in policy thinking is starting to redraw the map for local consumer staples. Higher rates and a stronger yen can reshuffle winners and losers, yet everyday goods still sit close to the fron"
-      },
-      {
-        "title": "Why Japan's Higher Yields No Longer Support the Yen",
-        "url": "https://www.trefis.com/stock/spx/articles/629174/why-japans-higher-yields-no-longer-support-the-yen/2026-11-26?.tsrc=rss",
-        "time_published": "2026-11-26 12:45",
-        "source": "Trefis",
-        "summary": "For questions about this article or underlying research, email help@trefis.com."
       }
     ],
-    "xauusd": [],
+    "xauusd": [
+      {
+        "title": "Nalunaq Mountain Grab Sampling Returns High Gold Grades",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/nalunaq-mountain-grab-sampling-returns-070000641.html?.tsrc=rss",
+        "time_published": "2026-12-01 07:00",
+        "source": "Finance",
+        "summary": "Reykjav\u00edk, Dec. 01, 2026 (GLOBE NEWSWIRE) -- Amaroq Ltd.(\u201cAmaroq\u201d or the \u201cCompany\u201d) Nalunaq Mountain Grab Sampling Returns High Gold Grades High grades of up to 382 g/t Au and an average grade of 50.9 g/t Au from close spaced programme&2027 grade-control drilling is well advanced 1 December 2026 \u2013 A"
+      },
+      {
+        "title": "Lion One and Majestic Gold Corp. Strike Strategic Joint Venture on the Tuvatu Gold Project",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/lion-one-majestic-gold-corp-012700205.html?.tsrc=rss",
+        "time_published": "2026-12-01 01:27",
+        "source": "Finance",
+        "summary": "NORTH VANCOUVER, British Columbia, Nov. 30, 2026 (GLOBE NEWSWIRE) -- Lion One Metals Limited (TSXV: LIO) (OTCQX: LOMLF) (\"Lion One\" or the \"Company\") and Majestic Gold Corp. (TSXV: MJS) (FSE: A0BK1D) (\"Majestic\") are pleased to jointly announce that they have entered into an agreement dated November"
+      },
+      {
+        "title": "Monument Reports First Quarter Fiscal 2027 Results",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/monument-reports-first-quarter-fiscal-003600344.html?.tsrc=rss",
+        "time_published": "2026-12-01 00:36",
+        "source": "Finance",
+        "summary": "Gross Revenue of US $33.7 Million and Cash Cost of US $1,297/OzVANCOUVER, British Columbia, Nov. 30, 2026 (GLOBE NEWSWIRE) -- Monument Mining Limited (TSX-V: MMY and FSE: D7Q1) \u201cMonument\u201d or the \u201cCompany\u201d today announced its financial results for the three months ended September 30, 2026 (\u201cQ1 FY 202"
+      },
+      {
+        "title": "Gold Is One of the Worst-Performing Major Assets of 2026. One CNBC Trader Says Now Is the Time to Buy It",
+        "url": "https://247wallst.com/investing/2026/11/30/gold-is-one-of-the-worst-performing-major-assets-of-2026-one-cnbc-trader-says-now-is-the-time-to-buy-it/?.tsrc=rss",
+        "time_published": "2026-11-30 20:15",
+        "source": "247wallst",
+        "summary": "Gold was supposed to be the retiree's insurance policy, yet 2026 has treated it like a casualty. A CNBC trader argues the market misreads why it's falling, and the Fed's Dec. 9 decision could test his theory."
+      },
+      {
+        "title": "Moving your 401(k) into a gold IRA: What to know in December 2026",
+        "url": "https://nypost.com/business/401k-to-gold-ira-rollover-guide/?.tsrc=rss",
+        "time_published": "2026-11-30 20:13",
+        "source": "Nypost",
+        "summary": "Learn how to roll over your 401(k) to a gold IRA for added security. Discover simple steps and key pitfalls to avoid."
+      },
+      {
+        "title": "Southern Cross Gold Congratulates Premier Jess Wilson and the Incoming Victorian Government",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/southern-cross-gold-congratulates-premier-200700344.html?.tsrc=rss",
+        "time_published": "2026-11-30 20:07",
+        "source": "Finance",
+        "summary": "Gold built Victoria. Mining, and a rebuilt supply chain from mine to prime, can help build it againVancouver, British Columbia and Melbourne, Australia--(Newsfile Corp. - November 30, 2026) - Southern Cross Gold Consolidated Ltd (TSX: SXGC) (ASX: SX2) (OTCQX: SXGCF) (FSE: MV3) (\"SXGC\", \"SX2\" or the"
+      },
+      {
+        "title": "BC-Gold-Silver",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014812.html?.tsrc=rss",
+        "time_published": "2026-11-30 20:00",
+        "source": "Finance",
+        "summary": "NEW YORK (AP) \u2014 Futures trading on the NY Merc Monday:Open High Low Settle Chg.'s open int 372,532 down 12,981  SILVER  5,000 troy oz."
+      },
+      {
+        "title": "PPX Intersects High-Grade Gold and Silver at Callanquitas, with 6.76 g/t Au, 475.6 g/t Ag over 1.9 m and 1665 g/t Ag over 1.50m",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/ppx-intersects-high-grade-gold-190000399.html?.tsrc=rss",
+        "time_published": "2026-11-30 19:00",
+        "source": "Finance",
+        "summary": "TORONTO, ON / ACCESS Newswire / November 30, 2026 / (TSXV:PPX)(BVL:PPX) (the \"Company\" or \"PPX\"),is pleased to announce the results from underground diamond drilling at the Callanquitas Mine, carried out in coordination with Proyectos la Patagonia SAC (PLP), our mining partner. The drilling program"
+      }
+    ],
     "xagusd": [
       {
         "title": "The iShares Silver Trust Is Down 65% From Its High. Has It Become a Bargain Buy?",
@@ -243,13 +300,6 @@ window.NEWS_DATA = {
         "summary": "Buffett's will tells a trustee exactly where 90% of his widow's inheritance should go, and he names the fund company but not the ticker. Two S&P 500 ETFs fit his instructions, yet one quietly costs more every year."
       },
       {
-        "title": "SoFi\u2019s 500-Stock ETF Doesn\u2019t Weight Strictly by Size. SFY Tilts America\u2019s Biggest Companies Toward Growth",
-        "url": "https://247wallst.com/investing/etf/2026/11/27/sofis-500-stock-etf-doesnt-weight-strictly-by-size-sfy-tilts-americas-biggest-companies-toward-growth/?.tsrc=rss",
-        "time_published": "2026-11-27 15:32",
-        "source": "247wallst",
-        "summary": "Two funds each hold 500 of the largest US companies, yet one quietly bets on growth and charges less to own it. After a rough stretch for tech, the gap between them is getting hard to ignore."
-      },
-      {
         "title": "Can Qualcomm Keep Paying More Than It Brings In?",
         "url": "https://www.trefis.com/stock/qcom/articles/629728/can-qualcomm-keep-paying-more-than-it-brings-in/2026-11-30?.tsrc=rss",
         "time_published": "2026-11-30 15:11",
@@ -278,18 +328,25 @@ window.NEWS_DATA = {
         "summary": "Most retirees credit JEPI with pioneering covered call income, but an older rival has quietly paid monthly since 2014. How does it compare on fees, yield, and returns, and why does almost nobody know its name?"
       },
       {
-        "title": "Costco Just Paid Another Special Dividend. Here\u2019s What a $1,000 Investment 20 Years Ago Would Be Worth",
-        "url": "https://247wallst.com/investing/2026/11/30/costco-just-paid-another-special-dividend-heres-what-a-1000-investment-20-years-ago-would-be-worth/?.tsrc=rss",
-        "time_published": "2026-11-30 18:47",
-        "source": "247wallst",
-        "summary": "Costco's thin markups and membership fees have fueled two decades of outperformance, yet the stock now carries a valuation that leaves little room for error. Can the next 20 years deliver anything close to the last?"
+        "title": "S&P 500, Nasdaq Gain As AI Trade Steams Ahead, But Drop For Second Straight Month  \u2014 ANT, NVDA, HOOD, BE In Focus",
+        "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-gain-as-ai-trade-steams-ahead-but-drop-for-second-straight-month-ant-nvda-hood-be-in-focus/cNR4HyoR98L?.tsrc=rss",
+        "time_published": "2026-11-30 23:49",
+        "source": "Stocktwits",
+        "summary": "The S&P 500, Nasdaq and Dow Jones stock indices ended November in the red in a month in which all three benchmarks fell into correction territory."
       },
       {
-        "title": "Bill Ackman Sees \u201cBull Run\u201d To End 2026, As Stocks Look \u201cPretty Cheap.\u201d His Fund Had Over $6 Billion In These 3 Tech Stocks",
-        "url": "https://247wallst.com/investing/2026/11/30/bill-ackman-sees-bull-run-to-end-2026-as-stocks-look-pretty-cheap-his-fund-had-over-6-billion-in-these-3-tech-stocks/?.tsrc=rss",
-        "time_published": "2026-11-30 16:03",
-        "source": "247wallst",
-        "summary": "Bill Ackman bets a Fed rate hike will clear the way for hedge funds to buy the dip, even as he warned a week earlier of a coming mistake. Pershing Square's biggest tech positions show where his money sat."
+        "title": "Tom Lee Sees Potential for S&P500 to Hit 8,900 in 2027\u2014But How Reliable Are His Calls?",
+        "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63730572/tom-lee-2027-stock-market-forecast?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+        "time_published": "2026-11-30 22:00",
+        "source": "Benzinga",
+        "summary": "Fundstrat co-founder Tom Lee predicts the recent stock market sell-off is nearing its end and 2027 could deliver S&P 500 gains of 20%. Lee\u2019s annual outlook, published Monday, sets a 2027 year-end target of 8,900, approximately 22% above Friday\u2019s close..."
+      },
+      {
+        "title": "U.S. Stock Futures Build on Last Week\u2019s Tech Recovery; All Eyes on Huang\u2019s Congressional Hearings",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-build-last-214001540.html?.tsrc=rss",
+        "time_published": "2026-11-30 21:40",
+        "source": "Finance",
+        "summary": "U.S. stock futures rose Monday morning, building on last week\u2019s recovery in technology stocks. Investors await Nvidia (NVDA) CEO Jensen Huang\u2019s congressional hearings and Friday\u2019s November jobs report, two crucial aspects expected to shape sentiment this week. Huang will face multiple congressional"
       }
     ],
     "oil": [
@@ -350,5 +407,27 @@ window.NEWS_DATA = {
         "summary": "Energy stocks were leaning lower pre-bell Wednesday, with the State Street Energy Select Sector SPDR"
       }
     ]
-  }
+  },
+  "trump": [
+    {
+      "title": "World Liberty Financial crashes while project defends its loan",
+      "url": "https://finance.yahoo.com/video/world-liberty-financial-crashes-while-project-defends-its-loan-163140140.html?.tsrc=rss",
+      "time_published": "2026-11-30 16:31",
+      "source": "Finance",
+      "summary": "Scott Melker discusses the recent plunge experienced by the Trump family-backed World Liberty Financial token (WLFI33251-USD), leading to its stablecoin briefly decoupling from its US dollar peg. \"The Daily Wolf with Scott Melker\" airs every day at 12:00 p.m. Tune in for your daily dose of all thing",
+      "feeds": [
+        "DX-Y.NYB"
+      ]
+    },
+    {
+      "title": "Trump-backed World Liberty Financial token plunged 50% in weekend trading",
+      "url": "https://finance.yahoo.com/video/trump-backed-world-liberty-financial-token-plunged-50-in-weekend-trading-143823280.html?.tsrc=rss",
+      "time_published": "2026-11-30 14:38",
+      "source": "Finance",
+      "summary": "The Trump family-backed World Liberty Financial token (WLFI33251-USD) plunged 50% over the weekend, while its stablecoin briefly lost its pegging with the US dollar. The 8:30 Hosts Pras Subramanian, Jake Conley, and Julie Hyman discuss the latest crypto news.",
+      "feeds": [
+        "DX-Y.NYB"
+      ]
+    }
+  ]
 };

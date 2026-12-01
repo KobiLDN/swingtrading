@@ -1,27 +1,27 @@
 window.ANALYSIS_DATA_EURUSD = {
-  "generated": "2026-11-30T18:58:41Z",
+  "generated": "2026-12-01T08:14:54Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "EUR/USD",
   "slug": "eurusd",
-  "date": "2026-11-30",
-  "decision": "SELL",
+  "date": "2026-12-01",
+  "decision": "BUY",
   "confidence": "MEDIUM",
-  "entry": "1.08721",
-  "stop_loss": "1.09293",
-  "target_1": "1.08149",
-  "target_2": "1.07577",
-  "risk_reward": "1:1.97",
-  "score": "7/10",
-  "analysis": "The price action strongly confirms the EMA trend. The current price of 1.08721 is well below both the EMA 50 (1.1096) and EMA 200 (1.13459), with a gap of approximately 224 pips and 474 pips respectively. This wide separation, combined with the \"STRONG DOWNTREND\" designation, indicates sustained bearish momentum. The two consecutive Evening Star candlestick patterns (bearish reversal signals) further validate that sellers remain in control, with each new lower high being met with a lower close.\n\nRSI and MACD show strong confluence with the downtrend. The RSI at 28.66 is in oversold territory, which typically warns of potential exhaustion, but in a strong downtrend, oversold conditions can persist and even accelerate during capitulation phases. The MACD histogram is negative (-0.000085) with the line below the signal, confirming bearish momentum. There is no RSI divergence, meaning price and RSI are moving in sync without warning of a reversal. The lack of any triangle, flag, or double bottom patterns near current price suggests no consolidation or reversal structure is forming.\n\nThe best trade setup is a continuation sell targeting the next support zone. Key support levels are derived from the ATR (57 pips) projected downward: 1.08149 (1.08721 - 0.00572) and 1.07577 (1.08149 - 0.00572). Resistance above is at 1.09293 (current price + 1 ATR), which serves as a logical stop-loss level if price attempts a corrective bounce. The risk-reward ratio of approximately 1:1.97 favors the sell, as the distance to stop-loss (57 pips) is roughly half the distance to target 2 (114 pips). The signal score of 7/10 is maintained due to the oversold RSI caution, but the setup remains valid.",
-  "invalidation": "This setup is invalidated if price breaks and closes above 1.09293 (current price + 1 ATR), or if a bullish reversal candlestick pattern (e.g., Morning Star) appears on the next daily close.",
+  "entry": "1.09131",
+  "stop_loss": "1.08492",
+  "target_1": "1.09800",
+  "target_2": "1.10450",
+  "risk_reward": "1:1.9",
+  "score": "8/10 confirmed",
+  "analysis": "The EMA structure clearly indicates a strong downtrend, with price well below both the 50 EMA (1.11476) and 200 EMA (1.14134). However, the current price action does not fully confirm a continuation of this downtrend. The presence of a Hammer candlestick pattern within the last five candles suggests a potential bullish reversal at a local support zone, while the Evening Star pattern that preceded it indicates prior selling exhaustion. This mixed candlestick evidence, combined with a price that has stalled near 1.0913 after a sharp decline, points to a possible short-term bottom rather than aggressive new lows.\n\nNo clear triangle, flag, or double top/bottom patterns are immediately visible on the daily chart. However, the recent price action from the 1.08600 area (a prior swing low from late November) to the current 1.09131 level suggests a potential double-bottom formation in progress, with the Hammer acting as a second test of support. If price holds above 1.08600, this pattern could confirm a bullish reversal. The nearest resistance levels are at 1.09800 (recent swing high) and 1.10450 (intermediate resistance), with the 50 EMA at 1.11476 acting as a major overhead barrier.\n\nThe RSI at 33.57 is in neutral territory but near oversold, and the bullish RSI divergence (price making lower lows while RSI made higher lows) is a strong contrarian signal that often precedes trend reversals. The MACD remains bearish with the line below the signal line and a negative histogram, which typically aligns with the downtrend. However, the divergence between RSI and MACD creates a tension: RSI suggests exhaustion of selling pressure, while MACD still shows momentum to the downside. This divergence often resolves in favor of the RSI divergence, especially when combined with a bullish candlestick pattern. The signal score of 8/10 reflects this high-probability confluence of reversal signals despite the bearish MACD.\n\nThe single best trade setup is a counter-trend buy at current price, targeting a retracement toward the 50 EMA. The risk is defined by the recent swing low near 1.08600, with a stop placed just below at 1.08492 (allowing for ATR-based noise of 64 pips). The reward targets are conservative: T1 at 1.09800 (prior resistance) and T2 at 1.10450 (next resistance level), yielding a risk-reward ratio of approximately 1:1.9. This is a high-probability swing trade given the bullish divergence and hammer pattern, but it remains counter-trend, so position size should be reduced.",
+  "invalidation": "A daily close below 1.08492 (below the recent swing low and Hammer\u2019s low) would invalidate the bullish reversal setup and confirm a continuation of the downtrend.",
   "support_levels": [
-    1.08149,
-    1.07577,
-    1.07005
+    1.086,
+    1.08,
+    1.075
   ],
   "resistance_levels": [
-    1.09293,
-    1.09865,
-    1.10437
+    1.098,
+    1.1045,
+    1.11476
   ]
 };
