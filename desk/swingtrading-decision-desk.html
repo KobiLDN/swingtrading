@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>SwingTrading Decision Desk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
@@ -91,13 +92,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-12-01 · #30 fix built on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-12-01 · #30 on main, #31 logged · refreshed at the start of each session</div>
   </header>
 
   <section>
     <h2>Waiting on you <span class="count">1</span></h2>
     <div class="decisions">
-
       <!-- #31 NYT docs -->
       <article class="card">
         <div class="card-top"><h3 data-n="31">Docs still say the news back-test needs an NY Times key (#31)</h3><span class="tag">issue</span></div>
@@ -111,7 +111,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         </ul>
         <div class="answer" data-num="31"><span class="lbl">Your answer</span></div>
       </article>
-      <p style="color:var(--muted);font-size:14px;margin:0;">Nothing waiting right now. 🎉</p>
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -138,7 +137,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Forward test (#12)<br><span class="say">your "A — go ahead"; tested "all fine"</span></td><td>Live on main 1 Dec. First live run recorded today's calls and scored yesterday's.</td><td class="state done">done</td></tr>
         <tr><td>Back-test phase 2, news (#18)<br><span class="say">your "A — Guardian + NYT"</span></td><td>Script built: <code>Trading/backtest_news.py</code>. Run once with Guardian key in <code>.env</code> → <code>Trading/backtest-news.md</code> (done 1 Dec).</td><td class="state done">done</td></tr>
-        <tr><td>Same-day options filter (#30)<br><span class="say">your "A — skip within 7 days"</span></td><td>Fixed on dev 1 Dec. 15/15 tests pass. Needs push to main + one live run to verify.</td><td class="state wait">waiting push</td></tr>
+        <tr><td>Same-day options filter (#30)<br><span class="say">your "A — skip within 7 days"</span></td><td>On main 1 Dec (<code>1a94e63</code>). 15/15 tests pass. First seen live on the next price run.</td><td class="state wait">next run</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -150,7 +149,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>Push dev to main when you're ready (#30 fix and #18 script). Then run Update Prices to see the filtered options list live.</td><td>say "push"</td></tr>
+        <tr><td class="date">Next</td><td>#30 and #18 phase 2 are on main; the next price run shows the filtered options list. #31 card above (docs only).</td><td>your answer above</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -160,7 +159,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
-        <tr><td class="num">#30</td><td>Same-day options crowding the SPY list (you: "A — skip within 7 days")</td><td>Fixed on dev 1 Dec: contracts expiring within 7 calendar days are now skipped. 15/15 tests pass. Next live run will show only longer-dated positions.</td></tr>
+        <tr><td class="num">#30</td><td>Same-day options crowding the SPY list (you: "A — skip within 7 days")</td><td>On main 1 Dec: contracts expiring within 7 calendar days are now skipped. 15/15 tests pass. Next live run will show only longer-dated positions.</td></tr>
         <tr><td class="num">#29</td><td>Options card empty, CBOE refused the download (you: "A — try a browser identity")</td><td>Fixed and live 1 Dec: CBOE accepted the browser-style request. SPY 82 contracts flagged, USO 1, SLV 5. New card #30 about same-day contracts crowding the list.</td></tr>
         <tr><td class="num">live</td><td>Whole dev build to main (you: "all fine, OK for main" + "push", 1 Dec)</td><td>On main and run live 1 Dec. Update Prices started Generate AI Analysis by itself (#27). Checked on the live data below.</td></tr>
         <tr><td class="num">#25</td><td>Weekend candles in forex/gold data (you: "A — investigate, then drop them if confirmed")</td><td>Live: 106 weekend candles dropped per forex pair, 14 for gold. ATR now GBP/USD 73 pips (was 56), EUR/USD 64, USD/JPY 79, gold $101, as predicted.</td></tr>
@@ -385,3 +384,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   });
 })();
 </script>
+
+</body></html>
