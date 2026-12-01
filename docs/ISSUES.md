@@ -9,11 +9,10 @@ Numbers are shared with `docs/DECISIONS.md` and never reused. "GH #n" is the old
 
 ## Open
 
-### #30 — Options list dominated by same-day contracts
+### #30 — Options list dominated by same-day contracts (fixed on dev 2026-12-01)
 
 Found 2026-12-01 on the first working options run: 7 of SPY's top 10 flagged contracts expire that same day (e.g. 738 call, 559,417 traded vs 4,403 open). Same-day options are opened and closed within the session, so their volume is always many times open interest; they are not unusual, they crowd out the longer-dated trades the card is meant to show.
-Fix sketch: skip contracts expiring within 7 days (or 2 days, a lighter touch), so the list shows positions someone is holding.
-Waiting on: Desk card #30.
+**Fixed on dev 2026-12-01** (Kobi: "A — skip contracts expiring within 7 days"): `update_options.py` now skips any contract where `expiry <= today + 7 days`. 15/15 tests pass (2 new). Needs a push to main and one Update Prices run to verify on live CBOE data.
 
 ### #18 — Back-test last year: best times to buy and sell, and what news caused them
 

@@ -4,7 +4,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ---
 
-**Last active:** local session (Claude Sonnet 4.6), 2026-12-01 — #18 built: `Trading/backtest_news.py` queries Guardian + NYT for all 44 turns; needs two free API keys in .env to run
+**Last active:** local session (Claude Sonnet 4.6), 2026-12-01 — #30 fixed (skip 7-day expiry); #18 script built and run (Guardian key added); Desk v24; nothing waiting on Kobi except push to main
 **Branches:** `main` and `claude/friendly-dijkstra-lBUrd` are level at the release (plus bot data commits on main). Nothing waiting on dev.
 
 ## Just done
@@ -43,7 +43,8 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#18 phase 2 BUILT:** `Trading/backtest_news.py` queries Guardian API + NYT for all 44 turns. Needs `GUARDIAN_API_KEY` and `NYT_API_KEY` in `.env` (both free — links in the script header). Run `python Trading/backtest_news.py` → writes `Trading/backtest-news.md`.
+- **#30 BUILT on dev:** `update_options.py` now skips contracts expiring within 7 days. 15/15 tests pass. Needs push to main + one live Update Prices run to verify.
+- **#18 phase 2 BUILT and RUN:** `Trading/backtest_news.py` ran with Guardian key → `Trading/backtest-news.md` written. GBP/USD, EUR/USD, SPX, WTI have good coverage (10 headlines/turn). Gold, Silver, JPY are thin (Guardian business section coverage gap). NYT registrations closed — Guardian-only.
 - **#30** same-day SPY options crowd the options list (A: skip contracts expiring within 7 days)
 
 ## Known issues / notes

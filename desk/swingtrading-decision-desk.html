@@ -91,28 +91,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-12-01 · #18 script built — add API keys and run · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-12-01 · #30 fix built on dev · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">1</span></h2>
+    <h2>Waiting on you <span class="count">0</span></h2>
     <div class="decisions">
-
-      <!-- #30 same-day options -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="30">Options list is mostly same-day contracts (#30)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>The options card works now (#29 fixed): SPY 82 flagged, USO 1, SLV 5.</li>
-          <li>But 7 of SPY's top 10 expire the same day. Those are opened and closed within hours, so their volume always dwarfs open interest. They aren't unusual and they push the interesting longer-dated trades off the list.</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#30: A — skip contracts expiring within 7 days"><span class="k">A</span><span>Skip contracts expiring within 7 days.</span></li>
-          <li data-say="#30: B — skip contracts expiring within 2 days"><span class="k">B</span><span>Lighter: skip only those expiring within 2 days.</span></li>
-          <li data-say="#30: C — leave it as is"><span class="k">C</span><span>Leave it as is.</span></li>
-        </ul>
-        <div class="answer" data-num="30"><span class="lbl">Your answer</span></div>
-      </article>
-
+      <p style="color:var(--muted);font-size:14px;margin:0;">Nothing waiting right now. 🎉</p>
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -138,7 +123,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Forward test (#12)<br><span class="say">your "A — go ahead"; tested "all fine"</span></td><td>Live on main 1 Dec. First live run recorded today's calls and scored yesterday's.</td><td class="state done">done</td></tr>
-        <tr><td>Back-test phase 2, news (#18)<br><span class="say">your "A — Guardian + NYT"</span></td><td>Script built: <code>Trading/backtest_news.py</code>. Add <code>GUARDIAN_API_KEY</code> + <code>NYT_API_KEY</code> to <code>.env</code> (both free, links in script header), then run <code>python Trading/backtest_news.py</code> → <code>Trading/backtest-news.md</code>.</td><td class="state done">done</td></tr>
+        <tr><td>Back-test phase 2, news (#18)<br><span class="say">your "A — Guardian + NYT"</span></td><td>Script built: <code>Trading/backtest_news.py</code>. Run once with Guardian key in <code>.env</code> → <code>Trading/backtest-news.md</code> (done 1 Dec).</td><td class="state done">done</td></tr>
+        <tr><td>Same-day options filter (#30)<br><span class="say">your "A — skip within 7 days"</span></td><td>Fixed on dev 1 Dec. 15/15 tests pass. Needs push to main + one live run to verify.</td><td class="state wait">waiting push</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
@@ -150,7 +136,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>#18 phase 2 script ready — add keys and run. #30 same-day contracts filtering.</td><td>your answer above</td></tr>
+        <tr><td class="date">Next</td><td>Push dev to main when you're ready (#30 fix and #18 script). Then run Update Prices to see the filtered options list live.</td><td>say "push"</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -160,6 +146,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#30</td><td>Same-day options crowding the SPY list (you: "A — skip within 7 days")</td><td>Fixed on dev 1 Dec: contracts expiring within 7 calendar days are now skipped. 15/15 tests pass. Next live run will show only longer-dated positions.</td></tr>
         <tr><td class="num">#29</td><td>Options card empty, CBOE refused the download (you: "A — try a browser identity")</td><td>Fixed and live 1 Dec: CBOE accepted the browser-style request. SPY 82 contracts flagged, USO 1, SLV 5. New card #30 about same-day contracts crowding the list.</td></tr>
         <tr><td class="num">live</td><td>Whole dev build to main (you: "all fine, OK for main" + "push", 1 Dec)</td><td>On main and run live 1 Dec. Update Prices started Generate AI Analysis by itself (#27). Checked on the live data below.</td></tr>
         <tr><td class="num">#25</td><td>Weekend candles in forex/gold data (you: "A — investigate, then drop them if confirmed")</td><td>Live: 106 weekend candles dropped per forex pair, 14 for gold. ATR now GBP/USD 73 pips (was 56), EUR/USD 64, USD/JPY 79, gold $101, as predicted.</td></tr>

@@ -9,6 +9,10 @@ Attribution is noted inline as *(session, model, date if different from the sect
 
 ## [Unreleased]
 
+### Fixed
+- **Same-day SPY options crowd the list (#30)** — `update_options.py` now skips contracts where `expiry ≤ today + 7 calendar days`. Constant `EXPIRY_SKIP_DAYS = 7`; exposed in the `rule` block of `options-data.js`. 15/15 tests pass (2 new: within-7-days skipped, 8-days-out kept). Will take effect on the next live Update Prices run. *(local session, Claude Sonnet 4.6, 2026-12-01)*
+  `update_options.py`, `Trading/test_options.py`
+
 ### Research
 - **Back-test phase 2: news annotation script (#18)** — `Trading/backtest_news.py` queries The Guardian API (business section) and NY Times Article Search for each of the 44 turning points from phase 1, in a 7-day-before to 3-day-after window, using asset-specific keyword queries. Writes `Trading/backtest-news.md`. Requires `GUARDIAN_API_KEY` and `NYT_API_KEY` in `.env` (both free; Guardian: open-platform.theguardian.com/access/, NYT: developer.nytimes.com/get-started). Full run takes ~5 min (NYT rate limit: 10 req/min). Prior to this: surveyed 8 candidates — GDELT, NewsAPI, Polygon, Tiingo, FMP all ruled out or unconfirmed; Guardian + NYT chosen (year+ history, free, keyword+date search). *(local session, Claude Sonnet 4.6, 2026-12-01)*
   `Trading/backtest_news.py`

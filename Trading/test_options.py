@@ -66,6 +66,16 @@ class Scan(unittest.TestCase):
         s, f = u.scan(payload(opt('SPY261127C00700000', 9000, 10, last=5.0)), 1_000_000, TODAY)
         self.assertEqual(f, [])
 
+    def test_within_7_days_skipped(self):
+        # TODAY = 2026-11-30; Dec 7 is exactly 7 days away → skip (#30)
+        s, f = u.scan(payload(opt('SPY261207C00700000', 2000, 100, last=10.0)), 1_000_000, TODAY)
+        self.assertEqual(f, [])
+
+    def test_8_days_out_kept(self):
+        # Dec 8 is 8 days away → keep
+        s, f = u.scan(payload(opt('SPY261208C00700000', 2000, 100, last=10.0)), 1_000_000, TODAY)
+        self.assertEqual(len(f), 1)
+
     def test_uses_mid_when_no_last_trade(self):
         # mid (2.0 + 2.4) / 2 = 2.2; 1,000 x 2.2 x 100 = $220,000
         s, f = u.scan(payload(opt('USO261218C00080000', 1000, 100, last=0, bid=2.0, ask=2.4)), 100_000, TODAY)

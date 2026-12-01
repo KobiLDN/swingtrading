@@ -26,7 +26,7 @@ import re
 import sys
 import json
 import requests
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf-8-sig'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -48,9 +48,10 @@ HEADERS = {
     'Origin': 'https://www.cboe.com',
 }
 
-VOL_OI_RATIO = 3
-MIN_VOLUME   = 500
-TOP_N        = 10
+VOL_OI_RATIO     = 3
+MIN_VOLUME        = 500
+TOP_N             = 10
+EXPIRY_SKIP_DAYS  = 7   # skip contracts expiring within this many calendar days (#30)
 TICKERS = {
     # ticker: (dashboard asset slug, minimum premium in USD)
     'SPY': ('spx',    1_000_000),
@@ -98,7 +99,9 @@ def scan(payload, min_premium, today=None):
     """Return (summary, flagged) from one CBOE payload."""
     data = payload.get('data') or {}
     options = data.get('options') or []
-    today = today or datetime.now(timezone.utc).date().isoformat()
+    today_dt = (date.fromisoformat(today) if today else datetime.now(timezone.utc).date())
+    today = today_dt.isoformat()
+    min_expiry = (today_dt + timedelta(days=EXPIRY_SKIP_DAYS)).isoformat()
     flagged = []
     for o in options:
         c = parse_occ(o.get('option'))
@@ -108,6 +111,8 @@ def scan(payload, min_premium, today=None):
         if not c or px is None or vol < MIN_VOLUME:
             continue
         if c['expiry'] < today:
+            continue
+        if c['expiry'] <= min_expiry:   # skip same-week / near-expiry contracts (#30)
             continue
         if oi > 0 and vol <= VOL_OI_RATIO * oi:
             continue
@@ -160,7 +165,8 @@ def main():
     payload = {
         'generated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'source':    'CBOE delayed quotes (previous session totals)',
-        'rule':      {'vol_oi_ratio': VOL_OI_RATIO, 'min_volume': MIN_VOLUME},
+        'rule':      {'vol_oi_ratio': VOL_OI_RATIO, 'min_volume': MIN_VOLUME,
+                      'expiry_skip_days': EXPIRY_SKIP_DAYS},
         'tickers':   out,
     }
     with open(OUTPUT_JS, 'w', encoding='utf-8') as f:
