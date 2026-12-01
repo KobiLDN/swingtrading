@@ -40,7 +40,7 @@ The last active session fills this in before ending. The next session reads it f
 ## Waiting on Kobi
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
-- **#18** back-test phase 2, news (A: local session researches a news source)
+- **#18 phase 2 → LOCAL SESSION:** Kobi answered "A — research a news source for phase 2 (local session)" (Desk, 1 Dec). Cloud did not claim the Desk thread so you can. Task: find a free year-back source of dated financial headlines, check coverage/limits/terms, put options on the Desk. Phase 1 report: `Trading/backtest-turns.md`
 - **Push to main**: Kobi OK'd on the Desk; needs "push" in chat (safety check)
 
 ## Known issues / notes

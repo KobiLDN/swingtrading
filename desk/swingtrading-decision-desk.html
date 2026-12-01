@@ -91,7 +91,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-11-30 · back-test phase 1 (#18) on dev · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-12-01 · #18 phase 2 handed to the local session · refreshed at the start of each session</div>
   </header>
 
   <section>
@@ -100,12 +100,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
       <!-- #18 Back-test phase 2 -->
       <article class="card">
-        <div class="card-top"><h3 data-n="18">Back-test phase 1 is done; go on to the news phase? (#18)</h3><span class="tag">issue</span></div>
+        <div class="card-top"><h3 data-n="18">Back-test phase 2: local session to research a news source (#18)</h3><span class="tag">issue</span></div>
         <p>Phase 1 is on the dev branch: <a href="https://github.com/KobiLDN/swingtrading/blob/claude/friendly-dijkstra-lBUrd/Trading/backtest-turns.md" target="_blank">read the report</a>. It marks each asset's big turning points since February and checks whether the dashboard's own score flagged them.</p>
         <ul class="items">
           <li><b>Result:</b> 35 of 44 turns had a matching signal nearby (80%). But the same signals on random days would "catch" about 69%, because signals are frequent and the window is wide. So on this data the score doesn't clearly see turns coming.</li>
           <li>Oil looked best: 9 of 11 against 63% by chance. 96 of 158 signals had no turn nearby.</li>
           <li>Data is under a year (Feb–Nov; USD/JPY only since Aug), rebuilt from saved price files.</li>
+          <li><b>Your answer (1 Dec): A — the local session researches a year-back news source.</b> Handed over; the cloud session can't reach news sites. The thread is left for the local session to claim.</li>
           <li>Phase 2 would add the news around each turn, citing real headlines. It needs a year-back news source, which I haven't found or checked; my network blocks most sites, so the local session may need to research it.</li>
         </ul>
         <ul class="opts">

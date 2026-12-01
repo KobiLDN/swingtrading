@@ -46,7 +46,7 @@ Points to settle before building:
 Sketch: phase 1, prices only (turning points and signal timing, all six assets). Phase 2, news around each turning point with cited headlines.
 **Phase 1 built on dev 2026-11-30** (Kobi: "A — prices-only phase first, news later"): `Trading/backtest_turns.py` → `Trading/backtest-turns.md`. 35 of 44 turning points had a matching signal within 10 days before / 5 after, but random signal dates catch ~69%, so the score doesn't clearly time turns on this data (Feb–Nov 2026; oil is the best case). Data is under a year because only 100 candles are stored per file; the 400-candle fetch keeps close/ATR only.
 Phase 2 (news around each turn) needs a year-back news source, not yet researched.
-Waiting on: Desk card #18 (phase 2).
+Kobi (2026-12-01): "A — research a news source for phase 2 (local session)". **For the local session:** find a free source of dated financial headlines going back a year (check coverage, limits, terms), report options on the Desk; the Desk thread is unclaimed for you. Phase 1 code: `Trading/backtest_turns.py`.
 
 ### #26 — Next week's economic calendar never loads (accepted; card says so, on dev)
 
