@@ -1,7 +1,7 @@
 # Last AI Analysis — USD/JPY
 
-**Date:** 2026-12-01
-**Generated:** 2026-12-01T08:14:59Z
+**Date:** 2026-12-02
+**Generated:** 2026-12-01T21:24:34Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -12,33 +12,32 @@
 |-------|-------|
 | **Decision** | BUY |
 | **Confidence** | MEDIUM |
-| **Entry** | 159.779 |
-| **Stop Loss** | 158.850 |
-| **Target 1** | 160.570 |
-| **Target 2** | 161.350 |
-| **Risk/Reward** | 1:1.9 |
-| **Score** | 7/10 |
-| **Support** | 159.0, 158.662, 158.139 |
-| **Resistance** | 160.25, 161.0, 161.8 |
+| **Entry** | 160.863 |
+| **Stop Loss** | 159.750 |
+| **Target 1** | 162.000 |
+| **Target 2** | 163.200 |
+| **Risk/Reward** | 1:1.5 |
+| **Score** | 6/10 |
+| **Support** | 160.0, 159.5, 158.79 |
+| **Resistance** | 161.5, 162.8, 164.0 |
 
 ---
 
 ## Analysis
 
-The trend is strongly confirmed. Price at 159.779 is well above both the EMA 50 (158.662) and EMA 200 (158.139), with the EMAs in a bullish alignment (50 above 200). The recent candlestick patterns—Bullish Engulfing, Morning Star, and another Bullish Engulfing within the last five candles—indicate strong buying momentum and a rejection of lower prices, reinforcing the uptrend. No bearish reversal patterns like double tops or head-and-shoulders are evident; instead, the sequence suggests a continuation pattern, possibly a bullish flag or pennant forming after a sharp move higher.
+The trend is confirmed as a strong uptrend, with price at 160.863 well above both the EMA 50 (158.79) and EMA 200 (158.182). The EMA alignment is bullish, and the recent price action shows a series of bullish candlestick patterns (Bullish Engulfing, Morning Star) that suggest buying pressure has resumed after a brief pullback. The Hanging Man pattern from earlier in the sequence is a warning, but it has been invalidated by subsequent bullish candles, reinforcing the uptrend continuation.
 
-Key support levels are clustered near the EMA 50 at 158.662 and the psychological 159.00 area, with the EMA 200 at 158.139 as deeper support. Resistance is likely at 160.250 (prior swing high) and 161.000 (round number), with 161.800 as a longer-term target. The RSI at 59.02 is neutral, leaving room for further upside without being overbought, while the MACD is bullish with the line above the signal and a positive histogram, confirming momentum. The lack of RSI divergence supports trend continuation.
+No clear triangle, flag, or double top/bottom patterns are evident on the daily chart. However, the cluster of bullish reversal patterns over the last five candles implies a potential flag-like consolidation breakout. Key support near 160.000 (psychological round number) and 159.500 (prior swing low) provide a safety net, while resistance at 161.500 (recent high) and 162.800 (next major level) offer logical targets.
 
-The single best trade setup is a long entry at current price, given the confluence of strong trend, bullish candlestick patterns, and supportive momentum indicators. The risk-reward is favorable, with a stop loss placed below the recent swing low near 158.850 (just under the EMA 50) to allow for normal volatility, targeting 160.570 (prior resistance) and 161.350 (extension). The initial signal score of 5/10 is revised upward to 7/10 due to the strong candlestick confirmation and trend alignment, though caution is warranted as the RSI is not yet overbought.
+RSI at 66.26 is neutral and not overbought, leaving room for further upside. MACD is bullish with the line above the signal line and a positive histogram, confirming momentum aligns with the trend. There is no RSI divergence to warn of exhaustion. The confluence of bullish MACD, neutral RSI, and strong EMA structure supports a buy bias, though the signal score of 4/10 suggests some caution due to the Hanging Man pattern and recent volatility.
 
-RISK ASSESSMENT:
-The primary risk is a false breakout or a pullback to test the EMA 50, especially given the recent Doji and Hanging Man candles that preceded the bullish patterns. However, the subsequent Bullish Engulfing and Morning Star patterns suggest those were temporary pauses. A break below 158.850 would invalidate the bullish setup and could signal a deeper correction. Position sizing should account for the ATR of 79 pips, meaning a 1% stop loss is reasonable for a swing trade.
+The best trade setup is a buy at current price with a stop below the 159.750 area (just under the EMA 50 and recent support). Targets are set at 162.000 (prior resistance) and 163.200 (extension of the uptrend). The risk-reward ratio is approximately 1:1.5, which is acceptable for a swing trade. I have revised the score to 6/10 because the bullish candlestick patterns and MACD confirmation outweigh the earlier Hanging Man concern, though the neutral RSI prevents a higher confidence level.
 
 ---
 
 ## Invalidation
 
-A daily close below 158.850 (below the EMA 50 and recent swing low) would invalidate the bullish setup and suggest a trend reversal or deeper correction.
+A daily close below 159.500 would break key support and the EMA 50, invalidating the bullish setup.
 
 ---
 

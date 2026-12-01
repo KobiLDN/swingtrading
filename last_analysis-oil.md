@@ -1,7 +1,7 @@
 # Last AI Analysis — USO
 
-**Date:** 2026-11-30
-**Generated:** 2026-12-01T08:15:20Z
+**Date:** 2026-12-01
+**Generated:** 2026-12-01T21:24:53Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -17,27 +17,25 @@
 | **Target 1** | N/A |
 | **Target 2** | N/A |
 | **Risk/Reward** | N/A |
-| **Score** | 5/10 confirmed |
-| **Support** | 133.0, 128.77, 125.0 |
-| **Resistance** | 145.62, 150.0, 155.0 |
+| **Score** | 5/10 |
+| **Support** | 138.5, 128.87, 125.0 |
+| **Resistance** | 145.54, 150.0, 155.0 |
 
 ---
 
 ## Analysis
 
-The trend is currently NEUTRAL, with price at 137.47 trading below the EMA 50 (145.62) but above the EMA 200 (128.77). This creates a no-man’s-land where the short-term bias is bearish (price below the faster EMA) but the longer-term structure remains bullish (price above the slower EMA). The EMA 50 is sloping downward, which suggests weakening momentum, but the EMA 200 is still rising, providing a potential floor. Price action does not confirm a clear trend — the recent Morning Star candlestick pattern suggests a potential bullish reversal, but it was immediately followed by a Bearish Engulfing pattern, indicating strong intra-bar indecision and rejection of higher prices. This conflicting signal pair keeps the overall picture ambiguous.
+The EMA structure shows price trading below the 50-period EMA (145.54) but well above the 200-period EMA (128.87), creating a neutral-to-bearish short-term bias within a longer-term uptrend. The price action does not confirm a clear trend direction — it is stuck between the two key moving averages, and the recent candlestick patterns (Morning Star followed by Bearish Engulfing) indicate conflicting momentum. This choppiness is consistent with the neutral RSI (49.07) and the absence of any RSI divergence.  
 
-No clear chart patterns such as triangles, flags, or double tops/bottoms are evident on the daily timeframe near current price. The price is simply oscillating in a wide range between the two key EMAs. The nearest support is the EMA 200 at 128.77, which has acted as a reliable floor in prior pullbacks. The nearest resistance is the EMA 50 at 145.62, which has capped rallies recently. A potential descending channel or bear flag could be forming if price continues to make lower highs from the 150 area, but it is not yet confirmed.
+The MACD is bullish (line above signal, positive histogram), which offers a slight upward bias, but this is not yet confirmed by price breaking above the 50 EMA. No clear chart patterns like triangles, flags, or double tops/bottoms are evident on the daily timeframe. The nearest support is the 200 EMA at 128.87, with a psychological round number at 138.50 as intermediate support. Resistance is the 50 EMA at 145.54, followed by the 150.00 round number.  
 
-RSI at 40.91 is neutral and slightly bearish, but not oversold — no divergence is present. MACD is bearish with the line below the signal line and a negative histogram, confirming downward momentum. However, the RSI is not yet confirming extreme bearishness, and the MACD histogram is not accelerating sharply lower. There is no strong confluence between RSI and MACD to support a decisive sell, nor any bullish divergence to support a buy. The signal score of 5/10 correctly reflects this lack of conviction.
-
-Given the conflicting candlestick signals, neutral trend, and mixed oscillator readings, the single best trade setup is to wait. A short entry would require a confirmed breakdown below the EMA 200 (128.77) with volume, while a long entry would need a decisive close above the EMA 50 (145.62) and a bullish MACD crossover. Until one of these conditions is met, the risk of whipsaw is high. The ATR of 4.89 points means any stop-loss would need to be wide, further reducing the risk/reward appeal at current levels.
+Given the mixed signals — neutral RSI, conflicting candlestick patterns, price below the 50 EMA, but a bullish MACD — the risk/reward is unclear. Entering now would require guessing whether the MACD bullishness will push price through the 50 EMA or if the Bearish Engulfing pattern will drive a retest of lower support. The signal score of 5/10 reflects this ambiguity.
 
 ---
 
 ## Invalidation
 
-This wait setup is invalidated if price closes decisively above 145.62 (triggering a bullish trend resumption) or below 128.77 (triggering a bearish breakdown), at which point a directional trade would become actionable.
+A decisive daily close above 145.54 (50 EMA) would turn the setup bullish, while a close below 138.50 would confirm bearish momentum and likely lead to a test of the 200 EMA.
 
 ---
 

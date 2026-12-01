@@ -1,7 +1,7 @@
 # Last AI Analysis — SPY
 
-**Date:** 2026-11-30
-**Generated:** 2026-12-01T08:15:09Z
+**Date:** 2026-12-01
+**Generated:** 2026-12-01T21:24:45Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -12,34 +12,32 @@
 |-------|-------|
 | **Decision** | BUY |
 | **Confidence** | MEDIUM |
-| **Entry** | 732.92 |
-| **Stop Loss** | 718.13 |
-| **Target 1** | 748.48 |
+| **Entry** | 739.16 |
+| **Stop Loss** | 725.00 |
+| **Target 1** | 748.00 |
 | **Target 2** | 755.00 |
-| **Risk/Reward** | 1.8 |
+| **Risk/Reward** | 1:1.5 |
 | **Score** | 6/10 |
-| **Support** | 725.0, 718.13, 710.0 |
-| **Resistance** | 748.48, 755.0, 765.0 |
+| **Support** | 733.3, 725.0, 715.0 |
+| **Resistance** | 748.11, 755.0, 765.0 |
 
 ---
 
 ## Analysis
 
-The price at 732.92 is trading just below the EMA 200 (733.24), which acts as a critical pivot. While the EMA 50 (748.48) remains above price, confirming a bearish bias, the EMA 200 is nearly flat and has been tested multiple times. The appearance of a Morning Star and Hammer candlestick patterns within the last five candles suggests a potential bullish reversal from oversold conditions, especially given that price has been declining from the 748 area. This price action does not fully confirm the bearish EMA trend; instead, it shows a stall and possible bounce at the long-term moving average.
+The trend is currently labeled NEUTRAL, with price at 739.16 sitting between the EMA 50 (748.11) and EMA 200 (733.30). Price action does not yet confirm a bullish EMA trend, as the price remains below the 50 EMA. However, the proximity to the 200 EMA (733.30) and the presence of a Morning Star and Hammer candlestick patterns over the last five sessions suggest a potential reversal from the lower end of the range. These patterns indicate buying pressure after a decline, which aligns with a possible bounce off the 200 EMA support.
 
-No clear triangle, flag, or double top/bottom pattern is evident on the daily chart from the data provided. However, the price action near the EMA 200 combined with the bullish candlestick patterns implies a potential double-bottom-like structure if price holds above the recent swing low near 718.13 (the ATR-based stop level). The nearest support below current price is the 725.00 psychological level, followed by the 718.13 area (recent low minus ATR), and then 710.00.
+No clear triangles, flags, or double tops/bottoms are immediately inferable from the given data alone. However, the price is currently testing the 200 EMA as support, which often acts as a major dynamic floor in a neutral-to-bullish longer-term context. The area around 733.30 is a critical support zone, and a bounce here could form a higher low within a broader consolidation range. Resistance is clearly defined by the 50 EMA at 748.11, followed by the recent swing high near 755.
 
-RSI at 47.0 is neutral, not oversold, but it has room to rise before becoming overbought. The MACD is bearish with the line below the signal line and a negative histogram, which typically argues against buying. However, the histogram is only slightly negative (-0.215), and the MACD lines are converging, suggesting weakening bearish momentum. The bullish candlestick patterns provide a contrarian signal that may precede a MACD crossover. The confluence is mixed: RSI neutral, MACD bearish but flattening, and price at a key moving average with reversal patterns.
+The RSI at 49.62 is neutral, showing no divergence, but it is not oversold, which means there is room for upside without being overbought. The MACD is bullish, with the line above the signal line and a positive histogram (+1.12). This provides a constructive divergence from the neutral RSI, suggesting early bullish momentum. The confluence of a bullish MACD and a potential support bounce at the 200 EMA strengthens the case for a long entry, despite the neutral RSI.
 
-The single best trade setup is a speculative long entry at current price (732.92) with a tight stop below the recent swing low and ATR buffer. The target is the EMA 50 at 748.48, offering a reasonable risk-reward if the reversal materializes. The signal score is revised up to 6/10 due to the strong candlestick confirmation and proximity to the EMA 200, despite the bearish MACD.
-
-RISK ASSESSMENT: The primary risk is that the bearish trend resumes, breaking below the EMA 200 and the 718.13 stop level. The MACD bearish alignment and price below the EMA 50 are significant headwinds. Position size should be reduced to account for the mixed technical picture.
+The single best trade setup here is a long entry at current price (739.16) with a stop below the 200 EMA and recent low around 725.00. The target is the 50 EMA at 748.11 (T1) and then the 755 area (T2). The risk-reward is approximately 1:1.5, which is acceptable. The signal score is revised upward to 6/10 due to the combination of a bullish MACD, a hammer/morning star pattern, and price testing a key moving average support, offset by the neutral RSI and price still below the 50 EMA.
 
 ---
 
 ## Invalidation
 
-N/A
+A daily close below 733.30 (the 200 EMA) would invalidate the bullish setup and signal further downside.
 
 ---
 

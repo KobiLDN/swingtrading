@@ -1,7 +1,7 @@
 # Last AI Analysis — EUR/USD
 
-**Date:** 2026-12-01
-**Generated:** 2026-12-01T08:14:54Z
+**Date:** 2026-12-02
+**Generated:** 2026-12-01T21:24:31Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,34 +10,34 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | BUY |
+| **Decision** | SELL |
 | **Confidence** | MEDIUM |
-| **Entry** | 1.09131 |
-| **Stop Loss** | 1.08492 |
-| **Target 1** | 1.09800 |
-| **Target 2** | 1.10450 |
-| **Risk/Reward** | 1:1.9 |
-| **Score** | 8/10 confirmed |
-| **Support** | 1.086, 1.08, 1.075 |
-| **Resistance** | 1.098, 1.1045, 1.11476 |
+| **Entry** | 1.08569 |
+| **Stop Loss** | 1.09200 |
+| **Target 1** | 1.07900 |
+| **Target 2** | 1.07250 |
+| **Risk/Reward** | 1:1.5 |
+| **Score** | 6/10 |
+| **Support** | 1.079, 1.0725, 1.065 |
+| **Resistance** | 1.092, 1.1, 1.11342 |
 
 ---
 
 ## Analysis
 
-The EMA structure clearly indicates a strong downtrend, with price well below both the 50 EMA (1.11476) and 200 EMA (1.14134). However, the current price action does not fully confirm a continuation of this downtrend. The presence of a Hammer candlestick pattern within the last five candles suggests a potential bullish reversal at a local support zone, while the Evening Star pattern that preceded it indicates prior selling exhaustion. This mixed candlestick evidence, combined with a price that has stalled near 1.0913 after a sharp decline, points to a possible short-term bottom rather than aggressive new lows.
+The trend confirmation is unequivocal: price at 1.08569 is well below both the EMA 50 (1.11342) and EMA 200 (1.14063), with a "STRONG DOWNTREND" designation. The Evening Star candlestick pattern over the last five sessions reinforces bearish momentum, indicating a potential continuation lower after a brief pause. No bullish reversal patterns (e.g., hammer, morning star) are present, so price action aligns squarely with the EMA bearish alignment.
 
-No clear triangle, flag, or double top/bottom patterns are immediately visible on the daily chart. However, the recent price action from the 1.08600 area (a prior swing low from late November) to the current 1.09131 level suggests a potential double-bottom formation in progress, with the Hammer acting as a second test of support. If price holds above 1.08600, this pattern could confirm a bullish reversal. The nearest resistance levels are at 1.09800 (recent swing high) and 1.10450 (intermediate resistance), with the 50 EMA at 1.11476 acting as a major overhead barrier.
+No additional chart patterns like triangles, flags, or double tops/bottoms are explicitly inferable from the given data, but the persistent lower highs and lower lows characteristic of a downtrend are implied by the price being far below the EMAs. Key resistance is the recent swing high near 1.09200 (a logical stop-loss level), with further resistance at 1.10000 and the EMA 50 at 1.11342. Support is projected at 1.07900 (prior low), then 1.07250, and 1.06500.
 
-The RSI at 33.57 is in neutral territory but near oversold, and the bullish RSI divergence (price making lower lows while RSI made higher lows) is a strong contrarian signal that often precedes trend reversals. The MACD remains bearish with the line below the signal line and a negative histogram, which typically aligns with the downtrend. However, the divergence between RSI and MACD creates a tension: RSI suggests exhaustion of selling pressure, while MACD still shows momentum to the downside. This divergence often resolves in favor of the RSI divergence, especially when combined with a bullish candlestick pattern. The signal score of 8/10 reflects this high-probability confluence of reversal signals despite the bearish MACD.
+RSI at 27.6 (oversold) and MACD bearish (line below signal, negative histogram) present a divergence in conviction: RSI warns of potential exhaustion, but MACD confirms ongoing downside momentum. The lack of RSI divergence means no hidden bullish signal; oversold conditions alone are not a buy trigger in a strong downtrend. The Evening Star pattern adds bearish confluence, but the oversold RSI caps confidence at MEDIUM, as a snap-back rally is possible.
 
-The single best trade setup is a counter-trend buy at current price, targeting a retracement toward the 50 EMA. The risk is defined by the recent swing low near 1.08600, with a stop placed just below at 1.08492 (allowing for ATR-based noise of 64 pips). The reward targets are conservative: T1 at 1.09800 (prior resistance) and T2 at 1.10450 (next resistance level), yielding a risk-reward ratio of approximately 1:1.9. This is a high-probability swing trade given the bullish divergence and hammer pattern, but it remains counter-trend, so position size should be reduced.
+The single best trade setup is a continuation sell at current price, targeting the next support zone. The risk-reward is calculated using a stop above the recent resistance (1.09200) and targets at 1.07900 (T1) and 1.07250 (T2), yielding a 1:1.5 ratio to T2. This is a counter-trend fade for aggressive traders, but given the strong downtrend and pattern confirmation, it favors a short bias with tight risk management.
 
 ---
 
 ## Invalidation
 
-A daily close below 1.08492 (below the recent swing low and Hammer’s low) would invalidate the bullish reversal setup and confirm a continuation of the downtrend.
+A daily close above 1.09200 (the recent swing high and stop-loss level) would invalidate the bearish setup, signaling a potential trend reversal or consolidation.
 
 ---
 

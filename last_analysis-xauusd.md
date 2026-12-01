@@ -1,7 +1,7 @@
 # Last AI Analysis — XAU/USD
 
-**Date:** 2026-12-01
-**Generated:** 2026-12-01T08:15:04Z
+**Date:** 2026-12-02
+**Generated:** 2026-12-01T21:24:38Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,34 +10,34 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | SELL |
-| **Confidence** | MEDIUM |
-| **Entry** | 3642.88 |
-| **Stop Loss** | 3743.90 |
-| **Target 1** | 3541.86 |
-| **Target 2** | 3440.84 |
-| **Risk/Reward** | 1:1 |
-| **Score** | 6/10 |
-| **Support** | 3541.86, 3440.84, 3340.0 |
-| **Resistance** | 3743.9, 3845.0, 3941.2 |
+| **Decision** | WAIT |
+| **Confidence** | LOW |
+| **Entry** | N/A |
+| **Stop Loss** | N/A |
+| **Target 1** | N/A |
+| **Target 2** | N/A |
+| **Risk/Reward** | N/A |
+| **Score** | 5/10 |
+| **Support** | 3510.65, 3400.0, 3300.0 |
+| **Resistance** | 3700.0, 3800.0, 3927.13 |
 
 ---
 
 ## Analysis
 
-The trend is unequivocally bearish. Price at 3642.88 is deeply below both the EMA 50 (3941.2) and EMA 200 (4190.42), confirming a strong downtrend. The EMA 50 is also below the EMA 200, forming a bearish death cross alignment. The price action supports this: despite recent bullish candlestick patterns (Bullish Engulfing, Morning Star), these appear to be counter-trend bounces within a larger decline, and the presence of a Hanging Man at the top of the recent bounce suggests selling pressure is re-emerging. The overall trend remains dominant.
+The trend is unequivocally bearish, with price at 3607.19 trading well below both the EMA 50 (3927.13) and EMA 200 (4185.01). This confirms a strong downtrend, and the price action aligns with the EMA structure—no bullish crossover or price reclaim of either moving average has occurred. However, the recent candlestick patterns (Bullish Engulfing and Morning Star) over the last five candles suggest a potential short-term reversal or at least a pause in selling momentum. These patterns are not yet confirmed by follow-through price action, as the current candle remains indecisive.
 
-No clear chart patterns like triangles, flags, or double tops/bottoms are immediately identifiable on the daily timeframe near current price. However, the recent price action from the 3440.84 low to the current level could be forming a short-term bear flag or a simple pullback within the downtrend. The key support level is the recent swing low near 3541.86, with a major psychological and structural support zone around 3440.84. Resistance is found at the recent high of the bounce near 3743.90, followed by the EMA 50 at 3941.2.
+No clear additional chart patterns (triangles, flags, double tops/bottoms) are evident on the daily timeframe near current price. The market appears to be in a corrective bounce within a larger downtrend, rather than forming a distinct reversal pattern. Key support levels below are 3510.65 (prior swing low) and psychological round numbers at 3400 and 3300. Resistance lies at 3700 (recent minor high), 3800 (round number), and the EMA 50 at 3927.13, which is a major overhead barrier.
 
-RSI at 38.43 is in neutral territory but leans bearish, not yet oversold, leaving room for further downside. MACD is bearish with the line below the signal and a negative histogram, confirming the downtrend momentum. There is no RSI divergence to suggest a reversal. The confluence of RSI and MACD aligns with the bearish trend, supporting a sell bias. The bullish candlestick patterns are a warning, but they are not strong enough to override the dominant technical structure.
+RSI at 36.32 is neutral but still in bearish territory (below 50), and MACD remains bearish with the line below the signal and a negative histogram. There is no RSI divergence to suggest weakening momentum. The bearish momentum indicators do not yet agree with the bullish candlestick patterns, creating a divergence between price structure and momentum. This lack of confluence—along with the strong downtrend—makes a counter-trend buy too risky, while selling into a potential bounce near support is also unattractive without confirmation of a breakdown below 3510.
 
-The single best trade setup is a sell on a retest of the current price or a minor bounce, targeting a break below the recent swing low. The signal score is revised to 6/10, reflecting the strong trend alignment but tempered by the recent bullish candlestick patterns that introduce some uncertainty. Risk management is critical given the high ATR of 101 points.
+The single best trade setup right now is to wait. The bullish candlestick patterns could lead to a short-term rally toward resistance (3700–3800), but the overwhelming bearish trend and lack of momentum confirmation argue against entering a buy. A sell setup would require price to fail at resistance and break below 3510, which has not yet occurred. Patience is warranted until either a clear bearish continuation signal (e.g., a bearish engulfing at resistance) or a confirmed trend reversal (e.g., price reclaiming EMA 50 with strong volume) emerges.
 
 ---
 
 ## Invalidation
 
-This setup is invalidated if price breaks and closes decisively above the 3743.90 resistance level, as that would signal a stronger counter-trend move and potential trend shift.
+This wait-and-see stance is invalidated if price breaks and closes above the EMA 50 (3927.13), which would shift the trend bias to neutral and potentially open a buy setup, or if price breaks and closes below 3510.65, confirming a continuation of the downtrend and offering a sell entry.
 
 ---
 
