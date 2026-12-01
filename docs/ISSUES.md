@@ -9,12 +9,6 @@ Numbers are shared with `docs/DECISIONS.md` and never reused. "GH #n" is the old
 
 ## Open
 
-### #31 — Docs still say the news back-test needs an NY Times key
-
-Found 2026-12-01: NY Times developer registrations are closed (the portal says it is "no longer accepting new account registrations", per Kobi), so #18 phase 2 ran Guardian-only. `Trading/backtest_news.py` already skips NYT when no key is set, but its header comment and the CHANGELOG entry say it *requires* `NYT_API_KEY` and give the sign-up link, so a future session would chase a dead portal. `HANDOFF.md` records the closure correctly.
-Fix sketch: say "Guardian only; NYT optional, registrations closed as of 1 Dec 2026" in the script header and CHANGELOG. Docs only.
-Waiting on: Desk card #31.
-
 ### #30 — Options list dominated by same-day contracts (fixed on dev 2026-12-01)
 
 Found 2026-12-01 on the first working options run: 7 of SPY's top 10 flagged contracts expire that same day (e.g. 738 call, 559,417 traded vs 4,403 open). Same-day options are opened and closed within the session, so their volume is always many times open interest; they are not unusual, they crowd out the longer-dated trades the card is meant to show.
@@ -40,6 +34,12 @@ Kobi (2026-12-01): "A — research a news source for phase 2 (local session)". *
 ---
 
 ## Done
+
+### #31 — Docs still say the news back-test needs an NY Times key
+
+Found 2026-12-01: NY Times developer registrations are closed (the portal says it is "no longer accepting new account registrations", per Kobi), so #18 phase 2 ran Guardian-only. `Trading/backtest_news.py` already skips NYT when no key is set, but its header comment and the CHANGELOG entry say it *requires* `NYT_API_KEY` and give the sign-up link, so a future session would chase a dead portal. `HANDOFF.md` records the closure correctly.
+Fix sketch: say "Guardian only; NYT optional, registrations closed as of 1 Dec 2026" in the script header and CHANGELOG. Docs only.
+**Done 2026-12-01** (Kobi: "A — update the docs to say Guardian only"): script header, missing-key message and CHANGELOG updated; NYT code kept as optional.
 
 ### #29 — Options card empty: CBOE refused the download (fixed, live 2026-12-01)
 

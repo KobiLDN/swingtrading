@@ -3,21 +3,25 @@
 backtest_news.py — Back-test phase 2 (#18).
 
 For each turning point from phase 1 (backtest-turns.md), fetches up to 10
-headlines from The Guardian and NY Times in a window of 7 days before to 3
-days after the turn date, using asset-specific keywords.
+headlines from The Guardian in a window of 7 days before to 3 days after the
+turn date, using asset-specific keywords.
+
+Guardian only in practice (#31): NY Times closed new developer registrations
+("no longer accepting new account registrations", seen 1 Dec 2026), so there is
+no NYT key. The NYT code is kept and runs only if NYT_API_KEY is ever set.
 
 Writes Trading/backtest-news.md.
 
 Setup — add to .env (never commit):
   GUARDIAN_API_KEY=your_key    # free: open-platform.theguardian.com/access/
-  NYT_API_KEY=your_key         # free: developer.nytimes.com/get-started
+  NYT_API_KEY=your_key         # optional; NYT sign-ups closed as of 1 Dec 2026
 
 Rate limits (free tier):
   Guardian: ~12 req/s, ~500/day
   NYT: 10 req/min, 4,000/day
 
-44 turning points × 2 sources = ~88 calls, dominated by NYT's 6 s delay,
-so the full run takes ~5 minutes.
+Guardian only: 44 calls, well under a minute. With an NYT key it would be
+~88 calls and ~5 minutes (NYT's 6 s delay).
 """
 
 from __future__ import annotations
@@ -207,7 +211,7 @@ def main() -> None:
             "No API keys found.\n"
             "Add to .env:\n"
             "  GUARDIAN_API_KEY=...   # free: open-platform.theguardian.com/access/\n"
-            "  NYT_API_KEY=...        # free: developer.nytimes.com/get-started\n"
+            "  (NYT_API_KEY optional: NYT sign-ups closed as of 1 Dec 2026)\n"
             "Then re-run."
         )
         return

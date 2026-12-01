@@ -92,25 +92,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-12-01 · #30 on main, #31 logged · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-12-01 · #31 done · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">1</span></h2>
+    <h2>Waiting on you <span class="count">0</span></h2>
     <div class="decisions">
-      <!-- #31 NYT docs -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="31">Docs still say the news back-test needs an NY Times key (#31)</h3><span class="tag">issue</span></div>
-        <ul class="items">
-          <li>NY Times has closed new developer sign-ups, so phase 2 ran on the Guardian only. The script already copes without an NYT key.</li>
-          <li>But the changelog and the script's own notes still say an NYT key is required and link the closed sign-up page.</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#31: A — update the docs to say Guardian only"><span class="k">A</span><span>Update the notes to say Guardian only (docs only).</span></li>
-          <li data-say="#31: B — leave it"><span class="k">B</span><span>Leave it.</span></li>
-        </ul>
-        <div class="answer" data-num="31"><span class="lbl">Your answer</span></div>
-      </article>
+      <p style="color:var(--muted);font-size:14px;margin:0;">Nothing waiting right now.</p>
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -149,7 +137,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
       <tbody>
         <tr><td class="date">After answers land</td><td>Build the approved cards above. Dev branch first; never push main without asking.</td><td>back on the Desk</td></tr>
-        <tr><td class="date">Next</td><td>#30 and #18 phase 2 are on main; the next price run shows the filtered options list. #31 card above (docs only).</td><td>your answer above</td></tr>
+        <tr><td class="date">Next</td><td>#30 and #18 phase 2 are on main; the next price run shows the filtered options list. #31 done.</td><td>your answer above</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -159,6 +147,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
       <tbody>
+        <tr><td class="num">#31</td><td>Docs said the news back-test needs an NY Times key (you: "A — update the docs to say Guardian only")</td><td>Done on the dev branch: the script notes and changelog now say Guardian only, since NY Times sign-ups are closed. NYT stays optional in the code.</td></tr>
         <tr><td class="num">#30</td><td>Same-day options crowding the SPY list (you: "A — skip within 7 days")</td><td>On main 1 Dec: contracts expiring within 7 calendar days are now skipped. 15/15 tests pass. Next live run will show only longer-dated positions.</td></tr>
         <tr><td class="num">#29</td><td>Options card empty, CBOE refused the download (you: "A — try a browser identity")</td><td>Fixed and live 1 Dec: CBOE accepted the browser-style request. SPY 82 contracts flagged, USO 1, SLV 5. New card #30 about same-day contracts crowding the list.</td></tr>
         <tr><td class="num">live</td><td>Whole dev build to main (you: "all fine, OK for main" + "push", 1 Dec)</td><td>On main and run live 1 Dec. Update Prices started Generate AI Analysis by itself (#27). Checked on the live data below.</td></tr>
