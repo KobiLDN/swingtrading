@@ -91,30 +91,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
     <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-12-01 · options card working (#29) · refreshed at the start of each session</div>
+    <div class="stamp">Updated 2026-12-01 · #18 claimed by local session · refreshed at the start of each session</div>
   </header>
 
   <section>
-    <h2>Waiting on you <span class="count">2</span></h2>
+    <h2>Waiting on you <span class="count">1</span></h2>
     <div class="decisions">
 
-      <!-- #18 Back-test phase 2 -->
-      <article class="card">
-        <div class="card-top"><h3 data-n="18">Back-test phase 2: local session to research a news source (#18)</h3><span class="tag">issue</span></div>
-        <p>Phase 1 is on the dev branch: <a href="https://github.com/KobiLDN/swingtrading/blob/claude/friendly-dijkstra-lBUrd/Trading/backtest-turns.md" target="_blank">read the report</a>. It marks each asset's big turning points since February and checks whether the dashboard's own score flagged them.</p>
-        <ul class="items">
-          <li><b>Result:</b> 35 of 44 turns had a matching signal nearby (80%). But the same signals on random days would "catch" about 69%, because signals are frequent and the window is wide. So on this data the score doesn't clearly see turns coming.</li>
-          <li>Oil looked best: 9 of 11 against 63% by chance. 96 of 158 signals had no turn nearby.</li>
-          <li>Data is under a year (Feb–Nov; USD/JPY only since Aug), rebuilt from saved price files.</li>
-          <li><b>Your answer (1 Dec): A — the local session researches a year-back news source.</b> Handed over; the cloud session can't reach news sites. The thread is left for the local session to claim.</li>
-          <li>Phase 2 would add the news around each turn, citing real headlines. It needs a year-back news source, which I haven't found or checked; my network blocks most sites, so the local session may need to research it.</li>
-        </ul>
-        <ul class="opts">
-          <li class="pick" data-say="#18: A — research a news source for phase 2 (local session)"><span class="k">A</span><span>Research a year-back news source first (local session), then decide.</span></li>
-          <li data-say="#18: B — stop at phase 1"><span class="k">B</span><span>Stop at phase 1.</span></li>
-        </ul>
-        <div class="answer" data-num="18"><span class="lbl">Your answer</span></div>
-      </article>
+      <!-- #18 card removed — claimed by local session, researching year-back news source -->
 
       <!-- #30 same-day options -->
       <article class="card">
@@ -156,7 +140,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         <tr><td>Trade log page (#7)<br><span class="say">your "A — dedicated page"</span></td><td>Tested: all fine. On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Baseline fixes #17B + LICENSE<br><span class="say">your "B — everything except LICENSE" + "yes go ahead"</span></td><td><code>VERSION</code> (0.8.0) + CHANGELOG headings + README troubleshooting + AGENTS.md 6-asset refresh + <code>LICENSE</code> (All Rights Reserved — KobiLDN). On main 2026-11-29.</td><td class="state done">done</td></tr>
         <tr><td>Forward test (#12)<br><span class="say">your "A — go ahead"; tested "all fine"</span></td><td>Live on main 1 Dec. First live run recorded today's calls and scored yesterday's.</td><td class="state done">done</td></tr>
-        <tr><td>Back-test phase 2, news (#18)<br><span class="say">your "A — local session researches"</span></td><td>Handed to the local session: find a year-back news source.</td><td class="state wait">local</td></tr>
+        <tr><td>Back-test phase 2, news (#18)<br><span class="say">your "A — local session researches"</span></td><td>Claimed by local session (1 Dec). Researching year-back dated headline sources.</td><td class="state busy">in progress</td></tr>
         <tr><td>SwingTrading session<br><span class="say">ongoing</span></td><td>After every change: tests, project notes, this page, then commit on your say-so.</td><td class="state idle">on call</td></tr>
       </tbody>
     </table></div>
