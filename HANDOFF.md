@@ -9,6 +9,7 @@ The last active session fills this in before ending. The next session reads it f
 
 ## Just done
 
+- **#29 options FIXED, live 1 Dec** (Kobi: "A", then "push"): CBOE accepts browser-style headers; SPY 82 flagged, USO 1, SLV 5. Logged #30 (same-day contracts dominate SPY list). The Desk/handoff follow-ups also reached main with this push (`0ba3639`)
 - **RELEASED to main 2026-12-01** (`d71d8ae`): #12 forward test, #13 Trump headlines, #15 heatmap, #16 options, #19 gold news, #20 pause, #21/#26/#28 calendar, #22 Jump-to, #24 calendar width, #25 weekend candles, #27 job chaining, #18 phase 1 report. Ran Update Prices by hand; **Generate AI Analysis started by itself** (#27 works). Live checks: weekend candles dropped (106 per forex pair, 14 gold); ATR GBP/USD 73 pips (was 56), gold $101 (was $75); history 262 days; calendar times UTC (NFP 13:30); gold news 17 headlines via `GC=F`; Trump list 2; forecasts recorded and scored. **Failed: CBOE options 403 for SPY/USO/SLV → #29**
 - **Fixed a docs slip:** the #25 commit had deleted the "## Done" heading and the #25 entry from `docs/ISSUES.md` (cut up to the next heading); restored. Lesson again: assert counts before and after any block cut
 - **#18 back-test phase 1 BUILT on dev** (cloud session, Kobi: "A — prices-only first"): `Trading/backtest_turns.py` → `Trading/backtest-turns.md`. 80% of turns had a signal nearby vs ~69% by chance: no clear edge. Phase 2 (news) needs a year-back source, not researched; Desk card #18 asks whether the local session should research it
@@ -43,7 +44,7 @@ The last active session fills this in before ending. The next session reads it f
 
 2 cards on the Decision Desk (https://claude.ai/artifact/VC44R45YUAiMGVPckeyBXq). Priority first:
 - **#18 phase 2 → LOCAL SESSION:** Kobi answered "A — research a news source for phase 2 (local session)" (Desk, 1 Dec). Cloud did not claim the Desk thread so you can. Task: find a free year-back source of dated financial headlines, check coverage/limits/terms, put options on the Desk. Phase 1 report: `Trading/backtest-turns.md`
-- **#29** CBOE options 403: browser-identity fix built on dev (1 Dec); needs "push" in chat, then one Update Prices run to test. If still 403, options B (other source) or C (hide card)
+- **#30** same-day SPY options crowd the options list (A: skip contracts expiring within 7 days)
 
 ## Known issues / notes
 
