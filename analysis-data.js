@@ -1,27 +1,27 @@
 window.ANALYSIS_DATA = {
-  "generated": "2026-12-01T08:14:48Z",
+  "generated": "2026-12-01T21:24:26Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "GBP/USD",
   "slug": "gbpusd",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "decision": "SELL",
   "confidence": "MEDIUM",
-  "entry": "1.30758",
-  "stop_loss": "1.31500",
-  "target_1": "1.30000",
-  "target_2": "1.29250",
-  "risk_reward": "1:1.5",
+  "entry": "1.3012",
+  "stop_loss": "1.3084",
+  "target_1": "1.2940",
+  "target_2": "1.2870",
+  "risk_reward": "1:1.8",
   "score": "6/10",
-  "analysis": "The pre-calculated indicators confirm a strong downtrend, with price at 1.30758 trading well below both the EMA 50 (1.32599) and EMA 200 (1.33652). The EMA alignment is bearish, and price action confirms the trend by consistently making lower highs and lower lows over the past several sessions. The recent Bearish Engulfing candlestick pattern reinforces selling pressure, while the Inverted Hammer suggests a brief intraday bounce attempt that failed to reverse the trend. No clear chart patterns like triangles or double tops/bottoms are evident, but the price is approaching the psychological support at 1.3000, which could act as a magnet for further downside.\n\nRSI at 37.73 is neutral but leaning bearish, not yet oversold, leaving room for further decline. MACD is bearish with the line below the signal and a negative histogram, confirming downside momentum. There is no RSI divergence, so the trend is intact without warning of a reversal. The confluence of RSI and MACD agrees with the downtrend, supporting a sell bias. The signal score of 5/10 is slightly conservative; given the strong trend and bearish candlestick confirmation, I revise it to 6/10.\n\nThe best trade setup is a short entry at current price with a stop loss above the nearest resistance at 1.3150 (recent swing high and round number). Targets are set at 1.3000 (psychological support) and 1.2925 (prior low from late November). The risk-reward ratio is approximately 1:1.5, which is acceptable for a swing trade in a strong trend. Risk is moderate due to the proximity of support, but the trend and momentum favor continuation.",
-  "invalidation": "N/A",
+  "analysis": "The price action strongly confirms the EMA trend. Price is trading well below both the 50 EMA (1.32479) and 200 EMA (1.33612), with a clear bearish alignment. The \u201cSTRONG DOWNTREND\u201d designation is validated by the persistent rejection of higher levels and the formation of lower highs. The recent Bearish Engulfing pattern reinforces selling pressure, while the Inverted Hammer suggests a brief intraday bounce attempt that failed to reverse the broader downtrend. No clear triangles, flags, or double tops/bottoms are evident, but the structure resembles a measured move lower with potential for continued downside.\n\nRSI at 31.77 is neutral but approaching oversold territory, which could limit immediate downside momentum. However, there is no bullish divergence, so the RSI does not yet signal a reversal. MACD remains bearish with the line below the signal and a negative histogram, confirming the downtrend. Both indicators agree with the trend, though RSI proximity to 30 warrants caution against aggressive short entries. The signal score of 5/10 reflects this tension between strong trend confirmation and near-term exhaustion risk.\n\nThe best trade setup is a continuation sell at current price (1.3012), targeting the next support zone near 1.2940 (prior swing low) and then 1.2870. A stop loss above the recent swing high at 1.3084 provides a reasonable buffer. The risk-reward ratio is favorable at 1:1.8 for the first target. The revised score of 6/10 reflects the strong trend alignment and candlestick confirmation, slightly offset by RSI neutrality and lack of divergence.",
+  "invalidation": "A daily close above 1.3084 would invalidate this setup, as it would break the immediate resistance and suggest a short-term reversal or consolidation.",
   "support_levels": [
-    1.3,
-    1.2925,
-    1.285
+    1.294,
+    1.287,
+    1.28
   ],
   "resistance_levels": [
+    1.3084,
     1.315,
-    1.326,
-    1.3365
+    1.3248
   ]
 };

@@ -1,7 +1,14 @@
 window.NEWS_DATA = {
-  "generated": "2026-12-01T08:15:20Z",
+  "generated": "2026-12-01T21:24:53Z",
   "assets": {
     "gbpusd": [
+      {
+        "title": "US Dollar Price Forecast: DXY Holds 104.09 Near 20-Month High as EUR/USD, GBP/USD Slip",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065000775.html?.tsrc=rss",
+        "time_published": "2026-12-01 06:50",
+        "source": "Finance",
+        "summary": "US dollar price forecast: DXY holds near a 20-month high above 104.09 before Friday\u2019s payrolls, as EUR/USD tests 1.0864 and GBP/USD stays below 1.3073."
+      },
       {
         "title": "US Dollar Price Forecast: DXY Eyes 104.40 Near 20-Month High as EUR/USD, GBP/USD Slip",
         "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065831433.html?.tsrc=rss",
@@ -50,16 +57,16 @@ window.NEWS_DATA = {
         "time_published": "2026-11-20 07:00",
         "source": "Finance",
         "summary": "US dollar price forecast: AI jitters and Fed hike bets put DXY on track for a fourth weekly gain as EUR/USD holds 1.0960 and GBP/USD tests 1.3080."
-      },
-      {
-        "title": "US Dollar Price Forecast: DXY Holds 103.76 as Fed Minutes Back Hikes, EUR/USD and GBP/USD Stay Weak",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-074500491.html?.tsrc=rss",
-        "time_published": "2026-11-19 07:45",
-        "source": "Finance",
-        "summary": "US dollar price forecast: Fed minutes back more hikes as DXY holds 103.76, EUR/USD stays below 1.0982 and GBP/USD sits under its 1.3154 pivot."
       }
     ],
     "eurusd": [
+      {
+        "title": "US Dollar Price Forecast: DXY Holds 104.09 Near 20-Month High as EUR/USD, GBP/USD Slip",
+        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065000775.html?.tsrc=rss",
+        "time_published": "2026-12-01 06:50",
+        "source": "Finance",
+        "summary": "US dollar price forecast: DXY holds near a 20-month high above 104.09 before Friday\u2019s payrolls, as EUR/USD tests 1.0864 and GBP/USD stays below 1.3073."
+      },
       {
         "title": "EUR/USD Weekly Forecast: Euro Stays Cooked as Hot PCE, Fed Hike Bets Keep 1.0886 in Sight",
         "url": "https://finance.yahoo.com/markets/currencies/articles/eur-usd-weekly-forecast-euro-070000087.html?.tsrc=rss",
@@ -108,22 +115,15 @@ window.NEWS_DATA = {
         "time_published": "2026-11-23 08:04",
         "source": "Finance",
         "summary": "EUR/USD weekly forecast: the euro trades near 1.1003 after holding 1.0955 support, and the bias stays bearish below 1.1138 as Fed hike bets support the dollar."
-      },
-      {
-        "title": "US Dollar Price Forecast: DXY Eases Below 103.98 as Half-Point Fed Bets Fade, EUR/USD and GBP/USD Steady",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-070000208.html?.tsrc=rss",
-        "time_published": "2026-11-23 07:00",
-        "source": "Finance",
-        "summary": "US dollar price forecast: DXY eases below its 103.98 pivot as a half-point Fed hike is priced out, while EUR/USD holds 1.0953 and GBP/USD tests 1.3126."
       }
     ],
     "usdjpy": [
       {
-        "title": "Dollar steady near 20-mth peak after strong Nov gains",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/asia-muted-dollar-steady-near-051441914.html?.tsrc=rss",
-        "time_published": "2026-12-01 05:14",
-        "source": "Finance",
-        "summary": "Investing.com-- The dollar steadied on Tuesday after logging strong gains in November as markets maintained their bets on an imminent hike in U.S. interest rates in the coming weeks."
+        "title": "Yen on the brink as Japan weighs December rate hike",
+        "url": "http://www.intellinews.com/yen-on-the-brink-as-japan-weighs-december-rate-hike-489777/?.tsrc=rss",
+        "time_published": "2026-12-01 14:22",
+        "source": "Intellinews",
+        "summary": "Bank of Japan Governor Kazuo Ueda has put a December rate rise on the table, with the yen a whisker from 160 per dollar, the level that last triggered intervention. Addressing business leaders in Nagoya on November 30, Ueda said the board would make policy decisions 'as appropriate' at each policy m"
       },
       {
         "title": "BC-Nikkei 225 Futures",
@@ -177,60 +177,60 @@ window.NEWS_DATA = {
     ],
     "xauusd": [
       {
-        "title": "Nalunaq Mountain Grab Sampling Returns High Gold Grades",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/nalunaq-mountain-grab-sampling-returns-070000641.html?.tsrc=rss",
-        "time_published": "2026-12-01 07:00",
+        "title": "Gold vs Bitcoin: which asset offers better value after the selloff",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/gold-vs-bitcoin-asset-offers-205448071.html?.tsrc=rss",
+        "time_published": "2026-12-01 20:54",
         "source": "Finance",
-        "summary": "Reykjav\u00edk, Dec. 01, 2026 (GLOBE NEWSWIRE) -- Amaroq Ltd.(\u201cAmaroq\u201d or the \u201cCompany\u201d) Nalunaq Mountain Grab Sampling Returns High Gold Grades High grades of up to 382 g/t Au and an average grade of 50.9 g/t Au from close spaced programme&2027 grade-control drilling is well advanced 1 December 2026 \u2013 A"
-      },
-      {
-        "title": "Lion One and Majestic Gold Corp. Strike Strategic Joint Venture on the Tuvatu Gold Project",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/lion-one-majestic-gold-corp-012700205.html?.tsrc=rss",
-        "time_published": "2026-12-01 01:27",
-        "source": "Finance",
-        "summary": "NORTH VANCOUVER, British Columbia, Nov. 30, 2026 (GLOBE NEWSWIRE) -- Lion One Metals Limited (TSXV: LIO) (OTCQX: LOMLF) (\"Lion One\" or the \"Company\") and Majestic Gold Corp. (TSXV: MJS) (FSE: A0BK1D) (\"Majestic\") are pleased to jointly announce that they have entered into an agreement dated November"
-      },
-      {
-        "title": "Monument Reports First Quarter Fiscal 2027 Results",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/monument-reports-first-quarter-fiscal-003600344.html?.tsrc=rss",
-        "time_published": "2026-12-01 00:36",
-        "source": "Finance",
-        "summary": "Gross Revenue of US $33.7 Million and Cash Cost of US $1,297/OzVANCOUVER, British Columbia, Nov. 30, 2026 (GLOBE NEWSWIRE) -- Monument Mining Limited (TSX-V: MMY and FSE: D7Q1) \u201cMonument\u201d or the \u201cCompany\u201d today announced its financial results for the three months ended September 30, 2026 (\u201cQ1 FY 202"
-      },
-      {
-        "title": "Gold Is One of the Worst-Performing Major Assets of 2026. One CNBC Trader Says Now Is the Time to Buy It",
-        "url": "https://247wallst.com/investing/2026/11/30/gold-is-one-of-the-worst-performing-major-assets-of-2026-one-cnbc-trader-says-now-is-the-time-to-buy-it/?.tsrc=rss",
-        "time_published": "2026-11-30 20:15",
-        "source": "247wallst",
-        "summary": "Gold was supposed to be the retiree's insurance policy, yet 2026 has treated it like a casualty. A CNBC trader argues the market misreads why it's falling, and the Fed's Dec. 9 decision could test his theory."
-      },
-      {
-        "title": "Moving your 401(k) into a gold IRA: What to know in December 2026",
-        "url": "https://nypost.com/business/401k-to-gold-ira-rollover-guide/?.tsrc=rss",
-        "time_published": "2026-11-30 20:13",
-        "source": "Nypost",
-        "summary": "Learn how to roll over your 401(k) to a gold IRA for added security. Discover simple steps and key pitfalls to avoid."
-      },
-      {
-        "title": "Southern Cross Gold Congratulates Premier Jess Wilson and the Incoming Victorian Government",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/southern-cross-gold-congratulates-premier-200700344.html?.tsrc=rss",
-        "time_published": "2026-11-30 20:07",
-        "source": "Finance",
-        "summary": "Gold built Victoria. Mining, and a rebuilt supply chain from mine to prime, can help build it againVancouver, British Columbia and Melbourne, Australia--(Newsfile Corp. - November 30, 2026) - Southern Cross Gold Consolidated Ltd (TSX: SXGC) (ASX: SX2) (OTCQX: SXGCF) (FSE: MV3) (\"SXGC\", \"SX2\" or the"
+        "summary": "Investing.com -- Neither looks cheap in a clean sense, but both have been sold hard. As of Dec 1, 2026, 3:22 PM EST, Gold Futures (GC) trades at $3,639.25. Bitcoin (BTC/USD) trades at $60,562."
       },
       {
         "title": "BC-Gold-Silver",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014812.html?.tsrc=rss",
-        "time_published": "2026-11-30 20:00",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013025.html?.tsrc=rss",
+        "time_published": "2026-12-01 20:00",
         "source": "Finance",
-        "summary": "NEW YORK (AP) \u2014 Futures trading on the NY Merc Monday:Open High Low Settle Chg.'s open int 372,532 down 12,981  SILVER  5,000 troy oz."
+        "summary": "NEW YORK (AP) \u2014 Futures trading on the NY Merc Tuesday:Open High Low Settle Chg.'s open int 359,551 down 5,951  SILVER  5,000 troy oz."
       },
       {
-        "title": "PPX Intersects High-Grade Gold and Silver at Callanquitas, with 6.76 g/t Au, 475.6 g/t Ag over 1.9 m and 1665 g/t Ag over 1.50m",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/ppx-intersects-high-grade-gold-190000399.html?.tsrc=rss",
-        "time_published": "2026-11-30 19:00",
+        "title": "Gold and Silver Prices Just Fell for a Third Straight Month",
+        "url": "https://247wallst.com/investing/2026/12/01/gold-and-silver-prices-just-fell-for-a-third-straight-month/?.tsrc=rss",
+        "time_published": "2026-12-01 19:22",
+        "source": "247wallst",
+        "summary": "Gold and silver have bled for three months, yet the streak itself may matter less than two forces tightening the screws on metals investors. One fund looks better positioned than the other heading into a pivotal Fed meeting."
+      },
+      {
+        "title": "Gold Posts a Third Straight Monthly Loss as a December Fed Hike Looms",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/gold-posts-third-straight-monthly-180000286.html?.tsrc=rss",
+        "time_published": "2026-12-01 18:00",
         "source": "Finance",
-        "summary": "TORONTO, ON / ACCESS Newswire / November 30, 2026 / (TSXV:PPX)(BVL:PPX) (the \"Company\" or \"PPX\"),is pleased to announce the results from underground diamond drilling at the Callanquitas Mine, carried out in coordination with Proyectos la Patagonia SAC (PLP), our mining partner. The drilling program"
+        "summary": "Gold ended November down 6.4%, its third straight monthly loss, as the dollar jumped and a December Fed hike looms, with the jobs report due Friday."
+      },
+      {
+        "title": "Uzbekistan\u2019s trade deficit widens 72% y/y to $15.4bn in Jan-Oct on sharp drop in gold exports",
+        "url": "http://www.intellinews.com/uzbekistan-s-trade-deficit-widens-72-y-y-to-15-4bn-in-jan-oct-on-sharp-drop-in-gold-exports-489924/?.tsrc=rss",
+        "time_published": "2026-12-01 17:36",
+        "source": "Intellinews",
+        "summary": "Uzbekistan\u2019s trade deficit widened 72% y/y to $15. 4bn in January to October from $8."
+      },
+      {
+        "title": "Gold and Silver Lose $310 Billion After Positive US Economic Data",
+        "url": "https://beincrypto.com/gold-silver-310-billion-wiped-out-us-data/?.tsrc=rss",
+        "time_published": "2026-12-01 16:25",
+        "source": "Beincrypto",
+        "summary": "Gold and silver lost $310 billion in 15 minutes after strong US data. Here is what triggered the sudden drop."
+      },
+      {
+        "title": "C3 Metals secures approvals to expand drilling at Khaleesi copper-gold project in Peru",
+        "url": "https://finance.yahoo.com/video/c3-metals-secures-approvals-expand-153527968.html?.tsrc=rss",
+        "time_published": "2026-12-01 15:35",
+        "source": "Finance",
+        "summary": "C3 Metals CEO Dan Symons joined Steve Darling from Proactive to discuss a major permitting milestone at the company's 100%-owned Khaleesi copper-gold project in southern Peru, where it has received all regulatory approvals required to begin exploration drilling across a significantly expanded area."
+      },
+      {
+        "title": "Gold\u2019s rebound: what the data says ahead of the December FOMC",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/gold-rebound-data-says-ahead-152114281.html?.tsrc=rss",
+        "time_published": "2026-12-01 15:21",
+        "source": "Finance",
+        "summary": "Investing.com -- Gold\u2019s near-term path has become increasingly tied to equities, raising questions about whether its recent recovery can hold as the Federal Reserve prepares to hike rates."
       }
     ],
     "xagusd": [
@@ -263,6 +263,13 @@ window.NEWS_DATA = {
         "summary": "Gold and silver have long attracted investors seeking protection against economic uncertainty, but these two popular ETFs offer different opportunities for those looking to own precious metals."
       },
       {
+        "title": "When Gold Slips, How Far Does Hecla Stock Fall?",
+        "url": "https://www.trefis.com/stock/hl/articles/630005/when-gold-slips-how-far-does-hecla-stock-fall/2026-12-01?.tsrc=rss",
+        "time_published": "2026-12-01 13:38",
+        "source": "Trefis",
+        "summary": "Hecla Mining stock closed at $12.28 on Monday, November 30, up 1.3%. Gold and silver slipped the same day: the SPDR Gold Shares fund (GLD) lost 0.7% and the iShares Silver Trust (SLV) lost 1.5%. That calm day came after a rough month. Hecla is still 20.3% below its November 9 close, even after climb"
+      },
+      {
         "title": "Is It Time To Buy Silver? This Put Strategy In Options Trading Counts On A Limited Decline",
         "url": "https://finance.yahoo.com/m/c5c70838-878f-3f77-9d1c-fd3bba9e4da7/is-it-time-to-buy-silver%3F.html?.tsrc=rss",
         "time_published": "2026-11-23 18:34",
@@ -282,74 +289,74 @@ window.NEWS_DATA = {
         "time_published": "2026-10-30 17:10",
         "source": "Stocktwits",
         "summary": "Spot gold was down 3% while spot silver dropped below $50 an ounce for the first time since November 2025."
-      },
-      {
-        "title": "Silver and Gold May Have Bottomed. Wheaton Precious Metals Poised to Shine.",
-        "url": "https://finance.yahoo.com/m/98fa16f0-dc1c-344c-b8e0-7ea45a88c86b/silver-and-gold-may-have.html?.tsrc=rss",
-        "time_published": "2026-11-30 17:20",
-        "source": "Finance",
-        "summary": "Wheaton\u2019s streaming business gives it exposure to rising gold and silver prices. The stock\u2019s chart points to a potential breakout above $145.38."
       }
     ],
     "spx": [
       {
-        "title": "Warren Buffett Told His Trustee to Put 90% of His Wife\u2019s Inheritance in One S&P 500 Fund and Named Vanguard. On $500,000, VOO Costs $150 a Year and SPY Costs $472.50",
-        "url": "https://247wallst.com/investing/etf/2026/11/28/warren-buffett-told-his-trustee-to-put-90-of-his-wifes-inheritance-in-one-sp-500-fund-and-named-vanguard-on-500000-voo-costs-150-a-year-and-spy-costs-472-50/?.tsrc=rss",
-        "time_published": "2026-11-28 17:23",
-        "source": "247wallst",
-        "summary": "Buffett's will tells a trustee exactly where 90% of his widow's inheritance should go, and he names the fund company but not the ticker. Two S&P 500 ETFs fit his instructions, yet one quietly costs more every year."
-      },
-      {
-        "title": "Can Qualcomm Keep Paying More Than It Brings In?",
-        "url": "https://www.trefis.com/stock/qcom/articles/629728/can-qualcomm-keep-paying-more-than-it-brings-in/2026-11-30?.tsrc=rss",
-        "time_published": "2026-11-30 15:11",
+        "title": "JEPI Lagged 17 Rebounds; Income Didn't Close The Gap",
+        "url": "https://www.trefis.com/stock/spy/articles/629979/jepi-lagged-17-rebounds-income-didn-t-close-the-gap/2026-12-01?.tsrc=rss",
+        "time_published": "2026-12-01 11:07",
         "source": "Trefis",
-        "summary": "Today's big story: Will The Nasdaq Jump Before Dec 31."
+        "summary": "The JPMorgan Equity Premium Income ETF (JEPI) paid its monthly check again in November, and many retirees hold it for exactly that. Then the market bounced hard in the five sessions from the Friday, Nov 20 close to the Monday, Nov 30 close. Over that stretch the SPDR S&P 500 ETF (SPY) rose 6.2%. JEP"
       },
       {
-        "title": "4 Utility Dividend Stocks That Lagged in 2026 Still Pay Dependable Passive Income",
-        "url": "https://247wallst.com/investing/2026/11/30/4-utility-dividend-stocks-that-lagged-in-2026-still-pay-dependable-passive-income/?.tsrc=rss",
-        "time_published": "2026-11-30 14:56",
-        "source": "247wallst",
-        "summary": "Four utilities trailed the market this year, and three of them spend more on construction than their operations earn. So how does the dividend get paid, and which of these payers actually stands on solid ground?"
+        "title": "This Overlooked ETF Is Outperforming the Market in 2026. Here's Why I'm Doubling Down.",
+        "url": "https://www.fool.com/investing/2026/12/01/overlooked-etf-outperforming-market-2026-why-im-doubling-down/?.tsrc=rss",
+        "time_published": "2026-12-01 20:20",
+        "source": "Fool",
+        "summary": "The average stock in the S&P 500 is finally beating the giants. Here is what that does and does not tell you about owning an equal-weight fund."
       },
       {
-        "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Monday as Tech Stocks Extend Recovery",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140850790.html?.tsrc=rss",
-        "time_published": "2026-11-30 14:08",
+        "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Tuesday as Investors Return to Semiconductor, AI Stocks",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-141453228.html?.tsrc=rss",
+        "time_published": "2026-12-01 14:14",
         "source": "Finance",
-        "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was up 0.3% and the actively trad"
+        "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was up 0.6% and the actively trad"
       },
       {
-        "title": "This Covered Call ETF Has Been Paying Income Since 2014, Six Years Before JEPI Existed",
-        "url": "https://247wallst.com/investing/etf/2026/11/30/this-covered-call-etf-has-been-paying-income-since-2014-six-years-before-jepi-existed/?.tsrc=rss",
-        "time_published": "2026-11-30 13:43",
+        "title": "4 Well Known Grocery Brands Quietly Paying Investors Steady Passive Income Dividends",
+        "url": "https://247wallst.com/investing/2026/12/01/4-well-known-grocery-brands-quietly-paying-investors-steady-passive-income-dividends/?.tsrc=rss",
+        "time_published": "2026-12-01 13:24",
         "source": "247wallst",
-        "summary": "Most retirees credit JEPI with pioneering covered call income, but an older rival has quietly paid monthly since 2014. How does it compare on fees, yield, and returns, and why does almost nobody know its name?"
+        "summary": "While the S&P 500 climbs, four pantry staples sit in the red and their yields keep swelling. Two of these boards have already made a move that tells income investors more than any percentage can."
       },
       {
-        "title": "S&P 500, Nasdaq Gain As AI Trade Steams Ahead, But Drop For Second Straight Month  \u2014 ANT, NVDA, HOOD, BE In Focus",
-        "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-gain-as-ai-trade-steams-ahead-but-drop-for-second-straight-month-ant-nvda-hood-be-in-focus/cNR4HyoR98L?.tsrc=rss",
-        "time_published": "2026-11-30 23:49",
-        "source": "Stocktwits",
-        "summary": "The S&P 500, Nasdaq and Dow Jones stock indices ended November in the red in a month in which all three benchmarks fell into correction territory."
+        "title": "Why Anthropic Stock's Low May Still Be Ahead",
+        "url": "https://www.trefis.com/stock/ant/articles/629976/why-anthropic-stock-s-low-may-still-be-ahead/2026-12-01?.tsrc=rss",
+        "time_published": "2026-12-01 11:09",
+        "source": "Trefis",
+        "summary": "Anthropic stock closed at $106.45 on Monday, up 15.9% in a single day. The SPDR S&P 500 ETF rose 0.63%. It was only the seventh trading day since Anthropic's IPO, and the close was its highest yet. For anyone who owns the shares or is thinking of buying, the useful question is not how high a new lis"
       },
       {
-        "title": "Tom Lee Sees Potential for S&P500 to Hit 8,900 in 2027\u2014But How Reliable Are His Calls?",
-        "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63730572/tom-lee-2027-stock-market-forecast?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
-        "time_published": "2026-11-30 22:00",
-        "source": "Benzinga",
-        "summary": "Fundstrat co-founder Tom Lee predicts the recent stock market sell-off is nearing its end and 2027 could deliver S&P 500 gains of 20%. Lee\u2019s annual outlook, published Monday, sets a 2027 year-end target of 8,900, approximately 22% above Friday\u2019s close..."
+        "title": "Two 62-Year-Olds Will Retire With $800,000 Each. One Will Collect About $2,100 a Month and the Other More Than Twice That. Three Funds Explain the Gap",
+        "url": "https://247wallst.com/personal-finance/2026/12/01/two-62-year-olds-will-retire-with-800000-each-one-will-collect-about-2100-a-month-and-the-other-more-than-twice-that-three-funds-explain-the-gap/?.tsrc=rss",
+        "time_published": "2026-12-01 20:33",
+        "source": "247wallst",
+        "summary": "Same age, same $800,000, wildly different first deposits. The bigger check comes with hidden costs that quietly eat at growth, taxes, and purchasing power, and the smaller one has a surprising way of fighting back over time."
       },
       {
-        "title": "U.S. Stock Futures Build on Last Week\u2019s Tech Recovery; All Eyes on Huang\u2019s Congressional Hearings",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-build-last-214001540.html?.tsrc=rss",
-        "time_published": "2026-11-30 21:40",
-        "source": "Finance",
-        "summary": "U.S. stock futures rose Monday morning, building on last week\u2019s recovery in technology stocks. Investors await Nvidia (NVDA) CEO Jensen Huang\u2019s congressional hearings and Friday\u2019s November jobs report, two crucial aspects expected to shape sentiment this week. Huang will face multiple congressional"
+        "title": "Morgan Stanley\u2019s Mike Wilson Says the Stock Market Correction Is Over",
+        "url": "https://247wallst.com/investing/2026/12/01/morgan-stanleys-mike-wilson-says-the-stock-market-correction-is-over/?.tsrc=rss",
+        "time_published": "2026-12-01 20:02",
+        "source": "247wallst",
+        "summary": "After the S&P 500's ugliest November in years, Morgan Stanley's top strategist spotted three capitulation signals and loaded a buy list with battered chip and power stocks. A looming Fed decision could still test his conviction."
+      },
+      {
+        "title": "How Much Of The S&P 500's Gain Is AI?",
+        "url": "https://www.trefis.com/stock/spy/articles/629988/how-much-of-the-s-p-500-s-gain-is-ai/2026-12-01?.tsrc=rss",
+        "time_published": "2026-12-01 18:50",
+        "source": "Trefis",
+        "summary": "ChatGPT launched on Wednesday, Nov 30, 2022, and the S&P 500 closed that day at 4,080.11. Four years later, on Monday, Nov 30, 2026, it closed at 7,344.73. That is a rise of 80.0%, and anyone who owns an S&P 500 index fund has shared in it. The question is how much of that gain came from a handful o"
       }
     ],
     "oil": [
+      {
+        "title": "Sector Update: Energy Stocks Advance Pre-Bell Tuesday",
+        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-advance-pre-142322980.html?.tsrc=rss",
+        "time_published": "2026-12-01 14:23",
+        "source": "Finance",
+        "summary": "Energy stocks were advancing pre-bell Tuesday, with the State Street Energy Select Sector SPDR ETF ("
+      },
       {
         "title": "Sector Update: Energy Stocks Advance Premarket Friday",
         "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-advance-premarket-142412429.html?.tsrc=rss",
@@ -387,8 +394,8 @@ window.NEWS_DATA = {
       },
       {
         "title": "Exchange-Traded Funds, US Equities Rise After Midday",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-us-equities-182717670.html?.tsrc=rss",
-        "time_published": "2026-11-30 18:27",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-us-equities-181159593.html?.tsrc=rss",
+        "time_published": "2026-12-01 18:11",
         "source": "Finance",
         "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV rose. Actively traded I"
       },
@@ -398,17 +405,20 @@ window.NEWS_DATA = {
         "time_published": "2026-11-30 14:25",
         "source": "Finance",
         "summary": "Energy stocks were edging higher pre-bell Monday, with the State Street Energy Select Sector SPDR ET"
-      },
-      {
-        "title": "Sector Update: Energy Stocks Lean Lower Pre-Bell Wednesday",
-        "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-lean-lower-142158117.html?.tsrc=rss",
-        "time_published": "2026-11-25 14:21",
-        "source": "Finance",
-        "summary": "Energy stocks were leaning lower pre-bell Wednesday, with the State Street Energy Select Sector SPDR"
       }
     ]
   },
   "trump": [
+    {
+      "title": "Oil Price Surges 5% as Trump Shuts Down Another Iran Deal Prospect",
+      "url": "https://beincrypto.com/oil-surge-trump-iran-deal/?.tsrc=rss",
+      "time_published": "2026-12-01 19:17",
+      "source": "Beincrypto",
+      "summary": "Oil extended a 5% rally after Trump said the US no longer wants an Iran deal, undoing November's bet on Hormuz peace.",
+      "feeds": [
+        "CL=F"
+      ]
+    },
     {
       "title": "World Liberty Financial crashes while project defends its loan",
       "url": "https://finance.yahoo.com/video/world-liberty-financial-crashes-while-project-defends-its-loan-163140140.html?.tsrc=rss",
