@@ -1,21 +1,21 @@
 window.PRICES_DATA_OIL = {
   "symbol": "USO",
   "slug": "oil",
-  "generated": "2026-12-01T21:24:01Z",
-  "date": "2026-12-01",
-  "price": 143.57,
-  "atr": 5.07,
+  "generated": "2026-12-03T05:32:05Z",
+  "date": "2026-12-02",
+  "price": 145.46,
+  "atr": 4.93,
   "atr_pips": 5,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
   "ema50": 145.54,
-  "ema200": 128.87,
-  "rsi": 49.07,
-  "macd_line": -3.799539,
-  "macd_signal": -3.996834,
-  "macd_hist": 0.197294,
+  "ema200": 129.06,
+  "rsi": 51.31,
+  "macd_line": -3.112558,
+  "macd_signal": -3.820298,
+  "macd_hist": 0.70774,
   "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
@@ -30,18 +30,17 @@ window.PRICES_DATA_OIL = {
       "name": "Bearish Engulfing",
       "signal": "STRONG BEARISH",
       "strength": 4
+    },
+    {
+      "date": "2026-12-02",
+      "name": "Doji",
+      "signal": "INDECISION",
+      "strength": 2
     }
   ],
-  "score": 5,
-  "verdict": "WATCH",
+  "score": 4,
+  "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-13",
-      "open": 111.89,
-      "high": 119.05,
-      "low": 111.71,
-      "close": 117.79
-    },
     {
       "date": "2026-07-14",
       "open": 120.65,
@@ -730,10 +729,17 @@ window.PRICES_DATA_OIL = {
     },
     {
       "date": "2026-12-01",
-      "open": 142.23,
-      "high": 144.87,
-      "low": 142.22,
-      "close": 143.57
+      "open": 142.25,
+      "high": 144.92,
+      "low": 142.2,
+      "close": 143.55
+    },
+    {
+      "date": "2026-12-02",
+      "open": 145.55,
+      "high": 146.57,
+      "low": 143.6,
+      "close": 145.46
     }
   ],
   "history": [
@@ -1994,8 +2000,13 @@ window.PRICES_DATA_OIL = {
     ],
     [
       "2026-12-01",
-      143.57,
+      143.55,
       5.07
+    ],
+    [
+      "2026-12-02",
+      145.46,
+      4.93
     ]
   ]
 };

@@ -1,47 +1,40 @@
 {
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "generated": "2026-12-01T21:22:55Z",
-  "date": "2026-12-02",
-  "price": 3607.19,
-  "atr": 96.54,
-  "atr_pips": 97,
+  "generated": "2026-12-03T05:30:59Z",
+  "date": "2026-12-03",
+  "price": 3648.22,
+  "atr": 98.69,
+  "atr_pips": 99,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 3927.13,
-  "ema200": 4185.01,
-  "rsi": 36.32,
-  "macd_line": -122.861544,
-  "macd_signal": -121.675819,
-  "macd_hist": -1.185725,
+  "ema50": 3918.31,
+  "ema200": 4180.88,
+  "rsi": 39.74,
+  "macd_line": -111.608727,
+  "macd_signal": -118.946298,
+  "macd_hist": 7.337572,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-26",
-      "name": "Bullish Engulfing",
-      "signal": "STRONG BULLISH",
-      "strength": 4
-    },
     {
       "date": "2026-11-27",
       "name": "Morning Star",
       "signal": "STRONG BULLISH REVERSAL",
       "strength": 5
+    },
+    {
+      "date": "2026-12-02",
+      "name": "Morning Star",
+      "signal": "STRONG BULLISH REVERSAL",
+      "strength": 5
     }
   ],
-  "score": 5,
-  "verdict": "WATCH",
+  "score": 4,
+  "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-16",
-      "open": 4058.8,
-      "high": 4070.06,
-      "low": 3969.15,
-      "close": 3972.94
-    },
     {
       "date": "2026-07-17",
       "open": 3972.95,
@@ -731,17 +724,19 @@
     {
       "date": "2026-12-02",
       "open": 3617.26,
-      "high": 3620.05,
-      "low": 3606.07,
-      "close": 3607.19
+      "high": 3678.36,
+      "low": 3571.3,
+      "close": 3663.29
+    },
+    {
+      "date": "2026-12-03",
+      "open": 3663.23,
+      "high": 3676.88,
+      "low": 3636.67,
+      "close": 3648.22
     }
   ],
   "history": [
-    [
-      "2025-12-01",
-      4232.73,
-      81.25
-    ],
     [
       "2025-12-02",
       4208.14,
@@ -770,7 +765,7 @@
     [
       "2025-12-09",
       4209.54,
-      71.49
+      71.5
     ],
     [
       "2025-12-10",
@@ -2049,8 +2044,13 @@
     ],
     [
       "2026-12-02",
-      3607.19,
-      96.54
+      3663.29,
+      103.19
+    ],
+    [
+      "2026-12-03",
+      3648.22,
+      98.69
     ]
   ]
 }

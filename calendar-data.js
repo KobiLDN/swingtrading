@@ -1,5 +1,5 @@
 window.CALENDAR_DATA = {
-  "generated": "2026-12-01T21:24:02Z",
+  "generated": "2026-12-03T05:32:06Z",
   "events": [
     {
       "date": "2026-11-30",
@@ -31,7 +31,7 @@ window.CALENDAR_DATA = {
       "currency": "USD",
       "event": "Non-Farm Employment Change",
       "impact": "high",
-      "forecast": "94K",
+      "forecast": "92K",
       "previous": "165K",
       "actual": "",
       "today": false,
