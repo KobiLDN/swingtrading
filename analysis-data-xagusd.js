@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_XAGUSD = {
-  "generated": "2026-12-01T21:24:48Z",
+  "generated": "2026-12-03T05:33:19Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "SLV",
   "slug": "xagusd",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -12,16 +12,16 @@ window.ANALYSIS_DATA_XAGUSD = {
   "target_2": "N/A",
   "risk_reward": "N/A",
   "score": "3/10 confirmed",
-  "analysis": "The pre-calculated indicators confirm a strong downtrend with price at 39.02, well below both the EMA 50 (47.05) and EMA 200 (54.71). The EMA structure is bearish (short-term below long-term), and price action aligns with this trend, as there has been no sustained bounce or reversal above the 50 EMA. The RSI at 35.8 is neutral but leaning toward oversold territory, yet no bullish divergence is present, which weakens the case for a reversal. The MACD remains bearish with the line below the signal and a negative histogram, confirming continued downside momentum.\n\nThe single candlestick pattern \u2014 a Hammer \u2014 appears in the last 5 candles, which could suggest a potential short-term bounce or bottoming attempt. However, in a strong downtrend, a single Hammer without confirmation from volume or subsequent bullish price action is unreliable. No additional chart patterns (flags, triangles, double tops/bottoms) are evident on the daily timeframe near current price. The nearest support level is around 37.27 (prior swing low), with further support at 35.50 and 33.80. Resistance lies at 40.77 (recent minor high), then 42.50 and 44.00.\n\nGiven the bearish trend, neutral RSI without divergence, and bearish MACD, the confluence of indicators does not support a buy. A short entry is risky here because price is already near support and RSI is not overbought. The Hammer adds ambiguity but not enough conviction. The best trade setup is to wait for either a confirmed breakdown below 37.27 (to short with momentum) or a bullish reversal pattern with RSI divergence and MACD cross above the zero line (to go long). Currently, no high-probability setup exists.\n\nRISK ASSESSMENT:  \nThe primary risk is catching a falling knife if attempting to buy the Hammer without confirmation, as the downtrend is strong and could resume. Conversely, shorting near support (37.27) risks a sharp squeeze if the Hammer triggers a bounce. The ATR of 1.75 indicates high daily volatility, so any trade must have a wide stop. The overall risk/reward is unfavorable until price breaks key levels or shows clear reversal signals.",
-  "invalidation": "This wait-and-see stance is invalidated if price closes above 40.77 (resistance) with strong volume, or breaks and holds below 37.27 with increasing bearish momentum.",
+  "analysis": "The trend structure remains firmly bearish. Price at 40.25 is well below both the EMA 50 (46.78) and EMA 200 (54.56), confirming a strong downtrend. The price action does not yet confirm a reversal; the current bounce from the low is still within the downtrend channel, and the EMAs are sloping downward. No additional chart patterns such as flags, triangles, or double bottoms are evident \u2014 the recent price action appears to be a corrective retracement within the larger decline, not a clear reversal formation.\n\nThe RSI at 40.54 is neutral but still below 50, indicating bearish momentum is dominant. The MACD shows a bullish crossover with a positive histogram, which is a short-term counter-trend signal. However, this divergence between the MACD\u2019s bullish bias and the strong downtrend in price and EMAs reduces reliability. The Hammer candlestick pattern on the daily chart suggests potential buying interest near the low, but it is isolated and lacks confirmation from volume or follow-through. The signal score of 3/10 appropriately reflects the weak confluence of indicators.\n\nKey support is near 39.50 (recent swing low), with further support at 38.00 and 36.80. Resistance is at 42.00 (near-term pivot), then 43.50 (prior support turned resistance), and the EMA 50 at 46.78. The risk-reward for a long entry is poor because the nearest resistance is only 4% above, while the downtrend could resume sharply. A short entry is also unattractive given the MACD bullish cross and hammer candle, which could trigger a short squeeze.",
+  "invalidation": "A decisive break above 42.00 with a daily close would invalidate the immediate bearish bias and suggest a potential trend shift, while a break below 39.50 would confirm continued downside and open the path toward 38.00.",
   "support_levels": [
-    37.27,
-    35.5,
-    33.8
+    39.5,
+    38.0,
+    36.8
   ],
   "resistance_levels": [
-    40.77,
-    42.5,
-    44.0
+    42.0,
+    43.5,
+    46.78
   ]
 };

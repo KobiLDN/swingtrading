@@ -1,7 +1,7 @@
 # Last AI Analysis — GBP/USD
 
-**Date:** 2026-12-02
-**Generated:** 2026-12-01T21:24:26Z
+**Date:** 2026-12-03
+**Generated:** 2026-12-03T05:32:49Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,32 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | SELL |
-| **Confidence** | MEDIUM |
-| **Entry** | 1.3012 |
-| **Stop Loss** | 1.3084 |
-| **Target 1** | 1.2940 |
-| **Target 2** | 1.2870 |
-| **Risk/Reward** | 1:1.8 |
-| **Score** | 6/10 |
-| **Support** | 1.294, 1.287, 1.28 |
-| **Resistance** | 1.3084, 1.315, 1.3248 |
+| **Decision** | WAIT |
+| **Confidence** | LOW |
+| **Entry** | N/A |
+| **Stop Loss** | N/A |
+| **Target 1** | N/A |
+| **Target 2** | N/A |
+| **Risk/Reward** | N/A |
+| **Score** | 4/10 confirmed |
+| **Support** | 1.29, 1.28, 1.27 |
+| **Resistance** | 1.3, 1.31, 1.3237 |
 
 ---
 
 ## Analysis
 
-The price action strongly confirms the EMA trend. Price is trading well below both the 50 EMA (1.32479) and 200 EMA (1.33612), with a clear bearish alignment. The “STRONG DOWNTREND” designation is validated by the persistent rejection of higher levels and the formation of lower highs. The recent Bearish Engulfing pattern reinforces selling pressure, while the Inverted Hammer suggests a brief intraday bounce attempt that failed to reverse the broader downtrend. No clear triangles, flags, or double tops/bottoms are evident, but the structure resembles a measured move lower with potential for continued downside.
+The trend is strongly bearish, with price trading well below both the EMA 50 (1.3237) and EMA 200 (1.3356), confirming a sustained downtrend. The price action aligns with the EMA structure—no bullish reversal pattern has yet broken the sequence of lower highs and lower lows. The recent candlestick patterns (Inverted Hammer, Doji) suggest potential exhaustion of selling pressure, but they are not confirmed by a bullish follow-through candle, so they remain tentative reversal signals rather than actionable entries.
 
-RSI at 31.77 is neutral but approaching oversold territory, which could limit immediate downside momentum. However, there is no bullish divergence, so the RSI does not yet signal a reversal. MACD remains bearish with the line below the signal and a negative histogram, confirming the downtrend. Both indicators agree with the trend, though RSI proximity to 30 warrants caution against aggressive short entries. The signal score of 5/10 reflects this tension between strong trend confirmation and near-term exhaustion risk.
+RSI at 28.85 is in oversold territory, which often warns of a possible bounce, but without bullish divergence, it is not a reliable buy signal in a strong downtrend. MACD remains bearish with the line below the signal and a negative histogram, reinforcing the dominant trend. There is no confluence between RSI oversold and MACD improvement—both still favor the bears. The signal score of 4/10 reflects this lack of alignment and the absence of a clear, high-probability setup.
 
-The best trade setup is a continuation sell at current price (1.3012), targeting the next support zone near 1.2940 (prior swing low) and then 1.2870. A stop loss above the recent swing high at 1.3084 provides a reasonable buffer. The risk-reward ratio is favorable at 1:1.8 for the first target. The revised score of 6/10 reflects the strong trend alignment and candlestick confirmation, slightly offset by RSI neutrality and lack of divergence.
+Key support near 1.2900 (psychological round number) and 1.2800 (prior swing low) are the nearest downside targets if selling continues. Resistance lies at 1.3000 (psychological), 1.3100 (recent minor high), and the EMA 50 at 1.3237. Given the oversold RSI and potential candlestick exhaustion, a short entry at current levels carries high risk of a mean-reversion bounce. A buy is premature without a confirmed reversal above 1.3000. Therefore, the best action is to wait for either a confirmed bullish reversal pattern (e.g., a strong bullish engulfing candle with volume) or a retrace to resistance for a better short entry.
 
 ---
 
 ## Invalidation
 
-A daily close above 1.3084 would invalidate this setup, as it would break the immediate resistance and suggest a short-term reversal or consolidation.
+A daily close above 1.3100 would invalidate the immediate bearish bias and suggest a potential trend shift to sideways or bullish.
 
 ---
 

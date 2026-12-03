@@ -1,27 +1,27 @@
 window.ANALYSIS_DATA_XAUUSD = {
-  "generated": "2026-12-01T21:24:38Z",
+  "generated": "2026-12-03T05:33:10Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "date": "2026-12-02",
-  "decision": "WAIT",
+  "date": "2026-12-03",
+  "decision": "BUY",
   "confidence": "LOW",
-  "entry": "N/A",
-  "stop_loss": "N/A",
-  "target_1": "N/A",
-  "target_2": "N/A",
-  "risk_reward": "N/A",
-  "score": "5/10",
-  "analysis": "The trend is unequivocally bearish, with price at 3607.19 trading well below both the EMA 50 (3927.13) and EMA 200 (4185.01). This confirms a strong downtrend, and the price action aligns with the EMA structure\u2014no bullish crossover or price reclaim of either moving average has occurred. However, the recent candlestick patterns (Bullish Engulfing and Morning Star) over the last five candles suggest a potential short-term reversal or at least a pause in selling momentum. These patterns are not yet confirmed by follow-through price action, as the current candle remains indecisive.\n\nNo clear additional chart patterns (triangles, flags, double tops/bottoms) are evident on the daily timeframe near current price. The market appears to be in a corrective bounce within a larger downtrend, rather than forming a distinct reversal pattern. Key support levels below are 3510.65 (prior swing low) and psychological round numbers at 3400 and 3300. Resistance lies at 3700 (recent minor high), 3800 (round number), and the EMA 50 at 3927.13, which is a major overhead barrier.\n\nRSI at 36.32 is neutral but still in bearish territory (below 50), and MACD remains bearish with the line below the signal and a negative histogram. There is no RSI divergence to suggest weakening momentum. The bearish momentum indicators do not yet agree with the bullish candlestick patterns, creating a divergence between price structure and momentum. This lack of confluence\u2014along with the strong downtrend\u2014makes a counter-trend buy too risky, while selling into a potential bounce near support is also unattractive without confirmation of a breakdown below 3510.\n\nThe single best trade setup right now is to wait. The bullish candlestick patterns could lead to a short-term rally toward resistance (3700\u20133800), but the overwhelming bearish trend and lack of momentum confirmation argue against entering a buy. A sell setup would require price to fail at resistance and break below 3510, which has not yet occurred. Patience is warranted until either a clear bearish continuation signal (e.g., a bearish engulfing at resistance) or a confirmed trend reversal (e.g., price reclaiming EMA 50 with strong volume) emerges.",
-  "invalidation": "This wait-and-see stance is invalidated if price breaks and closes above the EMA 50 (3927.13), which would shift the trend bias to neutral and potentially open a buy setup, or if price breaks and closes below 3510.65, confirming a continuation of the downtrend and offering a sell entry.",
+  "entry": "3648.22",
+  "stop_loss": "3549.53",
+  "target_1": "3750.00",
+  "target_2": "3850.00",
+  "risk_reward": "1:1.03",
+  "score": "4/10 confirmed",
+  "analysis": "The daily chart shows a strong downtrend confirmed by price trading well below both the EMA 50 (3918.31) and EMA 200 (4180.88). However, the recent price action has produced two consecutive Morning Star candlestick patterns within the last five candles, signaling a potential bullish reversal from oversold conditions. The price at 3648.22 is attempting to base near the 3550\u20133650 zone, which aligns with prior support from late 2025. Despite the dominant downtrend, the candlestick evidence suggests short-term buying pressure is building.\n\nThe RSI at 39.74 is neutral but not oversold, leaving room for further upside without being overbought. The MACD is bullish with the line above the signal line and a positive histogram (+7.34), indicating improving momentum. This creates a divergence between the bearish EMA trend and the bullish MACD/candlestick confluence, suggesting a counter-trend bounce is possible. No RSI divergence is present, so the move is not yet a confirmed trend reversal, but a tactical long trade is justified if risk is tightly managed.\n\nKey support is at 3550.00 (recent swing low) and 3500.00 (psychological round number). Resistance lies at 3750.00 (prior consolidation area), then the EMA 50 at 3918.31. The ATR of 98.69 points implies high volatility, so a stop loss below 3550.00 (at 3549.53) keeps risk within 1 ATR. Targets are set at 3750.00 (T1) and 3850.00 (T2), offering a near 1:1 risk-reward ratio. Given the strong downtrend, this is a low-confidence counter-trend trade, best suited for nimble swing traders.",
+  "invalidation": "A daily close below 3550.00 would cancel this setup, confirming the downtrend resumption and negating the bullish reversal signal.",
   "support_levels": [
-    3510.65,
-    3400.0,
-    3300.0
+    3550.0,
+    3500.0,
+    3400.0
   ],
   "resistance_levels": [
-    3700.0,
-    3800.0,
-    3927.13
+    3750.0,
+    3918.31,
+    4000.0
   ]
 };

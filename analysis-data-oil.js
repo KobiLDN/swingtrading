@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_OIL = {
-  "generated": "2026-12-01T21:24:53Z",
+  "generated": "2026-12-03T05:33:26Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "USO",
   "slug": "oil",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -11,17 +11,17 @@ window.ANALYSIS_DATA_OIL = {
   "target_1": "N/A",
   "target_2": "N/A",
   "risk_reward": "N/A",
-  "score": "5/10",
-  "analysis": "The EMA structure shows price trading below the 50-period EMA (145.54) but well above the 200-period EMA (128.87), creating a neutral-to-bearish short-term bias within a longer-term uptrend. The price action does not confirm a clear trend direction \u2014 it is stuck between the two key moving averages, and the recent candlestick patterns (Morning Star followed by Bearish Engulfing) indicate conflicting momentum. This choppiness is consistent with the neutral RSI (49.07) and the absence of any RSI divergence.  \n\nThe MACD is bullish (line above signal, positive histogram), which offers a slight upward bias, but this is not yet confirmed by price breaking above the 50 EMA. No clear chart patterns like triangles, flags, or double tops/bottoms are evident on the daily timeframe. The nearest support is the 200 EMA at 128.87, with a psychological round number at 138.50 as intermediate support. Resistance is the 50 EMA at 145.54, followed by the 150.00 round number.  \n\nGiven the mixed signals \u2014 neutral RSI, conflicting candlestick patterns, price below the 50 EMA, but a bullish MACD \u2014 the risk/reward is unclear. Entering now would require guessing whether the MACD bullishness will push price through the 50 EMA or if the Bearish Engulfing pattern will drive a retest of lower support. The signal score of 5/10 reflects this ambiguity.",
-  "invalidation": "A decisive daily close above 145.54 (50 EMA) would turn the setup bullish, while a close below 138.50 would confirm bearish momentum and likely lead to a test of the 200 EMA.",
+  "score": "4/10 confirmed",
+  "analysis": "The EMA structure shows price nearly identical to the 50 EMA (145.46 vs. 145.54), while the 200 EMA sits far below at 129.06. This creates a flat, non-trending condition \u2014 the price is not clearly above or below the 50 EMA, and the 50/200 slope is not steep. The \u201cNEUTRAL\u201d trend label is confirmed by the lack of directional momentum. The Morning Star and Bearish Engulfing patterns in the last five candles indicate a tug-of-war between buyers and sellers, with no clear breakout.  \n\nRSI at 51.31 is dead center in neutral territory, offering no divergence or overbought/oversold signal. MACD is bullish with the line above the signal and a positive histogram, but this is marginal \u2014 the histogram value of +0.71 is small relative to ATR (4.93), suggesting weak momentum. The MACD bullishness does not align with the neutral price action, creating a divergence between momentum and structure. This reduces confidence in a sustained move.  \n\nKey support is the recent swing low near 140.53, with the 200 EMA at 129.06 as a deeper floor. Resistance is the prior high around 150.39, then the psychological 155 level. The price is trapped in a tight range between these levels, with no clear breakout catalyst. The signal score of 4/10 reflects this low-probability environment.  \n\nGiven the mixed signals (neutral trend, conflicting candlestick patterns, weak MACD, flat RSI), the best trade is no trade. A swing trader should wait for either a decisive close above 150.39 with volume or a breakdown below 140.53 to establish a directional bias. Entering now risks whipsaw due to the tight consolidation and low conviction.",
+  "invalidation": "A daily close above 150.39 or below 140.53 would invalidate the wait stance and trigger a directional bias.",
   "support_levels": [
-    138.5,
-    128.87,
-    125.0
+    140.53,
+    136.0,
+    129.06
   ],
   "resistance_levels": [
-    145.54,
-    150.0,
-    155.0
+    150.39,
+    155.0,
+    160.0
   ]
 };
