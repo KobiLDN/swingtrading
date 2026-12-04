@@ -1,30 +1,24 @@
 window.PRICES_DATA_OIL = {
   "symbol": "USO",
   "slug": "oil",
-  "generated": "2026-12-03T05:32:05Z",
-  "date": "2026-12-02",
-  "price": 145.46,
-  "atr": 4.93,
+  "generated": "2026-12-04T06:17:36Z",
+  "date": "2026-12-03",
+  "price": 140.18,
+  "atr": 4.96,
   "atr_pips": 5,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 145.54,
-  "ema200": 129.06,
-  "rsi": 51.31,
-  "macd_line": -3.112558,
-  "macd_signal": -3.820298,
-  "macd_hist": 0.70774,
+  "ema50": 145.33,
+  "ema200": 129.16,
+  "rsi": 45.31,
+  "macd_line": -2.95849,
+  "macd_signal": -3.647936,
+  "macd_hist": 0.689446,
   "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-25",
-      "name": "Morning Star",
-      "signal": "STRONG BULLISH REVERSAL",
-      "strength": 5
-    },
     {
       "date": "2026-11-27",
       "name": "Bearish Engulfing",
@@ -36,18 +30,17 @@ window.PRICES_DATA_OIL = {
       "name": "Doji",
       "signal": "INDECISION",
       "strength": 2
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Evening Star",
+      "signal": "STRONG BEARISH REVERSAL",
+      "strength": 5
     }
   ],
-  "score": 4,
-  "verdict": "NO TRADE",
+  "score": 5,
+  "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-07-14",
-      "open": 120.65,
-      "high": 121.37,
-      "low": 117.73,
-      "close": 120.17
-    },
     {
       "date": "2026-07-15",
       "open": 121.45,
@@ -740,14 +733,16 @@ window.PRICES_DATA_OIL = {
       "high": 146.57,
       "low": 143.6,
       "close": 145.46
+    },
+    {
+      "date": "2026-12-03",
+      "open": 141.51,
+      "high": 143.3,
+      "low": 140.08,
+      "close": 140.18
     }
   ],
   "history": [
-    [
-      "2025-12-01",
-      71.06,
-      1.48
-    ],
     [
       "2025-12-02",
       70.2,
@@ -2007,6 +2002,11 @@ window.PRICES_DATA_OIL = {
       "2026-12-02",
       145.46,
       4.93
+    ],
+    [
+      "2026-12-03",
+      140.18,
+      4.96
     ]
   ]
 };

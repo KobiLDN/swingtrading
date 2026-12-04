@@ -1,47 +1,40 @@
 {
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "generated": "2026-12-03T05:30:59Z",
-  "date": "2026-12-03",
-  "price": 3648.22,
-  "atr": 98.69,
-  "atr_pips": 99,
+  "generated": "2026-12-04T06:16:30Z",
+  "date": "2026-12-04",
+  "price": 3650.77,
+  "atr": 106.86,
+  "atr_pips": 107,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 3918.31,
-  "ema200": 4180.88,
-  "rsi": 39.74,
-  "macd_line": -111.608727,
-  "macd_signal": -118.946298,
-  "macd_hist": 7.337572,
+  "ema50": 3912.07,
+  "ema200": 4177.72,
+  "rsi": 41.63,
+  "macd_line": -97.867134,
+  "macd_signal": -113.288831,
+  "macd_hist": 15.421696,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-27",
-      "name": "Morning Star",
-      "signal": "STRONG BULLISH REVERSAL",
-      "strength": 5
-    },
     {
       "date": "2026-12-02",
       "name": "Morning Star",
       "signal": "STRONG BULLISH REVERSAL",
       "strength": 5
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Bearish Engulfing",
+      "signal": "STRONG BEARISH",
+      "strength": 4
     }
   ],
   "score": 4,
   "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-17",
-      "open": 3972.95,
-      "high": 4024.22,
-      "low": 3959.69,
-      "close": 4017.6
-    },
     {
       "date": "2026-07-20",
       "open": 4003.71,
@@ -731,17 +724,19 @@
     {
       "date": "2026-12-03",
       "open": 3663.23,
-      "high": 3676.88,
+      "high": 3776.15,
       "low": 3636.67,
-      "close": 3648.22
+      "close": 3761.17
+    },
+    {
+      "date": "2026-12-04",
+      "open": 3763.14,
+      "high": 3763.14,
+      "low": 3642.27,
+      "close": 3650.77
     }
   ],
   "history": [
-    [
-      "2025-12-02",
-      4208.14,
-      80.68
-    ],
     [
       "2025-12-03",
       4206.22,
@@ -2049,8 +2044,13 @@
     ],
     [
       "2026-12-03",
-      3648.22,
-      98.69
+      3761.17,
+      105.78
+    ],
+    [
+      "2026-12-04",
+      3650.77,
+      106.86
     ]
   ]
 }

@@ -1,47 +1,40 @@
 window.PRICES_DATA_USDJPY = {
   "symbol": "USD/JPY",
   "slug": "usdjpy",
-  "generated": "2026-12-03T05:30:59Z",
-  "date": "2026-12-03",
-  "price": 160.94,
-  "atr": 0.828,
+  "generated": "2026-12-04T06:16:29Z",
+  "date": "2026-12-04",
+  "price": 160.828,
+  "atr": 0.834,
   "atr_pips": 83,
   "pip_label": "pips",
   "pip_mult": 100,
-  "pip_value": 6.2135e-05,
+  "pip_value": 6.21784e-05,
   "decimals": 3,
-  "ema50": 158.872,
-  "ema200": 158.22,
-  "rsi": 66.44,
-  "macd_line": 0.575509,
-  "macd_signal": 0.430791,
-  "macd_hist": 0.144719,
+  "ema50": 158.939,
+  "ema200": 158.243,
+  "rsi": 65.08,
+  "macd_line": 0.592076,
+  "macd_signal": 0.459674,
+  "macd_hist": 0.132402,
   "trend": "STRONG UPTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-27",
-      "name": "Morning Star",
-      "signal": "STRONG BULLISH REVERSAL",
-      "strength": 5
-    },
     {
       "date": "2026-12-01",
       "name": "Bullish Engulfing",
       "signal": "STRONG BULLISH",
       "strength": 4
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Inverted Hammer",
+      "signal": "BULLISH REVERSAL",
+      "strength": 3
     }
   ],
   "score": 4,
   "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-17",
-      "open": 162.374,
-      "high": 162.525,
-      "low": 162.166,
-      "close": 162.411
-    },
     {
       "date": "2026-07-20",
       "open": 162.434,
@@ -731,17 +724,19 @@ window.PRICES_DATA_USDJPY = {
     {
       "date": "2026-12-03",
       "open": 160.811,
-      "high": 160.959,
-      "low": 160.591,
-      "close": 160.94
+      "high": 161.045,
+      "low": 160.192,
+      "close": 160.676
+    },
+    {
+      "date": "2026-12-04",
+      "open": 160.694,
+      "high": 161.136,
+      "low": 160.67,
+      "close": 160.828
     }
   ],
   "history": [
-    [
-      "2025-12-02",
-      155.869,
-      1.036
-    ],
     [
       "2025-12-03",
       155.13,
@@ -2049,8 +2044,13 @@ window.PRICES_DATA_USDJPY = {
     ],
     [
       "2026-12-03",
-      160.94,
-      0.828
+      160.676,
+      0.863
+    ],
+    [
+      "2026-12-04",
+      160.828,
+      0.834
     ]
   ]
 };

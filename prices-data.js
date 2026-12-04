@@ -1,30 +1,24 @@
 window.PRICES_DATA = {
   "symbol": "GBP/USD",
   "slug": "gbpusd",
-  "generated": "2026-12-03T05:30:58Z",
-  "date": "2026-12-03",
-  "price": 1.29649,
-  "atr": 0.00726,
-  "atr_pips": 73,
+  "generated": "2026-12-04T06:16:28Z",
+  "date": "2026-12-04",
+  "price": 1.29526,
+  "atr": 0.00702,
+  "atr_pips": 70,
   "pip_label": "pips",
   "pip_mult": 10000,
   "pip_value": 0.0001,
   "decimals": 5,
-  "ema50": 1.3237,
-  "ema200": 1.33557,
-  "rsi": 28.85,
-  "macd_line": -0.008321,
-  "macd_signal": -0.006829,
-  "macd_hist": -0.001493,
+  "ema50": 1.32263,
+  "ema200": 1.33518,
+  "rsi": 28.07,
+  "macd_line": -0.008632,
+  "macd_signal": -0.007171,
+  "macd_hist": -0.001461,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-27",
-      "name": "Inverted Hammer",
-      "signal": "BULLISH REVERSAL",
-      "strength": 3
-    },
     {
       "date": "2026-12-02",
       "name": "Doji",
@@ -35,13 +29,6 @@ window.PRICES_DATA = {
   "score": 4,
   "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-17",
-      "open": 1.34799,
-      "high": 1.34845,
-      "low": 1.34245,
-      "close": 1.34523
-    },
     {
       "date": "2026-07-20",
       "open": 1.34512,
@@ -732,16 +719,18 @@ window.PRICES_DATA = {
       "date": "2026-12-03",
       "open": 1.30148,
       "high": 1.30187,
-      "low": 1.29584,
-      "close": 1.29649
+      "low": 1.29539,
+      "close": 1.29792
+    },
+    {
+      "date": "2026-12-04",
+      "open": 1.29781,
+      "high": 1.29781,
+      "low": 1.2944,
+      "close": 1.29526
     }
   ],
   "history": [
-    [
-      "2025-12-02",
-      1.32121,
-      0.00705
-    ],
     [
       "2025-12-03",
       1.33519,
@@ -2049,8 +2038,13 @@ window.PRICES_DATA = {
     ],
     [
       "2026-12-03",
-      1.29649,
-      0.00726
+      1.29792,
+      0.00729
+    ],
+    [
+      "2026-12-04",
+      1.29526,
+      0.00702
     ]
   ]
 };
