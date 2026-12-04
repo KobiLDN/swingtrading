@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_GBPUSD = {
-  "generated": "2026-12-03T05:32:49Z",
+  "generated": "2026-12-04T06:18:09Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "GBP/USD",
   "slug": "gbpusd",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -12,16 +12,16 @@ window.ANALYSIS_DATA_GBPUSD = {
   "target_2": "N/A",
   "risk_reward": "N/A",
   "score": "4/10 confirmed",
-  "analysis": "The trend is strongly bearish, with price trading well below both the EMA 50 (1.3237) and EMA 200 (1.3356), confirming a sustained downtrend. The price action aligns with the EMA structure\u2014no bullish reversal pattern has yet broken the sequence of lower highs and lower lows. The recent candlestick patterns (Inverted Hammer, Doji) suggest potential exhaustion of selling pressure, but they are not confirmed by a bullish follow-through candle, so they remain tentative reversal signals rather than actionable entries.\n\nRSI at 28.85 is in oversold territory, which often warns of a possible bounce, but without bullish divergence, it is not a reliable buy signal in a strong downtrend. MACD remains bearish with the line below the signal and a negative histogram, reinforcing the dominant trend. There is no confluence between RSI oversold and MACD improvement\u2014both still favor the bears. The signal score of 4/10 reflects this lack of alignment and the absence of a clear, high-probability setup.\n\nKey support near 1.2900 (psychological round number) and 1.2800 (prior swing low) are the nearest downside targets if selling continues. Resistance lies at 1.3000 (psychological), 1.3100 (recent minor high), and the EMA 50 at 1.3237. Given the oversold RSI and potential candlestick exhaustion, a short entry at current levels carries high risk of a mean-reversion bounce. A buy is premature without a confirmed reversal above 1.3000. Therefore, the best action is to wait for either a confirmed bullish reversal pattern (e.g., a strong bullish engulfing candle with volume) or a retrace to resistance for a better short entry.",
-  "invalidation": "A daily close above 1.3100 would invalidate the immediate bearish bias and suggest a potential trend shift to sideways or bullish.",
+  "analysis": "The trend is unequivocally bearish, with price trading well below both the EMA 50 (1.32263) and EMA 200 (1.33518). The gap between current price (1.29526) and the EMAs confirms a strong downtrend, and price action aligns with this \u2014 no bullish reversal structure is evident. The Doji candlestick in the last five sessions suggests indecision, but it has not yet been followed by a bullish confirmation candle, so it does not constitute a reliable reversal signal. No additional chart patterns (triangles, flags, double tops/bottoms) are discernible from the given data; the move appears to be a clean, trending decline.\n\nRSI at 28.07 is deeply oversold, which typically warns against selling at current levels and hints at a potential bounce. However, the MACD remains bearish (line below signal, negative histogram), and there is no RSI divergence to suggest weakening momentum. This creates a clear conflict: the RSI suggests exhaustion of the downtrend, while the MACD and EMAs confirm it. Without a bullish divergence or a clear support-testing pattern, the confluence is poor for a counter-trend buy. A sell is equally unattractive given the oversold RSI and the Doji, which could precede a snap-back rally.\n\nThe best trade setup here is no trade. The risk of selling into oversold conditions is high, and buying against a strong downtrend without a confirmed reversal pattern is premature. A prudent swing trader would wait for either a bullish reversal confirmation (e.g., a bullish engulfing candle at a key support level with RSI turning up) or a bearish continuation signal (e.g., a breakdown below 1.2900 with fresh momentum). Current conditions offer a poor risk-reward for either direction.",
+  "invalidation": "This WAIT call is invalidated if price breaks and closes below 1.2850 with expanding bearish momentum, or if a bullish reversal candle forms above 1.2950 with RSI crossing above 30.",
   "support_levels": [
     1.29,
-    1.28,
-    1.27
+    1.285,
+    1.28
   ],
   "resistance_levels": [
-    1.3,
+    1.302,
     1.31,
-    1.3237
+    1.3226
   ]
 };

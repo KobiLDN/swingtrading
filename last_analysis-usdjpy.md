@@ -1,7 +1,7 @@
 # Last AI Analysis — USD/JPY
 
-**Date:** 2026-12-03
-**Generated:** 2026-12-03T05:32:59Z
+**Date:** 2026-12-04
+**Generated:** 2026-12-04T06:18:21Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -12,32 +12,32 @@
 |-------|-------|
 | **Decision** | BUY |
 | **Confidence** | MEDIUM |
-| **Entry** | 160.94 |
-| **Stop Loss** | 159.60 |
-| **Target 1** | 162.20 |
-| **Target 2** | 163.50 |
-| **Risk/Reward** | 1:1.9 |
+| **Entry** | 160.828 |
+| **Stop Loss** | 159.994 |
+| **Target 1** | 161.662 |
+| **Target 2** | 162.496 |
+| **Risk/Reward** | 1:1 |
 | **Score** | 6/10 |
-| **Support** | 160.1, 158.87, 158.22 |
-| **Resistance** | 161.5, 162.8, 164.0 |
+| **Support** | 160.0, 158.939, 158.243 |
+| **Resistance** | 161.5, 162.0, 163.0 |
 
 ---
 
 ## Analysis
 
-The trend is confirmed as a strong uptrend. Price at 160.94 is well above both the EMA 50 (158.872) and EMA 200 (158.22), and the EMAs are positively aligned (50 above 200). The recent candlestick patterns—Morning Star and Bullish Engulfing—indicate strong bullish momentum and a continuation of the upward move. No bearish reversal patterns or divergences are present, supporting the trend’s validity.
+The trend is clearly confirmed as a strong uptrend. Price at 160.828 sits well above both the EMA 50 (158.939) and EMA 200 (158.243), with a positive spread of nearly 1.9 and 2.6 points respectively. The recent candlestick patterns — a Bullish Engulfing followed by an Inverted Hammer — suggest buying pressure and potential continuation after a brief hesitation. No bearish reversal patterns or divergences are present, reinforcing the bullish bias.
 
-No clear chart patterns like triangles or flags are evident on the daily timeframe, but the price action shows a series of higher highs and higher lows consistent with a trending market. The nearest support is the recent swing low near 160.10, followed by the EMA 50 at 158.87. Resistance lies at the psychological 161.50 level, then 162.80 (prior high), and 164.00.
+No clear triangle, flag, or double top/bottom patterns are immediately visible on the daily chart from the given data. However, the price is approaching the psychological 161.500–162.000 zone, which may act as resistance. The current structure resembles a measured move higher, with the Bullish Engulfing breaking above prior consolidation, suggesting a potential flag-like continuation pattern in progress.
 
-RSI at 66.44 is neutral but leaning bullish, with room to run before overbought territory (70+). MACD is bullish with the line above the signal and a positive histogram, confirming upward momentum. Both indicators agree with the trend, providing confluence for a long trade. The signal score of 4/10 seems conservative given the strong trend and bullish patterns; I revise it to 6/10 to reflect the favorable setup but acknowledge the RSI is not yet overbought and the ATR suggests moderate volatility.
+RSI at 65.08 is neutral and not overbought, leaving room for further upside. MACD is bullish with the line above the signal and a positive histogram (+0.132), confirming momentum aligns with the trend. There is no RSI divergence, so both indicators agree with the strong uptrend. The confluence of EMA alignment, bullish candlestick patterns, and supportive momentum indicators supports a buy decision.
 
-The best trade setup is a buy at current price with a stop below the recent swing low (160.10) and the EMA 50 zone, placed at 159.60 for a buffer. Target 1 is the prior resistance at 162.20, and Target 2 is the next psychological level at 163.50. The risk-reward ratio of 1:1.9 is acceptable for a swing trade.
+The single best trade setup is a long entry at current price (160.828) with a stop loss placed just below the recent swing low near 160.000 (round number and psychological support). Targets are set at 1x ATR (161.662) and 2x ATR (162.496) for a 1:1 risk-reward on the first target. The initial signal score of 4/10 is revised upward to 6/10 due to the strong trend confirmation, lack of bearish divergence, and clean support structure, though caution is warranted near resistance.
 
 ---
 
 ## Invalidation
 
-A daily close below 159.60 (below the EMA 50 and recent swing low) would cancel the bullish setup and signal a potential trend reversal or deep pullback.
+A daily close below 160.000 (round number support and recent swing low) would invalidate the bullish setup and suggest a potential trend reversal or deep pullback.
 
 ---
 

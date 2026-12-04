@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_XAGUSD = {
-  "generated": "2026-12-03T05:33:19Z",
+  "generated": "2026-12-04T06:18:45Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "SLV",
   "slug": "xagusd",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -11,17 +11,17 @@ window.ANALYSIS_DATA_XAGUSD = {
   "target_1": "N/A",
   "target_2": "N/A",
   "risk_reward": "N/A",
-  "score": "3/10 confirmed",
-  "analysis": "The trend structure remains firmly bearish. Price at 40.25 is well below both the EMA 50 (46.78) and EMA 200 (54.56), confirming a strong downtrend. The price action does not yet confirm a reversal; the current bounce from the low is still within the downtrend channel, and the EMAs are sloping downward. No additional chart patterns such as flags, triangles, or double bottoms are evident \u2014 the recent price action appears to be a corrective retracement within the larger decline, not a clear reversal formation.\n\nThe RSI at 40.54 is neutral but still below 50, indicating bearish momentum is dominant. The MACD shows a bullish crossover with a positive histogram, which is a short-term counter-trend signal. However, this divergence between the MACD\u2019s bullish bias and the strong downtrend in price and EMAs reduces reliability. The Hammer candlestick pattern on the daily chart suggests potential buying interest near the low, but it is isolated and lacks confirmation from volume or follow-through. The signal score of 3/10 appropriately reflects the weak confluence of indicators.\n\nKey support is near 39.50 (recent swing low), with further support at 38.00 and 36.80. Resistance is at 42.00 (near-term pivot), then 43.50 (prior support turned resistance), and the EMA 50 at 46.78. The risk-reward for a long entry is poor because the nearest resistance is only 4% above, while the downtrend could resume sharply. A short entry is also unattractive given the MACD bullish cross and hammer candle, which could trigger a short squeeze.",
-  "invalidation": "A decisive break above 42.00 with a daily close would invalidate the immediate bearish bias and suggest a potential trend shift, while a break below 39.50 would confirm continued downside and open the path toward 38.00.",
+  "score": "2/10",
+  "analysis": "The pre-calculated indicators clearly define a **strong downtrend**, with price at 41.53 well below both the EMA 50 (46.58) and EMA 200 (54.43). The price action confirms this bearish alignment \u2014 there is no sign of a trend reversal or even a meaningful bounce toward the EMAs. The Hammer candlestick pattern in the last 5 candles suggests a potential short-term bottoming attempt, but it appears isolated and lacks confirmation from volume or follow-through price action. The signal score of 2/10 already reflects the weak overall setup.\n\nThe RSI at 45.08 is neutral, not oversold, which means there is still room for further downside before a mean-reversion bounce becomes statistically likely. The MACD is bullish (line above signal) with a positive histogram, which creates a **divergence between the bearish price trend and the bullish momentum oscillator**. However, this is a weak divergence because the MACD line is still below zero, and the histogram is only slightly positive. Without a clear bullish reversal pattern or a break above a key resistance level, this MACD signal alone is not enough to justify a long entry.\n\nNo additional chart patterns (triangles, flags, double tops/bottoms) are apparent from the given data. The nearest resistance is the EMA 50 at 46.58, a massive 12% above current price, which makes any long trade extremely risky. The nearest support is around 40.50 (prior swing low), then 39.00 and 37.20. The risk/reward for a short trade is poor because price is already near support, and the MACD bullish divergence warns against selling at these levels. The best course is to wait for either a confirmed breakdown below 40.50 (to short) or a strong reversal candle with volume above 43.00 (to consider a long).",
+  "invalidation": "A daily close above 43.00 would invalidate the immediate bearish bias and suggest a potential short-term reversal, while a close below 40.50 would confirm continued downside and open the door for a short entry.",
   "support_levels": [
-    39.5,
-    38.0,
-    36.8
+    40.5,
+    39.0,
+    37.2
   ],
   "resistance_levels": [
-    42.0,
-    43.5,
-    46.78
+    43.0,
+    46.58,
+    48.5
   ]
 };

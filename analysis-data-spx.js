@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_SPX = {
-  "generated": "2026-12-03T05:33:13Z",
+  "generated": "2026-12-04T06:18:34Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "SPY",
   "slug": "spx",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -12,16 +12,16 @@ window.ANALYSIS_DATA_SPX = {
   "target_2": "N/A",
   "risk_reward": "N/A",
   "score": "2/10",
-  "analysis": "The trend is classified as NEUTRAL, and price action does not confirm a clear directional bias. Price (738.86) is trading below the 50 EMA (747.75) but above the 200 EMA (733.43), creating a zone of indecision. The 50 EMA is likely sloping downward or flat, while the 200 EMA provides a rising floor. This \u201cdeath cross\u201d proximity zone (50 EMA below 200 EMA is not confirmed here, but the gap is narrow) suggests a potential trend transition rather than a strong trend. The Hammer candlestick pattern on the daily chart is a bullish reversal signal, but its reliability is low given the neutral RSI and the weak signal score of 2/10.\n\nNo clear chart patterns such as triangles, flags, or double tops/bottoms are evident from the data. The Hammer could imply a local bottom, but without a preceding downtrend of sufficient magnitude or volume confirmation, it is not actionable alone. Key support is the 200 EMA at 733.43, with secondary support near 725.30 (a prior swing low). Resistance is the 50 EMA at 747.75, followed by 755.00 and 762.50.\n\nRSI at 49.5 is neutral, showing no overbought/oversold extremes and no divergence. MACD is bullish with the line above the signal line and a positive histogram, which is a mild bullish divergence against the neutral price action. However, the MACD signal is weak (histogram barely positive) and lacks momentum. The confluence is poor: the MACD suggests a slight bullish lean, but the RSI, price position relative to EMAs, and low signal score argue against entering a trade. The best setup is to wait for price to decisively break above the 50 EMA (747.75) with volume for a long, or below the 200 EMA (733.43) for a short. Currently, no high-probability entry exists.\n\nRISK ASSESSMENT: The risk is elevated due to the neutral trend, low signal score, and conflicting indicators. ATR of 13.56 points implies daily swings of ~1.8%, making stop-loss placement wide and risk management challenging. The Hammer could be a false signal if price fails to follow through. The lack of a clear trend means any trade is speculative, with a high probability of whipsaw.",
-  "invalidation": "This setup is invalidated if price closes below the 200 EMA (733.43) or fails to break above the 50 EMA (747.75) within the next 2-3 sessions.",
+  "analysis": "Price at 739.18 sits below the 50 EMA (747.41) but above the 200 EMA (733.64), creating a neutral EMA trend. The price action does not confirm a clear directional bias \u2014 the recent Hammer candlestick suggests a potential bullish reversal, but it formed below the 50 EMA, which acts as immediate resistance. Without a decisive close above 747.41, the trend remains sideways to slightly bearish. No additional chart patterns (triangles, flags, double tops/bottoms) are evident on the daily timeframe; the structure is choppy and lacks a clear breakout or breakdown setup.\n\nRSI at 49.64 is neutral, showing no overbought/oversold extremes or divergence. MACD is bullish with the line above the signal line and a positive histogram, but this is a weak bullish signal given the price is below the 50 EMA. The divergence between MACD bullishness and price action below key moving averages reduces confluence. The Hammer pattern adds a minor bullish bias, but the overall signal score of 2/10 reflects low conviction \u2014 the setup lacks strong trend alignment, volume confirmation, or a clear risk/reward edge.\n\nKey support is the 200 EMA at 733.64, followed by the 726.00 area (prior swing low). Resistance is the 50 EMA at 747.41, then 752.30 (recent high) and 760.00 (psychological round number). The best trade setup would be a long only if price breaks and holds above 747.41 with volume, or a short if price breaks below 733.64 with momentum. Currently, neither trigger is met, so waiting is the prudent action.\n\nRisk assessment: The ATR of 13.15 points indicates moderate daily volatility, but the neutral trend and conflicting signals (bullish MACD vs. bearish EMA alignment) create a high probability of whipsaw. Entering now would risk a false breakout or a continuation of the sideways grind. The Hammer pattern could fail if price closes below its low (around 726), which would invalidate the bullish signal.",
+  "invalidation": "A daily close below 733.64 (200 EMA) would invalidate any bullish bias and shift the trend decisively bearish; a daily close above 747.41 (50 EMA) would invalidate the neutral stance and open a long setup.",
   "support_levels": [
-    733.43,
-    725.3,
+    733.64,
+    726.0,
     720.0
   ],
   "resistance_levels": [
-    747.75,
-    755.0,
-    762.5
+    747.41,
+    752.3,
+    760.0
   ]
 };

@@ -1,7 +1,7 @@
 # Last AI Analysis — USO
 
-**Date:** 2026-12-02
-**Generated:** 2026-12-03T05:33:26Z
+**Date:** 2026-12-03
+**Generated:** 2026-12-04T06:18:51Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -17,27 +17,25 @@
 | **Target 1** | N/A |
 | **Target 2** | N/A |
 | **Risk/Reward** | N/A |
-| **Score** | 4/10 confirmed |
-| **Support** | 140.53, 136.0, 129.06 |
-| **Resistance** | 150.39, 155.0, 160.0 |
+| **Score** | 4/10 |
+| **Support** | 136.0, 129.16, 125.0 |
+| **Resistance** | 145.33, 150.0, 155.0 |
 
 ---
 
 ## Analysis
 
-The EMA structure shows price nearly identical to the 50 EMA (145.46 vs. 145.54), while the 200 EMA sits far below at 129.06. This creates a flat, non-trending condition — the price is not clearly above or below the 50 EMA, and the 50/200 slope is not steep. The “NEUTRAL” trend label is confirmed by the lack of directional momentum. The Morning Star and Bearish Engulfing patterns in the last five candles indicate a tug-of-war between buyers and sellers, with no clear breakout.  
+The EMA structure shows price (140.18) trading below the 50 EMA (145.33) but above the 200 EMA (129.16), creating a neutral-to-bearish bias. The 50/200 EMA spread is narrowing, which often precedes a trend shift, but no clear bullish or bearish alignment exists. The pre-calculated trend label of NEUTRAL is consistent with this price action — the market is in a consolidation phase rather than a confirmed trend.
 
-RSI at 51.31 is dead center in neutral territory, offering no divergence or overbought/oversold signal. MACD is bullish with the line above the signal and a positive histogram, but this is marginal — the histogram value of +0.71 is small relative to ATR (4.93), suggesting weak momentum. The MACD bullishness does not align with the neutral price action, creating a divergence between momentum and structure. This reduces confidence in a sustained move.  
+The candlestick pattern cluster over the last five sessions is distinctly bearish: a Bearish Engulfing, a Doji (indecision), and an Evening Star. This sequence suggests a failed rally and potential downside continuation. However, the MACD is bullish (line above signal, positive histogram), which directly conflicts with the candlestick signal. RSI at 45.31 is neutral and shows no divergence, offering no additional conviction to either side. This divergence between bearish price patterns and bullish momentum indicators makes a clear directional trade unreliable.
 
-Key support is the recent swing low near 140.53, with the 200 EMA at 129.06 as a deeper floor. Resistance is the prior high around 150.39, then the psychological 155 level. The price is trapped in a tight range between these levels, with no clear breakout catalyst. The signal score of 4/10 reflects this low-probability environment.  
-
-Given the mixed signals (neutral trend, conflicting candlestick patterns, weak MACD, flat RSI), the best trade is no trade. A swing trader should wait for either a decisive close above 150.39 with volume or a breakdown below 140.53 to establish a directional bias. Entering now risks whipsaw due to the tight consolidation and low conviction.
+Key support is the 200 EMA at 129.16, with near-term support at 136.00 (a prior swing low). Resistance is the 50 EMA at 145.33, followed by 150.00 (psychological round number). The current price sits in no-man’s-land between these levels, with no clear breakout or breakdown. The signal score of 5/10 is appropriately neutral, but given the conflicting signals, I would revise it down to 4/10 — the bearish candlestick cluster outweighs the lagging MACD bullishness in the short term, but neither is strong enough to act on.
 
 ---
 
 ## Invalidation
 
-A daily close above 150.39 or below 140.53 would invalidate the wait stance and trigger a directional bias.
+A daily close above 145.33 (50 EMA) would invalidate the bearish candlestick cluster and shift the bias bullish; a close below 136.00 would confirm a breakdown and open a short trade.
 
 ---
 

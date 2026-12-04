@@ -1,7 +1,7 @@
 # Last AI Analysis — EUR/USD
 
-**Date:** 2026-12-03
-**Generated:** 2026-12-03T05:32:54Z
+**Date:** 2026-12-04
+**Generated:** 2026-12-04T06:18:16Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,32 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | SELL |
-| **Confidence** | MEDIUM |
-| **Entry** | 1.08203 |
-| **Stop Loss** | 1.08827 |
-| **Target 1** | 1.07579 |
-| **Target 2** | 1.06955 |
-| **Risk/Reward** | 1:1.5 |
-| **Score** | 6/10 |
-| **Support** | 1.07579, 1.06955, 1.062 |
-| **Resistance** | 1.08827, 1.095, 1.11213 |
+| **Decision** | WAIT |
+| **Confidence** | LOW |
+| **Entry** | N/A |
+| **Stop Loss** | N/A |
+| **Target 1** | N/A |
+| **Target 2** | N/A |
+| **Risk/Reward** | N/A |
+| **Score** | 3/10 |
+| **Support** | 1.078, 1.072, 1.065 |
+| **Resistance** | 1.086, 1.092, 1.1 |
 
 ---
 
 ## Analysis
 
-The trend is unequivocally bearish. Price at 1.08203 is deeply below both the EMA 50 (1.11213) and EMA 200 (1.13988), confirming a strong downtrend. The Evening Star candlestick pattern on the daily chart reinforces bearish momentum, suggesting a potential continuation lower after a brief pause or minor pullback. No bullish reversal patterns (e.g., hammer, engulfing) are present, and the price action respects the EMA slope.
+The trend is unequivocally bearish, with price trading well below both the EMA 50 (1.11092) and EMA 200 (1.13929). The price action confirms this downtrend, as each rally has been met with lower highs and lower lows. However, the current price of 1.08128 is far from these moving averages, indicating extended bearish momentum. No additional chart patterns such as flags, triangles, or double tops/bottoms are evident in the last five candles, suggesting a lack of consolidation or reversal structure.
 
-RSI at 25.32 is in oversold territory, which typically warns of a potential bounce. However, in a strong downtrend, oversold conditions can persist and are not reliable reversal signals without divergence. Since no RSI divergence is detected, the bearish MACD (line below signal, negative histogram) aligns with the trend, providing confluence for further downside. The lack of bullish divergence means the selling pressure remains intact.
+The RSI at 24.85 is deeply oversold, which typically warns of a potential bounce or consolidation, but it does not constitute a buy signal in a strong downtrend without divergence. The MACD remains bearish, with the line below the signal line and a negative histogram, confirming the trend’s momentum. There is no RSI divergence to suggest weakening bearish pressure. The confluence of RSI oversold and bearish MACD creates a conflicting signal: the trend says sell, but the extreme RSI warns against chasing the move lower.
 
-Key support levels are derived from recent swing lows and round numbers: 1.07579 (prior low), 1.06955 (next psychological support), and 1.06200 (extended target). Resistance is at 1.08827 (recent minor high), 1.09500 (round number), and the EMA 50 at 1.11213. The best trade setup is a continuation sell at current price, targeting a measured move from the Evening Star pattern, with a stop above the recent swing high to limit risk.
+Given the strong downtrend, oversold RSI without divergence, and lack of a clear reversal pattern, the best trade setup is to wait. A counter-trend buy would be premature without a bullish candlestick pattern or divergence. A sell at current levels carries high risk of a snap-back rally due to oversold conditions. The risk-reward is unfavorable for either direction until price either breaks a key support (1.0780) or forms a reversal pattern near current levels.
 
 ---
 
 ## Invalidation
 
-N/A
+A close above 1.0860 (near-term resistance) would invalidate the immediate bearish bias and suggest a potential short-term bounce, while a break below 1.0780 would confirm continued downside and could trigger a sell setup.
 
 ---
 
