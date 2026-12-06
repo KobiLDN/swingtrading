@@ -7,7 +7,47 @@ Open decisions have options and a recommendation. Done decisions record the answ
 
 ## Open
 
-_None. Open questions are on the Decision Desk and in `docs/ISSUES.md`._
+### #32 — Futures scope: which contracts and tools to add? (2026-12-06)
+
+**Context:** Expanding SwingTrading from swing/FX into general trading (Swing + Futures + Options). Today SPX, Oil, and Silver use ETF proxies (`SPY`, `USO`, `SLV`) with daily candles and no futures contract specs.
+
+**Options:**
+- A: Core micro/mini futures toolkit (`ES`/`MES`, `NQ`/`MNQ`, `GC`/`MGC`, `CL`/`MCL`, `6E`/`6B`) — contract specs, tick value & contract-size risk calculator, session highs/lows (Asia/London/NY), and COT positioning (recommended)
+- B: Keep existing 7 macro assets as swing setups and just add a Futures risk/tick-size calculator + Futures encyclopedia section first
+- C: Custom contract list (specify in Other / chat)
+
+---
+
+### #33 — Options scope: what tools beyond unusual volume prints? (2026-12-06)
+
+**Context:** `update_options.py` currently pulls CBOE free delayed quotes for `SPY`, `USO`, and `SLV` and lists unusual volume/OI prints (>7 DTE).
+
+**Options:**
+- A: Full options toolkit on core ETFs (`SPY`, `QQQ`, `IWM`, `GLD`, `USO`, `SLV`) — IV Rank / expected move, key OI/gamma strike walls, strategy payoff & risk calculator (vertical spreads, credit spreads, iron condors, covered calls), and options fields in Trade Log (strike, expiry, DTE, premium) (recommended)
+- B: Expand unusual-activity scanner to more tickers (`QQQ`, `IWM`, `GLD` + top stocks) plus a strategy payoff/risk calculator only
+- C: Keep options lightweight (just add `QQQ` / `IWM` to the existing CBOE scanner and options fields to Trade Log)
+
+---
+
+### #34 — Timeframe & data update cadence across Swing, Futures & Options (2026-12-06)
+
+**Context:** Today the site fetches daily candles once per weekday (`05:37 UTC`) via GitHub Actions — ideal for Swing and multi-day Options, slower for intraday Futures.
+
+**Options:**
+- A: End-of-day + key session-open refreshes (e.g. London open `07:30 UTC` + NY open `13:30 UTC` + close `21:30 UTC` via GitHub Actions, still 100% free) — covers Swing, multi-day Options, and session levels for Futures (recommended)
+- B: Keep single daily update (`05:37 UTC`) — strictly swing / multi-day across all three styles
+- C: Intraday 1H/4H updates for Futures (needs checking free API rate limits first)
+
+---
+
+### #35 — Site structure, rebrand & `default-documentation` standard (2026-12-06)
+
+**Context:** `index.html` is already 108 KB as a single file, and the repo still uses an older Claude-only doc/branch layout (`CLAUDE.md`, `HANDOFF.md`, `Trading/AGENTS.md`, old Claude artifact link on Desk).
+
+**Options:**
+- A: Split into clean pages (**Hub · Swing · Futures · Options · Trade Log · Encyclopedia**), rebrand UI to a general Trading Hub (keeping the `swingtrading` repo URL so links don't break), and apply the `default-documentation` standard (`AGENTS.md`, `docs/`, repo-hosted Desk + System Atlas) first (recommended)
+- B: Add Futures & Options tabs inside the existing `index.html` without splitting pages yet, and apply `default-documentation`
+- C: Rebrand + rename the GitHub repo too (will change live URLs)
 
 ---
 

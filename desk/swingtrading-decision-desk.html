@@ -16,9 +16,24 @@
 :root[data-theme="dark"] {
   --bg: #121614; --surface: #1a201d; --ink: #e6ece8; --muted: #9aa8a0; --rule: #2b3430;
   --accent: #6cc4ab; --accent-soft: #1d332c; --warn: #e3a45a; --warn-soft: #33281a; --ok: #7cc47f; color-scheme: dark }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; margin: 0;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 56px; display: grid; gap: 34px; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 68px 56px; display: grid; gap: 34px; }
+section[id] { scroll-margin-top: 68px; }
+.toc { position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.toc-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
+.toc-inner::-webkit-scrollbar { display: none; }
+.toc a { flex: none; font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none; padding: 5px 10px;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.toc a b { color: var(--accent); font-weight: 600; }
+.toc a:hover, .toc a.on { border-color: var(--accent); background: var(--accent-soft); }
+.toc a .n { background: var(--warn-soft); color: var(--warn); padding: 0 6px; border-radius: 999px; font-size: 11px; }
+.top-btn { flex: none; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 5px 10px;
+  border-radius: 999px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent-soft);
+  color: var(--accent); white-space: nowrap; }
+.top-btn:hover { background: var(--accent); color: var(--surface); }
 header { display: grid; gap: 6px; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
@@ -87,18 +102,88 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 @media (max-width: 520px) { th, td { padding: 9px 10px; } }
 </style>
 
+<nav class="toc" aria-label="Contents">
+  <div class="toc-inner">
+    <button class="top-btn" id="topbtn" type="button" aria-label="Back to top">↑ Top</button>
+    <a href="#waiting"><b>1</b> Waiting on you <span class="n">4</span></a>
+    <a href="#progress"><b>2</b> In progress</a>
+    <a href="#upcoming"><b>3</b> Coming up</a>
+    <a href="#done"><b>4</b> Done recently</a>
+    <a href="#rules"><b>5</b> Rules</a>
+  </div>
+</nav>
 <div class="wrap">
   <header>
-    <div class="eyebrow">SWINGTRADING · Live multi-asset trading dashboard · Active dev</div>
+    <div class="eyebrow">SWINGTRADING · Expanding to Swing / Futures / Options · Active dev</div>
     <h1>SwingTrading Decision Desk</h1>
-    <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Send to Claude</b> at the bottom. The record behind this page is <code>docs/DECISIONS.md</code> in the project folder.</p>
-    <div class="stamp">Updated 2026-12-01 · #31 done · refreshed at the start of each session</div>
+    <p class="lede">What needs you on SwingTrading, with a recommendation for each. Click an option on each card (or Other... to type your own), then <b>Copy instead</b> and paste into whichever AI chat you have open. The record behind this page is <code>docs/DECISIONS.md</code> and <code>docs/ISSUES.md</code> in the repo.</p>
+    <div class="stamp">Updated 2026-12-06 · #32–#35 added (Swing / Futures / Options expansion) · source of truth in repo</div>
   </header>
 
-  <section>
-    <h2>Waiting on you <span class="count">0</span></h2>
+  <section id="waiting">
+    <h2>Waiting on you <span class="count">4</span></h2>
     <div class="decisions">
-      <p style="color:var(--muted);font-size:14px;margin:0;">Nothing waiting right now.</p>
+
+      <article class="card">
+        <div class="card-top"><h3 data-n="32">Futures scope: which contracts and tools to add?</h3><span class="tag">decision · futures</span></div>
+        <p>Expanding from swing/FX into general trading. Today SPX, Oil and Silver use ETF proxies (<code>SPY</code>, <code>USO</code>, <code>SLV</code>) with no futures contract specs.</p>
+        <ul class="items">
+          <li><b>Core contracts:</b> Micro/Mini index (<code>ES</code>/<code>MES</code>, <code>NQ</code>/<code>MNQ</code>), Metals (<code>GC</code>/<code>MGC</code>), Energy (<code>CL</code>/<code>MCL</code>), FX (<code>6E</code>/<code>6B</code>).</li>
+          <li><b>Futures-specific tools:</b> tick size/value, contract-size risk calculator, session highs/lows (Asia/London/NY), and COT positioning.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#32: A, build the core micro/mini futures toolkit (ES/NQ/GC/CL/6E/6B, tick/risk calculator, session levels, COT)"><span class="k">A</span><span>Build the core micro/mini futures toolkit (specs, risk/tick calculator, session levels, COT).</span></li>
+          <li data-say="#32: B, keep the 7 macro assets and add a Futures risk calculator + encyclopedia section first"><span class="k">B</span><span>Keep the 7 macro assets and add a Futures risk calculator + encyclopedia section first.</span></li>
+          <li data-say="#32: C, custom futures contract list (see note)" data-needs-note="1"><span class="k">C</span><span>Custom contract list — list them in the note box.</span></li>
+        </ul>
+        <div class="answer" data-num="32"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 data-n="33">Options scope: what tools beyond unusual volume prints?</h3><span class="tag">decision · options</span></div>
+        <p><code>update_options.py</code> already pulls CBOE free delayed quotes for <code>SPY</code>, <code>USO</code>, and <code>SLV</code> (unusual volume/OI prints &gt;7 DTE).</p>
+        <ul class="items">
+          <li><b>Analytics:</b> IV Rank / expected move and key OI/gamma strike walls on core ETFs (<code>SPY</code>, <code>QQQ</code>, <code>IWM</code>, <code>GLD</code>, <code>USO</code>, <code>SLV</code>).</li>
+          <li><b>Trade planning:</b> strategy payoff &amp; risk calculator (credit spreads, vertical spreads, iron condors, covered calls) + options fields in Trade Log (strike, expiry, DTE, premium).</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#33: A, full options toolkit on core ETFs (IV/expected move, OI walls, strategy payoff calculator, options Trade Log)"><span class="k">A</span><span>Full options toolkit on core ETFs (expected move, OI walls, strategy calculator, options Trade Log).</span></li>
+          <li data-say="#33: B, expand CBOE unusual scanner to more tickers plus strategy payoff calculator only"><span class="k">B</span><span>Expand unusual-activity scanner to more tickers + strategy payoff calculator only.</span></li>
+          <li data-say="#33: C, keep options lightweight (add QQQ/IWM to scanner + options fields in Trade Log)"><span class="k">C</span><span>Keep it lightweight (add QQQ/IWM to existing scanner + Trade Log fields).</span></li>
+        </ul>
+        <div class="answer" data-num="33"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 data-n="34">Timeframe &amp; data update cadence across Swing, Futures &amp; Options</h3><span class="tag">decision · data</span></div>
+        <p>Today the site fetches daily candles once per weekday (<code>05:37 UTC</code>) via GitHub Actions — great for Swing &amp; multi-day Options, slower for Futures.</p>
+        <ul class="items">
+          <li><b>Session-open refreshes (3×/day):</b> London open (07:30 UTC), NY open (13:30 UTC), and close (21:30 UTC) — still 100% free on GitHub Actions.</li>
+          <li><b>Intraday (1H/4H):</b> needs checking Twelve Data / free feed rate limits first.</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#34: A, 3x/day session-open refreshes (London open, NY open, close) — free on GitHub Actions"><span class="k">A</span><span>3×/day session-open refreshes (London open, NY open, close) — free on GitHub Actions.</span></li>
+          <li data-say="#34: B, keep single daily update (05:37 UTC) — strictly swing / multi-day across all three"><span class="k">B</span><span>Keep single daily update (05:37 UTC) — strictly swing / multi-day across all three styles.</span></li>
+          <li data-say="#34: C, investigate intraday 1H/4H updates for Futures first"><span class="k">C</span><span>Research intraday 1H/4H updates for Futures first.</span></li>
+        </ul>
+        <div class="answer" data-num="34"><span class="lbl">Your answer</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3 data-n="35">Site structure, rebrand &amp; default-documentation upgrade</h3><span class="tag">decision · architecture</span></div>
+        <p><code>index.html</code> is already 108 KB as a single file, and the repo still uses the older Claude-only doc layout and dev branch.</p>
+        <ul class="items">
+          <li><b>Multi-page layout:</b> split into clean pages (<b>Hub · Swing · Futures · Options · Trade Log · Encyclopedia</b>) with shared nav so each style has room to grow.</li>
+          <li><b>Repo &amp; docs:</b> keep the <code>swingtrading</code> repo URL (so existing links don't break), rebrand UI to Trading Hub, and apply <code>default-documentation</code> (<code>AGENTS.md</code>, <code>docs/</code>, repo-hosted Desk + System Atlas).</li>
+        </ul>
+        <ul class="opts">
+          <li class="pick" data-say="#35: A, split into clean pages (Hub/Swing/Futures/Options/Trade Log/Encyclopedia), rebrand UI, keep repo URL, apply default-documentation first"><span class="k">A</span><span>Split into clean pages, rebrand UI (keep repo URL), and apply <code>default-documentation</code> first.</span></li>
+          <li data-say="#35: B, add Futures &amp; Options tabs inside index.html without splitting pages yet, plus default-documentation"><span class="k">B</span><span>Add Futures &amp; Options tabs inside <code>index.html</code> for now, plus <code>default-documentation</code>.</span></li>
+          <li data-say="#35: C, also rename the GitHub repo (changes live URLs)"><span class="k">C</span><span>Split pages, rebrand, AND rename the GitHub repo too.</span></li>
+        </ul>
+        <div class="answer" data-num="35"><span class="lbl">Your answer</span></div>
+      </article>
+
     </div>
 
     <div class="sendbar" id="sendbar" hidden>
@@ -112,7 +197,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     </div>
   </section>
 
-  <section>
+  <section id="progress">
     <h2>In progress</h2>
     <div class="tbl"><table>
       <thead><tr><th>Work</th><th>Where it stands</th><th>State</th></tr></thead>
@@ -131,7 +216,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     </table></div>
   </section>
 
-  <section>
+  <section id="upcoming">
     <h2>Coming up</h2>
     <div class="tbl"><table>
       <thead><tr><th>When</th><th>What</th><th>Who decides</th></tr></thead>
@@ -142,7 +227,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     </table></div>
   </section>
 
-  <section>
+  <section id="done">
     <h2>Done recently</h2>
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Decision</th><th>What came of it</th></tr></thead>
@@ -182,7 +267,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     </table></div>
   </section>
 
-  <section>
+  <section id="rules">
     <h2>Rules the SwingTrading session follows</h2>
     <ul class="rules">
       <li>Choices that are yours (features, design, trade-offs, anything hard to undo) go on this page with a recommendation. Work carries on with everything else meanwhile.</li>
@@ -371,6 +456,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
         "Couldn't send (" + (code || "error") + "). Use Copy.";
     });
   });
+  var topBtn = document.getElementById("topbtn");
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.documentElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  var toc = document.querySelector(".toc-inner");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  if (toc && tocLinks.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          tocLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+          var active = toc.querySelector("a.on");
+          if (active) {
+            var left = active.offsetLeft - (toc.clientWidth - active.offsetWidth) / 2;
+            toc.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+          }
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    document.querySelectorAll("section[id]").forEach(function (s) { io.observe(s); });
+  }
 })();
 </script>
 
