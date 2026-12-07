@@ -1,7 +1,7 @@
 # Last AI Analysis — USD/JPY
 
-**Date:** 2026-12-04
-**Generated:** 2026-12-04T06:18:21Z
+**Date:** 2026-12-07
+**Generated:** 2026-12-07T17:30:07Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -12,32 +12,30 @@
 |-------|-------|
 | **Decision** | BUY |
 | **Confidence** | MEDIUM |
-| **Entry** | 160.828 |
-| **Stop Loss** | 159.994 |
-| **Target 1** | 161.662 |
-| **Target 2** | 162.496 |
-| **Risk/Reward** | 1:1 |
+| **Entry** | 160.349 |
+| **Stop Loss** | 159.502 |
+| **Target 1** | 161.196 |
+| **Target 2** | 161.800 |
+| **Risk/Reward** | 1:2.5 |
 | **Score** | 6/10 |
-| **Support** | 160.0, 158.939, 158.243 |
-| **Resistance** | 161.5, 162.0, 163.0 |
+| **Support** | 159.502, 158.988, 158.36 |
+| **Resistance** | 161.196, 161.8, 162.5 |
 
 ---
 
 ## Analysis
 
-The trend is clearly confirmed as a strong uptrend. Price at 160.828 sits well above both the EMA 50 (158.939) and EMA 200 (158.243), with a positive spread of nearly 1.9 and 2.6 points respectively. The recent candlestick patterns — a Bullish Engulfing followed by an Inverted Hammer — suggest buying pressure and potential continuation after a brief hesitation. No bearish reversal patterns or divergences are present, reinforcing the bullish bias.
+Trend confirmation is solid. Price at 160.349 sits well above both EMA 50 (158.988) and EMA 200 (158.360), with a 1.36% and 1.25% premium respectively, confirming the STRONG UPTREND label. The last 5 candles show a Bullish Engulfing pattern, which is a strong reversal/continuation signal, followed by a Doji (indecision) — suggesting the market took a breather after the engulfing move but hasn't reversed. The ATR of 85 pips indicates healthy volatility, supporting a swing trade with clear levels.
 
-No clear triangle, flag, or double top/bottom patterns are immediately visible on the daily chart from the given data. However, the price is approaching the psychological 161.500–162.000 zone, which may act as resistance. The current structure resembles a measured move higher, with the Bullish Engulfing breaking above prior consolidation, suggesting a potential flag-like continuation pattern in progress.
+No obvious triangles, flags, or double tops/bottoms are directly inferable from the given data. However, the Doji after a Bullish Engulfing could be forming a brief consolidation zone, potentially a flag pattern if price breaks upward again. The nearest resistance appears to be around 161.196 (approx. +85 pips from current, matching ATR), with a secondary at 161.800 (a round psychological level and potential prior swing high). Support is clearly at 159.502 (current price minus one ATR), then EMA 50 at 158.988, and EMA 200 at 158.360.
 
-RSI at 65.08 is neutral and not overbought, leaving room for further upside. MACD is bullish with the line above the signal and a positive histogram (+0.132), confirming momentum aligns with the trend. There is no RSI divergence, so both indicators agree with the strong uptrend. The confluence of EMA alignment, bullish candlestick patterns, and supportive momentum indicators supports a buy decision.
-
-The single best trade setup is a long entry at current price (160.828) with a stop loss placed just below the recent swing low near 160.000 (round number and psychological support). Targets are set at 1x ATR (161.662) and 2x ATR (162.496) for a 1:1 risk-reward on the first target. The initial signal score of 4/10 is revised upward to 6/10 due to the strong trend confirmation, lack of bearish divergence, and clean support structure, though caution is warranted near resistance.
+RSI at 59.85 is neutral — not overbought, leaving room for upside. MACD is bullish with histogram positive (+0.088), confirming upward momentum. This confluence is favorable: RSI isn't fighting the trend, and MACD agrees. The signal score of 5/10 feels slightly underrated given the engulfing pattern and trend strength; I revise it to 6/10 because the Doji introduces minor uncertainty. The best trade setup is a buy at market, stop loss at 159.502 (one ATR below), target 1 at 161.196 (one ATR above), target 2 at 161.800 (psychological resistance). Risk/reward is roughly 1:2.5, acceptable for a swing trade.
 
 ---
 
 ## Invalidation
 
-A daily close below 160.000 (round number support and recent swing low) would invalidate the bullish setup and suggest a potential trend reversal or deep pullback.
+This setup is invalidated if price closes below 159.502 (one ATR below entry) or if the next candle prints a Bearish Engulfing pattern, breaking the trend structure.
 
 ---
 
