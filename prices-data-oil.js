@@ -1,30 +1,24 @@
 window.PRICES_DATA_OIL = {
   "symbol": "USO",
   "slug": "oil",
-  "generated": "2026-12-04T06:17:36Z",
-  "date": "2026-12-03",
-  "price": 140.18,
-  "atr": 4.96,
+  "generated": "2026-12-07T17:29:32Z",
+  "date": "2026-12-07",
+  "price": 136.9,
+  "atr": 4.73,
   "atr_pips": 5,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 145.33,
-  "ema200": 129.16,
-  "rsi": 45.31,
-  "macd_line": -2.95849,
-  "macd_signal": -3.647936,
-  "macd_hist": 0.689446,
+  "ema50": 144.74,
+  "ema200": 129.34,
+  "rsi": 41.9,
+  "macd_line": -3.01132,
+  "macd_signal": -3.406015,
+  "macd_hist": 0.394696,
   "trend": "NEUTRAL",
   "divergence": "None",
   "patterns": [
-    {
-      "date": "2026-11-27",
-      "name": "Bearish Engulfing",
-      "signal": "STRONG BEARISH",
-      "strength": 4
-    },
     {
       "date": "2026-12-02",
       "name": "Doji",
@@ -36,25 +30,17 @@ window.PRICES_DATA_OIL = {
       "name": "Evening Star",
       "signal": "STRONG BEARISH REVERSAL",
       "strength": 5
+    },
+    {
+      "date": "2026-12-07",
+      "name": "Bearish Engulfing",
+      "signal": "STRONG BEARISH",
+      "strength": 4
     }
   ],
   "score": 5,
   "verdict": "WATCH",
   "candles": [
-    {
-      "date": "2026-07-15",
-      "open": 121.45,
-      "high": 121.87,
-      "low": 118.35,
-      "close": 121.38
-    },
-    {
-      "date": "2026-07-16",
-      "open": 121.21,
-      "high": 121.43,
-      "low": 118.7,
-      "close": 119.3
-    },
     {
       "date": "2026-07-17",
       "open": 123.2,
@@ -740,29 +726,23 @@ window.PRICES_DATA_OIL = {
       "high": 143.3,
       "low": 140.08,
       "close": 140.18
+    },
+    {
+      "date": "2026-12-04",
+      "open": 137.58,
+      "high": 138.77,
+      "low": 136.0,
+      "close": 138.58
+    },
+    {
+      "date": "2026-12-07",
+      "open": 139.05,
+      "high": 139.17,
+      "low": 136.66,
+      "close": 136.9
     }
   ],
   "history": [
-    [
-      "2025-12-02",
-      70.2,
-      1.47
-    ],
-    [
-      "2025-12-03",
-      70.66,
-      1.44
-    ],
-    [
-      "2025-12-04",
-      71.39,
-      1.44
-    ],
-    [
-      "2025-12-05",
-      71.92,
-      1.41
-    ],
     [
       "2025-12-08",
       70.49,
@@ -2007,6 +1987,16 @@ window.PRICES_DATA_OIL = {
       "2026-12-03",
       140.18,
       4.96
+    ],
+    [
+      "2026-12-04",
+      138.58,
+      4.9
+    ],
+    [
+      "2026-12-07",
+      136.9,
+      4.73
     ]
   ]
 };
