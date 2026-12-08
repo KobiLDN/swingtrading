@@ -1,9 +1,9 @@
 window.ANALYSIS_DATA_XAUUSD = {
-  "generated": "2026-12-07T17:30:27Z",
+  "generated": "2026-12-08T17:07:48Z",
   "model": "deepseek/deepseek-v4-flash",
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "decision": "WAIT",
   "confidence": "LOW",
   "entry": "N/A",
@@ -12,16 +12,16 @@ window.ANALYSIS_DATA_XAUUSD = {
   "target_2": "N/A",
   "risk_reward": "N/A",
   "score": "4/10 confirmed",
-  "analysis": "The trend is clearly defined as a strong downtrend, with price at 3756.45 trading well below both the EMA 50 (3911.0) and EMA 200 (4173.5). Price action confirms this bearish EMA alignment, as the market has been making lower highs and lower lows over the past several weeks. However, the current price is attempting a bounce from recent lows, and the presence of a Morning Star candlestick pattern within the last five candles suggests short-term bullish momentum, conflicting with the dominant downtrend. The Hanging Man and Bearish Engulfing patterns that followed indicate the bounce may be losing steam, creating a mixed short-term picture.\n\nNo clear additional chart patterns such as triangles, flags, or double tops/bottoms are evident on the daily timeframe near current price. The market appears to be in a corrective phase within the larger downtrend, but the structure is not clean enough to define a specific pattern. Key support levels below current price are 3650.00 (recent swing low), 3550.00 (psychological round number), and 3400.00 (major prior support). Resistance levels above are 3800.00 (near-term high of the bounce), 3911.00 (EMA 50), and 4000.00 (psychological resistance).\n\nRSI at 47.42 is neutral, showing no overbought or oversold condition and no divergence. MACD is bullish with the line above the signal line and a positive histogram (+27.81), indicating short-term upward momentum. This MACD reading conflicts with the strong downtrend, suggesting a counter-trend bounce is in progress. The RSI does not confirm the MACD\u2019s bullishness, as it remains below 50, reflecting underlying bearish pressure. The signal score of 4/10 reflects this mixed confluence: the trend is bearish, but short-term momentum is bullish, and candlestick patterns are contradictory.\n\nGiven the conflicting signals\u2014strong downtrend versus a nascent bullish MACD crossover and mixed candlestick patterns\u2014the prudent action is to wait. A counter-trend buy would carry high risk against the dominant trend, while a sell is premature as the bounce may extend further. The best trade setup would be to wait for price to either break below the 3650 support to confirm downtrend continuation, or to see a clear rejection at the EMA 50 resistance (3911) before entering a short position. No trade is justified at current levels with a 4/10 score.",
-  "invalidation": "This wait setup is invalidated if price breaks and closes above the EMA 50 at 3911.0, which would shift the trend bias to neutral or bullish.",
+  "analysis": "The price action at 3771.07 confirms the strong downtrend indicated by the EMAs. Price is well below the EMA 50 (3905.95) and far below the EMA 200 (4169.64), with a negative slope in the moving averages. The ATR of 102.45 points suggests high daily volatility, which is typical for gold but also increases risk. The recent candlestick patterns\u2014Morning Star (potential bullish reversal) followed by Hanging Man (bearish continuation)\u2014create a conflicting short-term signal, reinforcing the need to wait for confirmation.\n\nThe RSI at 48.39 is neutral and shows no divergence, meaning it does not confirm or contradict the downtrend. However, the MACD is bullish (line above signal with a positive histogram of +31.085), which directly conflicts with the strong downtrend. This divergence between the trend (bearish) and MACD (bullish) is a classic sign of a potential trend exhaustion or reversal, but it is not yet confirmed by price action. The signal score of 4/10 reflects this low-conviction, mixed environment.\n\nKey support levels are derived from the ATR: the nearest support is approximately 3771.07 - 102.45 = 3668.62, followed by the next ATR step at 3566.17. Resistance levels are the psychological round number 3800.00, the EMA 50 at 3905.95, and 4000.00. The best trade setup right now is no trade. A buy would be premature because the MACD bullish signal is not yet backed by price breaking above the EMA 50. A sell would be risky because the Morning Star pattern and MACD suggest a possible bottom.",
+  "invalidation": "This wait setup is invalidated if price closes above 3905.95 (EMA 50) with a bullish MACD crossover, or if price breaks below 3668.62 (current price minus one ATR) with accelerating bearish momentum.",
   "support_levels": [
-    3650.0,
-    3550.0,
-    3400.0
+    3668.62,
+    3566.17,
+    3463.72
   ],
   "resistance_levels": [
     3800.0,
-    3911.0,
+    3905.95,
     4000.0
   ]
 };

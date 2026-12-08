@@ -1,7 +1,7 @@
 # Last AI Analysis — GBP/USD
 
-**Date:** 2026-12-07
-**Generated:** 2026-12-07T17:29:54Z
+**Date:** 2026-12-08
+**Generated:** 2026-12-08T17:07:29Z
 **Model:** deepseek/deepseek-v4-flash
 
 ---
@@ -10,32 +10,34 @@
 
 | Field | Value |
 |-------|-------|
-| **Decision** | WAIT |
-| **Confidence** | LOW |
-| **Entry** | N/A |
-| **Stop Loss** | N/A |
-| **Target 1** | N/A |
-| **Target 2** | N/A |
-| **Risk/Reward** | N/A |
-| **Score** | 4/10 |
+| **Decision** | BUY |
+| **Confidence** | MEDIUM |
+| **Entry** | 1.30086 |
+| **Stop Loss** | 1.29400 |
+| **Target 1** | 1.31000 |
+| **Target 2** | 1.32107 |
+| **Risk/Reward** | 1:1.5 (approx.) |
+| **Score** | 7/10 |
 | **Support** | 1.295, 1.29, 1.285 |
-| **Resistance** | 1.305, 1.31, 1.3219 |
+| **Resistance** | 1.31, 1.32107, 1.33403 |
 
 ---
 
 ## Analysis
 
-The trend is confirmed as a strong downtrend, with price at 1.29959 trading well below both the EMA 50 (1.32189) and EMA 200 (1.33443). Price action aligns with the EMA structure, showing consistent lower highs and lower lows over the past several weeks. However, the recent appearance of a Doji and an Inverted Hammer within the last five candles suggests potential exhaustion of selling pressure, hinting at a possible short-term reversal or consolidation. No clear chart patterns like triangles, flags, or double tops/bottoms are evident on the daily timeframe, though the candlestick formations alone warrant caution for aggressive selling.
+The trend is clearly defined as a strong downtrend, with price trading well below both the EMA 50 (1.32107) and EMA 200 (1.33403). However, price action over the last five candles shows a Doji followed by a Morning Star pattern near the 1.3000 psychological level, suggesting potential exhaustion of selling pressure and a short-term reversal. The bullish divergence on RSI (price making lower lows while RSI made higher lows) further supports a counter-trend bounce, even though RSI itself remains in neutral territory at 34.12.
 
-RSI at 32.12 is in neutral territory but near oversold, and the bullish RSI divergence indicates that momentum is weakening to the downside despite lower price lows. MACD remains bearish with the line below the signal and a negative histogram, but the histogram is flattening, which could signal a loss of bearish momentum. This creates a mixed picture: the trend is clearly down, but the RSI divergence and candlestick patterns suggest a potential bounce or consolidation phase. The signal score of 6/10 reflects this conflict, and I revise it down to 4/10 due to the lack of clear confluence for a high-probability entry.
+MACD remains bearish (line below signal, negative histogram), which conflicts with the bullish divergence and candlestick pattern. This divergence between momentum (MACD) and price structure (RSI divergence + reversal candlestick) suggests the downtrend may be losing steam but has not yet confirmed a reversal. The signal score of 8/10 appears slightly optimistic given the bearish MACD and strong EMA alignment; I revise it to 7/10 to reflect the mixed confluence.
 
-The single best trade setup right now is to wait. A sell entry near current levels carries high risk given the bullish divergence and potential reversal candles. A buy is premature without confirmation of a trend change. Key support lies at 1.2950 (recent swing low) and 1.2900 (psychological level), while resistance is at 1.3050 (near-term high) and 1.3100 (prior support turned resistance). The ATR of 72 pips suggests wide daily ranges, increasing the risk of stop-loss hunting in a choppy market.
+Key support is at 1.2950 (recent swing low) and the psychological 1.2900 area. Resistance is at 1.3100 (round number and prior support turned resistance), then the EMA 50 at 1.32107. A break above 1.3100 would strengthen the reversal case, while a failure to hold above 1.2950 would negate the bullish setup. The ATR of 69 pips suggests a reasonable stop-loss distance of about 68 pips below entry.
+
+The best trade setup here is a counter-trend buy with a tight stop, targeting a retracement toward the EMA 50. This is not a trend-following trade but a mean-reversion play based on the bullish divergence and candlestick confirmation. Risk is elevated because the primary trend remains bearish, so position size should be reduced accordingly.
 
 ---
 
 ## Invalidation
 
-A daily close above 1.3050 would invalidate the bearish bias and suggest a short-term reversal, while a close below 1.2950 would confirm continued downside momentum and potentially trigger a sell setup.
+A daily close below 1.29400 (below the recent swing low) would cancel the bullish reversal setup and confirm continued downtrend momentum.
 
 ---
 
