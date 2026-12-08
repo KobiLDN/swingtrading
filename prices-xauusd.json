@@ -1,21 +1,21 @@
 {
   "symbol": "XAU/USD",
   "slug": "xauusd",
-  "generated": "2026-12-07T17:28:25Z",
-  "date": "2026-12-07",
-  "price": 3756.45,
-  "atr": 106.85,
-  "atr_pips": 107,
+  "generated": "2026-12-08T17:05:58Z",
+  "date": "2026-12-08",
+  "price": 3771.07,
+  "atr": 102.45,
+  "atr_pips": 102,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 3911.0,
-  "ema200": 4173.5,
-  "rsi": 47.42,
-  "macd_line": -76.394966,
-  "macd_signal": -104.206566,
-  "macd_hist": 27.8116,
+  "ema50": 3905.95,
+  "ema200": 4169.64,
+  "rsi": 48.39,
+  "macd_line": -65.165689,
+  "macd_signal": -96.251043,
+  "macd_hist": 31.085354,
   "trend": "STRONG DOWNTREND",
   "divergence": "None",
   "patterns": [
@@ -30,24 +30,11 @@
       "name": "Hanging Man",
       "signal": "BEARISH REVERSAL",
       "strength": 3
-    },
-    {
-      "date": "2026-12-07",
-      "name": "Bearish Engulfing",
-      "signal": "STRONG BEARISH",
-      "strength": 4
     }
   ],
   "score": 4,
   "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-21",
-      "open": 4010.3,
-      "high": 4087.0,
-      "low": 3999.48,
-      "close": 4077.92
-    },
     {
       "date": "2026-07-22",
       "open": 4075.82,
@@ -738,8 +725,15 @@
       "date": "2026-12-07",
       "open": 3793.53,
       "high": 3823.65,
-      "low": 3751.36,
-      "close": 3756.45
+      "low": 3747.7,
+      "close": 3767.99
+    },
+    {
+      "date": "2026-12-08",
+      "open": 3767.71,
+      "high": 3798.81,
+      "low": 3757.02,
+      "close": 3771.07
     }
   ],
   "history": [
@@ -826,7 +820,7 @@
     [
       "2025-12-30",
       4346.51,
-      81.28
+      81.29
     ],
     [
       "2025-12-31",
@@ -2045,8 +2039,13 @@
     ],
     [
       "2026-12-07",
-      3756.45,
-      106.85
+      3767.99,
+      107.11
+    ],
+    [
+      "2026-12-08",
+      3771.07,
+      102.45
     ]
   ]
 }

@@ -1,34 +1,27 @@
 window.PRICES_DATA_SPX = {
   "symbol": "SPY",
   "slug": "spx",
-  "generated": "2026-12-07T17:29:31Z",
-  "date": "2026-12-07",
-  "price": 720.07,
-  "atr": 12.83,
-  "atr_pips": 13,
+  "generated": "2026-12-08T17:07:04Z",
+  "date": "2026-12-08",
+  "price": 722.3,
+  "atr": 12.42,
+  "atr_pips": 12,
   "pip_label": "pts",
   "pip_mult": 1,
   "pip_value": 1.0,
   "decimals": 2,
-  "ema50": 745.61,
-  "ema200": 733.3,
-  "rsi": 41.56,
-  "macd_line": -6.957087,
-  "macd_signal": -8.251098,
-  "macd_hist": 1.29401,
+  "ema50": 744.74,
+  "ema200": 733.25,
+  "rsi": 42.6,
+  "macd_line": -7.010363,
+  "macd_signal": -7.98923,
+  "macd_hist": 0.978867,
   "trend": "BEARISH BIAS",
   "divergence": "None",
   "patterns": [],
   "score": 1,
   "verdict": "NO TRADE",
   "candles": [
-    {
-      "date": "2026-07-17",
-      "open": 742.08,
-      "high": 747.29,
-      "low": 740.8,
-      "close": 743.29
-    },
     {
       "date": "2026-07-20",
       "open": 747.06,
@@ -717,10 +710,17 @@ window.PRICES_DATA_SPX = {
     },
     {
       "date": "2026-12-07",
-      "open": 724.85,
-      "high": 725.62,
-      "low": 719.65,
-      "close": 720.07
+      "open": 724.86,
+      "high": 725.64,
+      "low": 718.92,
+      "close": 721.14
+    },
+    {
+      "date": "2026-12-08",
+      "open": 722.79,
+      "high": 725.8,
+      "low": 719.37,
+      "close": 722.3
     }
   ],
   "history": [
@@ -1976,8 +1976,13 @@ window.PRICES_DATA_SPX = {
     ],
     [
       "2026-12-07",
-      720.07,
-      12.83
+      721.14,
+      12.89
+    ],
+    [
+      "2026-12-08",
+      722.3,
+      12.42
     ]
   ]
 };
